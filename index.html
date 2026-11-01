@@ -14935,8 +14935,8 @@ function renderVoiceRoom() {
         <div class="vr-overlay"></div>
         
         <!-- 顶部栏 -->
-        <div style="position:absolute;top:20px;left:16px;right:16px;z-index:10;display:flex;align-items:center;justify-content:center;">
-            <button onclick="goHome()" style="position:absolute;left:0;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(4px);">←</button>
+        <div style="position:absolute;top:calc(20px + env(safe-area-inset-top, 0px));left:16px;right:16px;z-index:10;display:flex;align-items:center;justify-content:center;">
+            <button onclick="goHome()" style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(4px);">←</button>
             <div style="font-size:15px;font-weight:600;color:#fff;letter-spacing:4px;text-shadow:0 2px 10px rgba(0,0,0,0.6);">耳语传音</div>
         </div>
         
