@@ -11910,6 +11910,20 @@ if (m.mood && m.mood.length) {
             bubble.addEventListener('touchend', function() { clearTimeout(timer); }, { once: true });
             bubble.addEventListener('touchmove', function() { clearTimeout(timer); }, { once: true });
         });
+
+        // ★★★ 新增：手机端点击直接弹出菜单（电脑端左键不触发） ★★★
+        b.addEventListener('click', function(e) {
+            // 1. 如果处于勾选（多选）模式，不弹菜单
+            if (typeof selectModeActive !== 'undefined' && selectModeActive) return;
+            
+            // 2. 如果点的是图片，不弹菜单（保留查看大图的功能）
+            if (e.target.tagName === 'IMG') return;
+
+            // 3. 判断是否为触屏设备（手机/平板），电脑鼠标左键不触发
+            if (e.pointerType === 'touch' || window.matchMedia("(pointer: coarse)").matches) {
+                showMessageMenu(m, b, e);
+            }
+        });
     }
 
     ca.appendChild(w);
@@ -12181,12 +12195,15 @@ async function showMessageMenu(m, bubble, e) {
     menu.appendChild(grid);
     document.body.appendChild(menu);
 
-    document.addEventListener('click', function closeMenu(ev) {
-        if (!menu.contains(ev.target)) {
+    // 延迟 150ms 绑定，防止点击气泡的瞬间触发这个监听导致菜单秒关
+    setTimeout(function() {
+        document.addEventListener('click', function closeMenu(ev) {
+            if (mask.contains(ev.target) || menu.contains(ev.target)) return;
             menu.remove();
+            mask.remove(); // 记得顺手把遮罩也清理掉
             document.removeEventListener('click', closeMenu);
-        }
-    });
+        });
+    }, 150);
 }
 
 async function handlePickUpMessage(m) {
@@ -12359,8 +12376,11 @@ function showSelectBar() {
     bar.innerHTML = `
         <span id="selectCount" style="font-size:13px;color:#555;">已选 0 条</span>
         <div style="display:flex;gap:8px;">
-            <button onclick="cancelSelectMode()" style="padding:8px 16px;border-radius:12px;border:1px solid #ddd;background:#f5f5f5;color:#666;font-size:13px;cursor:pointer;">取消</button>
-            <button onclick="generateCardsFromSelect()" style="padding:8px 16px;border-radius:12px;background:var(--theme-primary);color:#fff;border:none;font-size:13px;cursor:pointer;">✨ 生成记忆卡片</button>
+            <button onclick="cancelSelectMode()" style="padding:8px 12px;border-radius:12px;border:1px solid #ddd;background:#f5f5f5;color:#666;font-size:13px;cursor:pointer;">取消</button>
+            <!-- 新增的导出按钮 -->
+            <button onclick="exportSelectAsTXT()" style="padding:8px 12px;border-radius:12px;background:#fdf5f7;color:var(--theme-primary);border:1px solid var(--theme-primary);font-size:13px;cursor:pointer;">导出 TXT</button>
+            <!-- 原有的卡片按钮 -->
+            <button onclick="generateCardsFromSelect()" style="padding:8px 12px;border-radius:12px;background:var(--theme-primary);color:#fff;border:none;font-size:13px;cursor:pointer;">生成卡片</button>
         </div>
     `;
     
@@ -12416,6 +12436,100 @@ async function generateCardsFromSelect() {
     
     window._currentCardMessages = selectedMsgs;
     openCardPreview(selectedMsgs);
+}
+
+async function exportSelectAsTXT() {
+    // 1. 获取勾选的 ID
+    var checkboxes = document.querySelectorAll('.select-checkbox:checked');
+    var ids = [];
+    checkboxes.forEach(function(cb) {
+        ids.push(cb.dataset.id);
+    });
+    
+    if (ids.length === 0) {
+        showToast('请先勾选消息');
+        return;
+    }
+    
+    // 2. 从数据库读取真实数据
+    var allMsgs = await dbGetAll('messages');
+    var selectedMsgs = allMsgs.filter(function(m) {
+        return ids.indexOf(String(m.id)) !== -1;
+    });
+    // 按时间排序
+    selectedMsgs.sort(function(a, b) { return a.timestamp - b.timestamp; });
+    
+    // 3. 拼接成我们约定的格式 [年/月/日 时:分:秒] 角色: 内容
+    var chatText = selectedMsgs.map(function(m) {
+        var date = new Date(m.timestamp);
+        var Y = date.getFullYear();
+        var M = String(date.getMonth() + 1).padStart(2, '0');
+        var D = String(date.getDate()).padStart(2, '0');
+        var h = String(date.getHours()).padStart(2, '0');
+        var min = String(date.getMinutes()).padStart(2, '0');
+        var s = String(date.getSeconds()).padStart(2, '0');
+        var timeStr = `[${Y}/${M}/${D} ${h}:${min}:${s}]`;
+        
+        // 这里兼容一下你存字段的不同可能性（sender/name, text/content）
+        var role = m.sender || m.name || m.role || (m.isMe ? '笑笑' : '秦彻'); 
+        var text = m.text || m.content || m.msg || '';
+        
+        return `${timeStr} ${role}: ${text}`;
+    }).join('\n');
+    
+    // 4. 拼装完整的提示词（方案 B）
+    var prompt = `以下是我和「秦彻」的聊天记录，时间戳格式为 [年/月/日 时:分:秒] 角色: 内容。请改编成一篇日常文风格的短篇小说：\n\n1. 时间线：保留时间推进感，用意象自然带出时间流动，不要机械报时。\n2. 角色：补上对话发生的场景（如深夜、安静、靠在一起），让问答变成闲聊而不是采访。\n3. 秦彻的说话习惯：他习惯把一句话拆成几条连发，改编时合并成一个自然段落，保留节奏感。\n4. 括号里的动作要展开成画面，不要原样保留括号。\n5. [图片] 这类内容改写成叙述。\n6. 对话融入叙述，不要大段照搬原句，但关键句可以保留原话作为文眼。\n7. 篇幅 800～1200 字，结尾淡淡的，不要总结升华。\n\n聊天记录如下：\n\n${chatText}`;
+
+    // 5. 退出多选模式，弹出预览框
+    cancelSelectMode();
+    openExportModal(prompt);
+}
+
+// 辅助函数：弹出预览并复制
+function openExportModal(text) {
+    var overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;';
+    
+    var modal = document.createElement('div');
+    modal.style.cssText = 'background:#fff;border-radius:16px;padding:16px;width:100%;max-width:400px;display:flex;flex-direction:column;height:70vh;';
+    
+    modal.innerHTML = `
+        <div style="font-size:15px;font-weight:bold;margin-bottom:12px;color:#333;text-align:center;">导出成功</div>
+        <div style="font-size:12px;color:#888;margin-bottom:8px;text-align:center;">已自动包含改编提示词</div>
+        <textarea id="exportTextarea" style="flex:1;width:100%;border:1px solid #e8e0d8;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;resize:none;outline:none;background:#fafafa;color:#333;margin-bottom:12px;" readonly>${text.replace(/</g, '&lt;')}</textarea>
+        <div style="display:flex;gap:10px;">
+            <button onclick="this.closest('div').parentNode.parentNode.remove()" style="flex:1;padding:10px;border-radius:10px;background:#f5f5f5;color:#666;border:none;font-size:14px;cursor:pointer;">关闭</button>
+            <button onclick="copyExportText(this)" style="flex:2;padding:10px;border-radius:10px;background:var(--theme-primary);color:#fff;border:none;font-size:14px;cursor:pointer;">📋 一键复制去发给 AI</button>
+        </div>
+    `;
+    
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    
+    // 自动全选文本，方便手机端直接点击复制
+    var ta = document.getElementById('exportTextarea');
+    ta.focus();
+    ta.setSelectionRange(0, ta.value.length);
+}
+
+// 复制功能
+function copyExportText(btn) {
+    var ta = document.getElementById('exportTextarea');
+    ta.select();
+    ta.setSelectionRange(0, 99999); // 兼容手机端
+    try {
+        document.execCommand('copy');
+        btn.textContent = '✅ 已复制！';
+        btn.style.background = '#4caf50';
+        setTimeout(function() {
+            btn.textContent = '📋 一键复制去发给 AI';
+            btn.style.background = 'var(--theme-primary)';
+            // 关闭弹窗
+            btn.closest('div').parentNode.parentNode.remove(); 
+        }, 1500);
+    } catch (err) {
+        showToast('复制失败，请长按文本框手动复制');
+    }
 }
 
 function createDialog(options) {
@@ -28182,6 +28296,10 @@ window.bgHandleUpload = bgHandleUpload;
 window.bgApply = bgApply;
 window.bgReset = bgReset;
 window.bgInit = bgInit;
+
+window.exportSelectAsTXT = exportSelectAsTXT;
+window.openExportModal = openExportModal;
+window.copyExportText = copyExportText;
 
 window.saveCustomBubbleInline = saveCustomBubbleInline;
 window.resetCustomBubbleInline = resetCustomBubbleInline;
