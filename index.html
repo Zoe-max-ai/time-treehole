@@ -12464,19 +12464,51 @@ async function exportSelectAsTXT() {
     // 3. 拼接成我们约定的格式 [年/月/日 时:分:秒] 角色: 内容
     var chatText = selectedMsgs.map(function(m) {
         var date = new Date(m.timestamp);
-        var Y = date.getFullYear();
-        var M = String(date.getMonth() + 1).padStart(2, '0');
-        var D = String(date.getDate()).padStart(2, '0');
-        var h = String(date.getHours()).padStart(2, '0');
-        var min = String(date.getMinutes()).padStart(2, '0');
-        var s = String(date.getSeconds()).padStart(2, '0');
+        var Y = date.getFullYear(), M = String(date.getMonth() + 1).padStart(2, '0'), D = String(date.getDate()).padStart(2, '0');
+        var h = String(date.getHours()).padStart(2, '0'), min = String(date.getMinutes()).padStart(2, '0'), s = String(date.getSeconds()).padStart(2, '0');
         var timeStr = `[${Y}/${M}/${D} ${h}:${min}:${s}]`;
+        var role = m.sender === 'me' ? '笑笑' : '秦彻'; 
         
-        // 这里兼容一下你存字段的不同可能性（sender/name, text/content）
-        var role = m.sender || m.name || m.role || (m.isMe ? '笑笑' : '秦彻'); 
-        var text = m.text || m.content || m.msg || '';
+        var finalText = '';
+
+        // 🌟 特殊处理 1：抽牌消息 (tarot_draw)
+        if (m.type === 'tarot_draw') {
+            var cardStrs = [];
+            if (m.cards && Array.isArray(m.cards)) {
+                m.cards.forEach(function(item, idx) {
+                    var cardName = item.card ? item.card.name : '未知牌';
+                    var isRev = item.isReversed ? '逆位' : '正位';
+                    var pos = (m.positions && m.positions[idx]) ? `[${m.positions[idx]}] ` : '';
+                    cardStrs.push(pos + cardName + isRev);
+                });
+            }
+            finalText = `[塔罗抽牌] 问题: "${m.question}" \n抽到: ${cardStrs.join('，')}`;
+        }
+        // 🌟 特殊处理 2：解读消息 (tarot_text)
+        else if (m.type === 'tarot_text') {
+            finalText = `[塔罗解读] ${m.response || '（无内容）'}`;
+        }
+        // 🌟 普通消息，或者兼容其他可能包含 HTML 的消息
+        else {
+            var raw = m.content || m.text || m.msg || '';
+            if (raw.indexOf('<') !== -1) {
+                // 如果包含 HTML，把它洗成纯文本
+                var doc = new DOMParser().parseFromString(raw, 'text/html');
+                finalText = doc.body.textContent || doc.body.innerText || "";
+            } else {
+                finalText = raw;
+            }
+        }
+
+        // 兜底：如果折腾半天还是空的
+        if (!finalText || finalText.trim() === '') {
+            finalText = '[空白消息或暂不支持的消息类型]';
+        }
+
+        // 处理一下换行，防止它在 txt 里连成一坨
+        finalText = finalText.trim().replace(/\n/g, ' '); 
         
-        return `${timeStr} ${role}: ${text}`;
+        return `${timeStr} ${role}: ${finalText}`;
     }).join('\n');
     
     // 4. 拼装完整的提示词（方案 B）
