@@ -11833,12 +11833,12 @@ var summary = (data && data.summary) ? data.summary : '';
  } else if (m.type === 'voice') {  // ← 就是从这里开始加的
         // 语音消息，微信风格气泡
         var voiceHtml = '<div style="display:flex;flex-direction:column;gap:4px;">' +
-            '<div style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="playChatVoice(\'' + m.id + '\')">' +
+            '<div style="cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="event.stopPropagation(); playChatVoice(\'' + m.id + '\')">' +
                 '<div style="width:20px;height:20px;border-radius:50%;background:var(--theme-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;">🔊</div>' +
                 '<div style="color:var(--theme-primary);font-size:14px;font-weight:500;">语音消息 (' + (m.duration || 3) + '")</div>' +
             '</div>' +
             '<div id="voice-text-' + m.id + '" style="display:none;font-size:12px;color:var(--theme-muted);padding:6px;background:var(--theme-bg);border-radius:6px;margin-top:4px;white-space:pre-wrap;">' + (m.content || '') + '</div>' +
-            '<span onclick="var t=document.getElementById(\'voice-text-' + m.id + '\');t.style.display=t.style.display===\'none\'?\'block\':\'none\';" style="font-size:10px;color:var(--theme-muted);cursor:pointer;margin-top:2px;display:inline-block;border-bottom:1px dashed var(--theme-muted);">转文字</span>' +
+'<span onclick="event.stopPropagation(); var t=document.getElementById(\'voice-text-' + m.id + '\');t.style.display=t.style.display===\'none\'?\'block\':\'none\';" style="font-size:10px;color:var(--theme-muted);cursor:pointer;margin-top:2px;display:inline-block;border-bottom:1px dashed var(--theme-muted);">转文字</span>' +
         '</div>';
         b.innerHTML = voiceHtml;
        
@@ -11913,13 +11913,15 @@ if (m.mood && m.mood.length) {
 
         // ★★★ 新增：手机端点击直接弹出菜单（电脑端左键不触发） ★★★
         b.addEventListener('click', function(e) {
-            // 1. 如果处于勾选（多选）模式，不弹菜单
+            // 如果处于勾选（多选）模式，不弹菜单
             if (typeof selectModeActive !== 'undefined' && selectModeActive) return;
             
-            // 2. 如果点的是图片，不弹菜单（保留查看大图的功能）
+            // 如果点的是图片，不弹菜单（保留查看大图的功能）
             if (e.target.tagName === 'IMG') return;
 
-            // 3. 判断是否为触屏设备（手机/平板），电脑鼠标左键不触发
+            // ★ 增加拦截：如果这条消息是语音消息，点气泡就不弹菜单了
+            if (m.type === 'voice') return; 
+
             if (e.pointerType === 'touch' || window.matchMedia("(pointer: coarse)").matches) {
                 showMessageMenu(m, b, e);
             }
