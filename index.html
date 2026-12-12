@@ -8120,12 +8120,12 @@ async function openEditCategoryManager() {
         });
 
         overlay.innerHTML = `
-            <div style="display:flex;align-items:center;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid rgba(255,42,42,0.3);">
+            <div style="display:flex;align-items:center;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top, 0px));background:#0a0a0a;border-bottom:1px solid rgba(255,42,42,0.3);">
                 <button onclick="this.closest('div[style*=fixed]').remove()" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:16px;cursor:pointer;">←</button>
                 <div style="flex:1;text-align:center;font-size:15px;color:#fff;letter-spacing:3px;font-weight:600;">目录管理</div>
                 <div style="width:36px;"></div>
             </div>
-            <div style="flex:1;overflow-y:auto;padding:20px 16px;max-width:480px;width:100%;margin:0 auto;">
+            <div style="flex:1;overflow-y:auto;padding:20px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));max-width:480px;width:100%;margin:0 auto;">
                 <div style="font-size:11px;color:#ff2a2a;font-family:monospace;letter-spacing:3px;margin-bottom:14px;">/ CATEGORIES</div>
                 <div id="catListBox">${listHtml}</div>
                 <button onclick="createStoryCategory()" style="width:100%;margin-top:14px;padding:14px;border-radius:10px;border:1px dashed rgba(255,42,42,0.5);background:rgba(255,42,42,0.05);color:#ff2a2a;font-size:14px;cursor:pointer;letter-spacing:2px;">＋ 新建目录</button>
@@ -8238,12 +8238,12 @@ async function openEditStoryPicker() {
     }
 
     overlay.innerHTML = `
-        <div style="display:flex;align-items:center;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid rgba(255,42,42,0.3);">
+        <div style="display:flex;align-items:center;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top, 0px));background:#0a0a0a;border-bottom:1px solid rgba(255,42,42,0.3);">
             <button onclick="this.closest('div[style*=fixed]').remove()" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:16px;cursor:pointer;">←</button>
             <div style="flex:1;text-align:center;font-size:15px;color:#fff;letter-spacing:3px;font-weight:600;">选择目录</div>
             <div style="width:36px;"></div>
         </div>
-        <div style="flex:1;overflow-y:auto;padding:20px 16px;max-width:480px;width:100%;margin:0 auto;">
+        <div style="flex:1;overflow-y:auto;padding:20px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));max-width:480px;width:100%;margin:0 auto;">
             <div style="font-size:11px;color:#ff2a2a;font-family:monospace;letter-spacing:3px;margin-bottom:14px;">/ PICK CATEGORY</div>
             ${listHtml}
         </div>
