@@ -2160,21 +2160,22 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 /* 顶部状态区 */
 .home3-top {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    z-index: 20;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    z-index: 30;
     display: flex;
-    align-items: center;          /* 垂直居中 */
+    align-items: center;
     justify-content: space-between;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
-    height: auto;
-    min-height: 58px;             /* 给一个固定最小高度方便居中 */
+    padding: 10px 12px;
+    min-height: 62px;
     gap: 8px;
-    width: 100%;
     box-sizing: border-box;
-    background: rgba(15, 10, 9, 0.42);
+    border-radius: 18px;
+    background: rgba(15, 10, 9, 0.28);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
 }
 .home3-person { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
 .home3-person.right { justify-content: flex-end; }
@@ -2283,7 +2284,7 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     position: absolute !important;
     inset: 0 !important;
     z-index: 6 !important;
-    pointer-events: none;
+    pointer-events: none !important;
 }
 
 #homePage .home3-moodline {
@@ -2302,13 +2303,15 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     object-fit: cover !important;
     opacity: 1 !important;
     display: block !important;
-}.home3-char-hotspot {
+}
+/* 人物可点热区（透明，只覆盖人物身体范围） */
+.home3-char-hotspot {
     position: absolute;
     left: 50%;
-    bottom: 18%;
+    bottom: 16%;
     transform: translateX(-50%);
-    width: 140px;
-    height: 260px;
+    width: 150px;
+    height: 280px;
     z-index: 8;
     pointer-events: auto;
     cursor: pointer;
@@ -11638,6 +11641,7 @@ var STORAGE_REGISTRY = [
     { id: 'collectedMessages', label: '💎 收藏',         type: 'idb', group: '内容' },
     { id: 'musicLibrary',      label: '💿 黑胶唱片',     type: 'idb', group: '内容' },
     { id: 'musicFiles',        label: '🎵 音乐文件(大)', type: 'idb', group: '内容' },
+{ id: 'roomAssets', label: '🏠 秦彻的家·素材与配置', type: 'idb', group: '内容' },
     
     // ===== IndexedDB 状态数据 =====
     { id: 'disabledCards',     label: '🚫 禁用字卡',     type: 'idb', group: '状态' },
@@ -11699,6 +11703,9 @@ var STORAGE_REGISTRY = [
     { id: 'mailbox_cardDeleteProb',label: '🎐 回音删除概率', type: 'ls', key: 'mailbox_cardDeleteProb',group: '设置' },
 
     // ===== localStorage 前缀 (单卡开关等) =====
+{ id: 'roomState',  label: '🏠 秦彻的家·当前状态',   type: 'ls', key: 'roomState', group: '状态' },
+{ id: 'myStatus',   label: '💭 我的状态',           type: 'ls', key: 'myStatus',  group: '状态' },
+
     { id: 'tm-off',              label: '💭 心情卡开关', type: 'ls-prefix', prefix: 'tm-off-',           group: '状态' },
     { id: 'em-off',              label: '💗 情绪卡开关', type: 'ls-prefix', prefix: 'em-off-',           group: '状态' },
     { id: 'holiday_triggered',   label: '🎉 节日已触发', type: 'ls-prefix', prefix: 'holiday_triggered_', group: '状态' }
@@ -26823,7 +26830,7 @@ async function doExportSelected(selectedIds) {
 
         if (entry.type === 'idb') data.idb[entry.id] = value;
         else if (entry.type === 'ls') data.ls[entry.key] = value;
-        else if (entry.type === 'lsPrefix') data.lsPrefix[entry.prefix] = value;
+        else if (entry.type === 'ls-prefix') data.lsPrefix[entry.prefix] = value;
         hasData = true;
     }
 
@@ -26845,15 +26852,15 @@ async function importAllData(event) {
         var isNewFormat = ('idb' in d) || ('ls' in d) || ('lsPrefix' in d);
 
         var available = [];
-        STORAGE_REGISTRY.forEach(function(entry) {
-            if (isNewFormat) {
-                if (entry.type === 'idb' && d.idb && d.idb[entry.id]) available.push(entry);
-                else if (entry.type === 'ls' && d.ls && d.ls[entry.key] !== undefined) available.push(entry);
-                else if (entry.type === 'ls-prefix' && d.lsPrefix && d.lsPrefix[entry.prefix]) available.push(entry);
-            } else {
-                if (entry.type === 'idb' && d[entry.id]) available.push(entry);
-            }
-        });
+STORAGE_REGISTRY.forEach(function(entry) {
+    if (isNewFormat) {
+        if (entry.type === 'idb' && d.idb && d.idb[entry.id]) available.push(entry);
+        else if (entry.type === 'ls' && d.ls && d.ls[entry.key] !== undefined) available.push(entry);
+        else if (entry.type === 'ls-prefix' && d.lsPrefix && d.lsPrefix[entry.prefix]) available.push(entry);
+    } else {
+        if (entry.type === 'idb' && d[entry.id]) available.push(entry);
+    }
+});
 
         if (available.length === 0) {
             showToast('⚠️ 文件里没有可导入的数据');
@@ -26906,6 +26913,9 @@ async function doImportSelected(d, isNewFormat, ids) {
         var savedTheme = localStorage.getItem('treehole_theme');
         if (savedTheme !== null) applyTheme(parseInt(savedTheme) || 0);
         updateHome();
+if (typeof window.renderHisRoomStage === 'function') {
+    window.renderHisRoomStage();
+}
     } catch(e) {
         console.warn('导入后刷新失败:', e);
     }
@@ -29546,7 +29556,7 @@ async function renderHisRoomStage() {
     }
     await applyRoomBackground();
 
-    var s = await maybeDailyRandomDress();
+    var s = getRoomState();
 if (s.action !== 'stand' && s.action !== 'sit' && s.action !== 'away') {
     s.action = pickRoomAction();
     localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
@@ -30049,6 +30059,7 @@ window.__roomGetOutfitImage = getOutfitImage;
 window.__roomGetHairImage = getHairImage;
 window.__roomSetState = setRoomState;
 window.__roomRenderStage = renderHisRoomStage;
+window.__roomDailyDress = maybeDailyRandomDress;
 
 })();
 
@@ -30101,15 +30112,20 @@ async function renderHomeCharacter() {
     var wrap = document.getElementById('home3CharWrap');
     if (!img || !wrap) return;
 
-    try {
-    // ★ 主页每次加载随机一次姿势
+try {
+    // 每天首次进入主页：自动随机换一次装（房间继承）
+    if (typeof window.__roomDailyDress === 'function') {
+        await window.__roomDailyDress();
+    }
+
+    // 每次刷新随机一次姿势
     var st = window.__roomGetState ? window.__roomGetState() : null;
     if (st) {
         var roll = Math.random();
         var next = roll < 0.10 ? 'away' : (roll < 0.60 ? 'sit' : 'stand');
         st.action = next;
         if (window.__roomSetState) window.__roomSetState({ action: next });
-        }
+    }
 
         var outfits = (typeof window.__roomGetOutfits === 'function') ? await window.__roomGetOutfits() : [];
         var outfit = outfits.find(function(o) { return o.id === st.outfitId; });
