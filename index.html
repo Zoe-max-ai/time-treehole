@@ -1807,13 +1807,15 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 /* 顶栏、底栏 悬浮，不占高度 */
 .his-room-topbar {
     position: absolute;
-    top: 0; left: 0; right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    padding: 8px 16px;
+    padding-top: calc(4px + env(safe-area-inset-top, 0px));
 }
 .his-room-topbar .room-back,
 .his-room-topbar .room-set-btn {
@@ -28905,31 +28907,10 @@ var ROOM_DIALOGUES_KEY = 'roomDialogues';
 var ROOM_STATE_KEY = 'roomState';
 var ROOM_ASSET_PREFIX = 'roomAsset_';
 
-// ===== 保透明压缩（WebP，失败回退 PNG） =====
-function compressTransparent(file, maxW, maxH) {
+function readImageDirect(file) {
     return new Promise(function(resolve, reject) {
         var reader = new FileReader();
-        reader.onload = function(e) {
-            var img = new Image();
-            img.onload = function() {
-                var w = img.width, h = img.height;
-                if (w > maxW || h > maxH) {
-                    var r = Math.min(maxW / w, maxH / h);
-                    w = Math.floor(w * r);
-                    h = Math.floor(h * r);
-                }
-                var c = document.createElement('canvas');
-                c.width = w; c.height = h;
-                var ctx = c.getContext('2d');
-                ctx.clearRect(0, 0, w, h);
-                ctx.drawImage(img, 0, 0, w, h);
-                var webp = c.toDataURL('image/webp', 0.86);
-                if (webp.indexOf('data:image/webp') === 0) resolve(webp);
-                else resolve(c.toDataURL('image/png'));
-            };
-            img.onerror = reject;
-            img.src = e.target.result;
-        };
+        reader.onload = function(e) { resolve(e.target.result); };
         reader.onerror = reject;
         reader.readAsDataURL(file);
     });
@@ -29084,7 +29065,13 @@ async function renderHisRoomStage() {
             '<div class="his-room-topbar">' +
                 '<button class="room-back" onclick="openHeartStation()">←</button>' +
                 '<span class="room-title">秦彻的家</span>' +
-                '<button class="room-set-btn" onclick="openRoomSettings()">⚙️</button>' +
+                '<button class="room-set-btn" onclick="openRoomSettings()" aria-label="设置">' +
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="12" r="3"/>' +
+        '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+    '</svg>' +
+'</button>'
+ +
             '</div>' +
             '<div class="his-room-stage" id="hisRoomStage">' +
                 '<img class="his-room-char" id="hisRoomChar" alt="">' +
@@ -29092,12 +29079,16 @@ async function renderHisRoomStage() {
             '</div>' +
             '<div class="his-room-action-bar">' +
                 '<button onclick="openRoomDress()">🕶️ 换装</button>' +
-                '<button onclick="roomCharClick()">💬 搭话</button>' +
+                '<button onclick="roomCharClick()">💗 想你</button>' +
             '</div>';
     }
     await applyRoomBackground();
 
     var s = await maybeDailyRandomDress();
+if (s.action !== 'stand' && s.action !== 'sit' && s.action !== 'away') {
+    s.action = pickRoomAction();
+    localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
+}
     var charImg = document.getElementById('hisRoomChar');
     var tip = document.getElementById('hisRoomEmptyTip');
     if (!charImg) return;
@@ -29126,8 +29117,11 @@ async function renderHisRoomStage() {
         }
     }
 
+console.log('🎯 renderHisRoomStage action=', s.action, 'outfitId=', s.outfitId, 'hair=', s.hair);
     var hairImg = await getHairImage(s.hair);
     var bodyImg = outfit ? await getOutfitImage(outfit.id, s.action === 'sit' ? 'sit' : 'stand') : null;
+
+console.log('🎯 bodyImg?', !!bodyImg, 'key=', 'outfit_' + (outfit ? outfit.id : '') + '_' + (s.action === 'sit' ? 'sit' : 'stand'));
 
     // 简化：优先显示服装整套图（你提供的素材是人物+服装一体），如果没有再尝试拼发型
     // 注：你的素材里站立/坐姿图本身已包含发型与服装，这里按服装图优先
@@ -29142,6 +29136,23 @@ async function renderHisRoomStage() {
         charImg.style.display = 'none';
         if (tip) tip.style.display = 'block';
     }
+}
+
+function refreshRoomDialogueList(dialogues) {
+    var list = document.getElementById('roomDialogueAdminList');
+    if (!list) return;
+    var sheet = list.closest('.room-modal-sheet');
+    var scrollTop = sheet ? sheet.scrollTop : 0;
+
+    list.innerHTML = dialogues.map(function(d, idx) {
+        return '<div class="room-dialogue-row">' +
+            '<input type="text" value="' + (d.text || '').replace(/"/g, '&quot;') + '" onchange="roomUpdateDialogue(' + idx + ', \'text\', this.value)">' +
+            '<input type="number" min="0" value="' + (d.weight || 1) + '" onchange="roomUpdateDialogue(' + idx + ', \'weight\', this.value)">' +
+            '<span class="room-del-btn" onclick="roomDeleteDialogue(' + idx + ')">✕</span>' +
+            '</div>';
+    }).join('');
+
+    if (sheet) sheet.scrollTop = scrollTop;
 }
 
 // ===== 点击人物：随机台词 =====
@@ -29175,22 +29186,34 @@ function showRoomBubble(text) {
 
 // ===== 随机动作循环 =====
 var roomActionTimer = null;
+
+function pickRoomAction() {
+    var r = Math.random();
+    if (r < 0.10) return 'away';      // 10% 离开
+    if (r < 0.60) return 'sit';       // 50% 坐着
+    return 'stand';                   // 40% 站着
+}
+
 function startRoomActionLoop() {
     if (roomActionTimer) clearInterval(roomActionTimer);
-    // ★ 30 分钟一次
     roomActionTimer = setInterval(function() {
         var page = document.getElementById('hisRoomPage');
         if (!page || !page.classList.contains('active')) return;
-        var r = Math.random();
-        var next = r < 0.45 ? 'stand' : (r < 0.85 ? 'sit' : 'away');
+        var next = pickRoomAction();
         setRoomState({ action: next });
         renderHisRoomStage();
     }, 30 * 60 * 1000);
 }
+// ===== 入口（每次进入/刷新随机一次姿势） =====
+var roomJustEntered = false;
 
-// ===== 入口 =====
 window.openHisRoom = async function() {
     showPage('hisRoomPage');
+    if (!roomJustEntered) {
+        roomJustEntered = true;
+        setRoomState({ action: pickRoomAction() });
+        setTimeout(function() { roomJustEntered = false; }, 500);
+    }
     await renderHisRoomStage();
     startRoomActionLoop();
 };
@@ -29456,8 +29479,8 @@ function pickFile(accept) {
 window.roomUploadHair = async function(hair) {
     var f = await pickFile('image/*');
     if (!f) return;
-    showToast('⏳ 正在压缩上传...');
-    var data = await compressTransparent(f, 600, 900);
+    showToast('⏳ 正在上传原图...');
+    var data = await readImageDirect(f);
     await roomAssetSet('hair_' + hair, data);
     showToast('✅ 已上传');
     var el = document.getElementById(hair === 'short' ? 'stHairShort' : 'stHairLong');
@@ -29467,10 +29490,8 @@ window.roomUploadHair = async function(hair) {
 window.roomUploadOutfit = async function(outfitId, part) {
     var f = await pickFile('image/*');
     if (!f) return;
-    showToast('⏳ 正在压缩上传...');
-    var maxW = part === 'thumb' ? 160 : 600;
-    var maxH = part === 'thumb' ? 160 : 900;
-    var data = await compressTransparent(f, maxW, maxH);
+    showToast('⏳ 正在上传原图...');
+    var data = await readImageDirect(f);
     await roomAssetSet('outfit_' + outfitId + '_' + part, data);
     showToast('✅ 已上传');
     if (part === 'thumb') {
@@ -29530,17 +29551,14 @@ window.roomAddDialogue = async function() {
     var dialogues = await getDialogues();
     dialogues.push({ id: 'd' + Date.now(), text: '', weight: 1, audioKey: null });
     await saveDialogues(dialogues);
-    var sm = document.getElementById('roomSettingsMask');
-    if (sm) sm.remove();
-    await openRoomSettings();
+    refreshRoomDialogueList(dialogues);
 };
+
 window.roomDeleteDialogue = async function(idx) {
     var dialogues = await getDialogues();
     dialogues.splice(idx, 1);
     await saveDialogues(dialogues);
-    var sm = document.getElementById('roomSettingsMask');
-    if (sm) sm.remove();
-    await openRoomSettings();
+    refreshRoomDialogueList(dialogues);
 };
 
 // 点击人物（房间页内）
