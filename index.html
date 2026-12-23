@@ -11266,6 +11266,7 @@ function closeAllBottomPanels() {
 function toggleMorePanel() {
     var panel = document.getElementById('morePanel');
     if (!panel) return;
+    panel.style.display = '';  
 
     // 已经打开 → 收起
     if (openBottomPanel === 'more') {
@@ -11752,58 +11753,52 @@ var summary = (data && data.summary) ? data.summary : '';
     inner += '</div>';
     b.innerHTML = inner;
 
-} else if (m.type === 'tarot_text') {
-    var inner2 = '';
-    
-    // 如果是 AI 生成的，直接显示纯文本 + 问题
-    if (m.isAi) {
-        if (m.question) {
-            inner2 += '<div style="font-size:12px;color:#999;line-height:1.6;margin-bottom:8px;">问题：' + m.question + '</div>';
+    } else if (m.type === 'tarot_text') {
+        var inner2 = '';
+
+        // 如果是 AI 生成的，直接显示纯文本
+        if (m.isAi) {
+            inner2 += '<div style="font-size:14px;color:#444;line-height:1.75;white-space:pre-wrap;">' + (m.response || '') + '</div>';
         }
-        inner2 += '<div style="font-size:14px;color:#444;line-height:1.75;white-space:pre-wrap;">' + (m.response || '') + '</div>';
-    } 
-    // 如果是本地字卡兜底，保持原来的排版
-    else {
-        var pos = m.positions || [''];
-        var posConnect = {
-            '想法': '我的想法是', '状态': '我的状态落在', '回应': '我给你的回应，是',
-            '表层': '最表层的是', '中层': '再往里一层，是', '深层': '最深处，是',
-            '现在': '现在的位置是', '未来': '未来会走到', '变化': '中间会经历的是',
-            '核心问题': '核心的问题是', '阻碍': '挡在前面的，是',
-            '建议': '我想给你的建议，是', '可能的结果': '最后可能走到的是'
-        };
+        // 如果是本地字卡兜底，保持原来的排版
+        else {
+            var pos = m.positions || [''];
+            var posConnect = {
+                '想法': '我的想法是', '状态': '我的状态落在', '回应': '我给你的回应，是',
+                '表层': '最表层的是', '中层': '再往里一层，是', '深层': '最深处，是',
+                '现在': '现在的位置是', '未来': '未来会走到', '变化': '中间会经历的是',
+                '核心问题': '核心的问题是', '阻碍': '挡在前面的，是',
+                '建议': '我想给你的建议，是', '可能的结果': '最后可能走到的是'
+            };
 
-        var sentences = m.cards.map(function(item, idx) {
-            var card = item.card;
-            var isRev = item.isReversed;
-            var data = isRev ? card.reversed : card.upright;
-            var position = pos[idx] || '';
-            var ctx = m.context || 'love';
-            var voice = window.DREAM_TAROT_VOICE && window.DREAM_TAROT_VOICE[card.name];
-            var summary = (voice && (isRev ? voice.reversed : voice.upright)) || data[ctx] || data.summary || '';
-            summary = summary.replace(/[。．\.]+$/, '');
+            var sentences = m.cards.map(function(item, idx) {
+                var card = item.card;
+                var isRev = item.isReversed;
+                var data = isRev ? card.reversed : card.upright;
+                var position = pos[idx] || '';
+                var ctx = m.context || 'love';
+                var voice = window.DREAM_TAROT_VOICE && window.DREAM_TAROT_VOICE[card.name];
+                var summary = (voice && (isRev ? voice.reversed : voice.upright)) || data[ctx] || data.summary || '';
+                summary = summary.replace(/[。．\.]+$/, '');
 
-            if (!position) {
-                return '你问我的时候，我翻到的是' + card.name + (isRev ? '逆位' : '正位') + '——' + summary;
+                if (!position) {
+                    return '你问我的时候，我翻到的是' + card.name + (isRev ? '逆位' : '正位') + '——' + summary;
+                }
+                var connect = posConnect[position] || '';
+                var isLast = (idx === m.cards.length - 1);
+                var prefix = (idx === 0) ? '你问我的时候，' : (isLast && m.cards.length > 1 ? '而' : '');
+                return prefix + connect + card.name + (isRev ? '逆位' : '正位') + '——' + summary;
+            }).join('。') + '。';
+
+            inner2 += '<div style="font-size:13.5px;color:#444;line-height:1.75;">' + sentences + '</div>';
+            if (m.response) {
+                inner2 += '<div style="font-size:13.5px;color:#444;line-height:1.75;margin-top:8px;">最后，我想和你说：' + m.response + '</div>';
             }
-            var connect = posConnect[position] || '';
-            var isLast = (idx === m.cards.length - 1);
-            var prefix = (idx === 0) ? '你问我的时候，' : (isLast && m.cards.length > 1 ? '而' : '');
-            return prefix + connect + card.name + (isRev ? '逆位' : '正位') + '——' + summary;
-        }).join('。') + '。';
-
-        if (m.question) {
-            inner2 += '<div style="font-size:12px;color:#999;line-height:1.6;margin-bottom:8px;">问题：' + m.question + '</div>';
         }
-        inner2 += '<div style="font-size:13.5px;color:#444;line-height:1.75;">' + sentences + '</div>';
-        if (m.response) {
-            inner2 += '<div style="font-size:13.5px;color:#444;line-height:1.75;margin-top:8px;">最后，我想和你说：' + m.response + '</div>';
-        }
-    }
-    
-    b.innerHTML = inner2;
 
-} else if (m.type === 'emoji') {
+        b.innerHTML = inner2;
+
+    } else if (m.type === 'emoji') {
         // 表情：不套气泡，直接显示图片
         const img = document.createElement('img');
         img.src = m.content;
@@ -11845,7 +11840,7 @@ var summary = (data && data.summary) ? data.summary : '';
     } else if (m.type === 'music') {   // ← 就是加在图片代码的下面
         var musicData = JSON.parse(m.content);
         b.innerHTML = `
-            <div onclick="window.playMusicFromChat('${musicData.id}')" style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--theme-bg);border-radius:12px;border:1px solid var(--theme-border);cursor:pointer;min-width:200px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--theme-primary)'" onmouseout="this.style.borderColor='var(--theme-border)'">
+           <div onclick="event.stopPropagation(); window.playMusicFromChat('${musicData.id}')" style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--theme-bg);border-radius:12px;border:1px solid var(--theme-border);cursor:pointer;min-width:200px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--theme-primary)'" onmouseout="this.style.borderColor='var(--theme-border)'">
                 <div style="width:40px;height:40px;border-radius:50%;background:#1a1410;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 2px var(--theme-primary);">
                     <span style="color:var(--theme-primary);font-size:18px;">💿</span>
                 </div>
@@ -11920,6 +11915,7 @@ if (m.mood && m.mood.length) {
 
             // ★ 增加拦截：如果这条消息是语音消息，点气泡就不弹菜单了
             if (m.type === 'voice') return; 
+if (m.type === 'music') return;
 
             if (e.pointerType === 'touch' || window.matchMedia("(pointer: coarse)").matches) {
                 showMessageMenu(m, b, e);
@@ -14359,9 +14355,8 @@ async function handleImageMessage(event){
     renderMsg(msg);
     autoReply();
     event.target.value = '';
-    // 关闭 + 面板
-    const morePanel = document.getElementById('morePanel');
-    if (morePanel) morePanel.style.display = 'none';
+// 关闭 + 面板
+closeAllBottomPanels();
 }
 // ============ 表情面板 ============
 async function getEmojiGroups() {
