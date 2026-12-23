@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>秦彻和笑笑的时光树洞 2.0</title>
+    <title>秦彻和笑笑的时光树洞 3.0</title>
     
     <!-- ===== PWA 核心代码 ===== -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -197,23 +197,7 @@ backdrop-filter:blur(10px);
 .home-page-inner .topbar .title{font-size:13px;letter-spacing:.32em;color:var(--theme-muted);font-weight:500;text-align:center;width:100%;}
 .home-page-inner .hero{margin-top:26px;width:100%;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
 .home-page-inner .arch{width:86%;height:64px;position:relative;color:var(--theme-border);}
-.home-page-inner .arch svg{width:100%;height:100%;display:block;}
-.home-page-inner .avatars{position:relative;margin-top:-30px;display:flex;gap:10px;z-index:3;}
-.home-page-inner .ava{width:54px;height:54px;border-radius:50%;background:var(--theme-card);border:1px solid var(--theme-primary);box-shadow:0 0 0 4px var(--theme-bg),0 6px 18px rgba(0,0,0,.10);overflow:hidden;display:flex;align-items:center;justify-content:center;}
-.home-page-inner .status{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.26em;color:var(--theme-muted);z-index:2;}
-.home-page-inner .dot{width:6px;height:6px;border-radius:50%;background:var(--theme-primary);box-shadow:0 0 8px var(--theme-primary);animation:homePulse 2.6s ease-in-out infinite;}
 @keyframes homePulse{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:1;transform:scale(1.15);}}
-.home-page-inner .quote-line{margin-top:4px;font-size:12px;letter-spacing:.12em;color:var(--theme-muted);z-index:2;font-style:italic;text-align:center;padding:0 20px;}
-.home-page-inner .divider{margin-top:14px;width:78%;height:18px;color:var(--theme-border);z-index:2;}
-.home-page-inner .creature{margin-top:10px;width:88px;height:66px;color:var(--theme-muted);opacity:.6;z-index:2;display:flex;justify-content:center;}
-.home-page-inner .creature svg{width:100%;height:100%;display:block;}
-.home-page-inner .divider svg{width:100%;height:100%;display:block;}
-.home-page-inner .grid{margin-top:36px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px;position:relative;z-index:2;box-sizing:border-box;max-width:100%;}
-.home-page-inner .card{position:relative;min-height:96px;min-width:0;padding:14px 13px 12px;border-radius:14px;background:var(--home-card-bg);border:1px solid var(--theme-border);box-shadow:0 2px 8px rgba(0,0,0,.04);color:var(--theme-text);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;overflow:hidden;}
-.home-page-inner .card:active{transform:scale(.97);}
-.home-page-inner .card .num{font-size:10px;letter-spacing:.28em;color:var(--theme-primary);margin-bottom:6px;}
-.home-page-inner .card h3{font-size:15px;line-height:1.15;font-weight:500;letter-spacing:.04em;}
-.home-page-inner .arrow{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--theme-muted);opacity:.75;}
 .home-page-inner .brand-row{margin-top:auto;padding:10px 20px 16px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:2;}
 .home-page-inner .brand{font-size:10px;letter-spacing:.2em;color:var(--theme-muted);text-align:center;opacity:.7;}
 .home-page-inner .brand em{font-style:normal;color:var(--theme-primary);margin-left:3px;letter-spacing:.1em;}
@@ -2163,6 +2147,251 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     scroll-snap-type: none;
 }
 
+
+/* ================= 桌面 3.0 · 最终版 ================= */
+#homePage .home-page-inner {
+    position: relative;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部状态区 */
+.home3-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(15, 10, 9, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.home3-person { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
+.home3-person.right { justify-content: flex-end; }
+.home3-ava {
+    width: 42px; height: 42px;
+    max-width: 42px; max-height: 42px;
+    border-radius: 50%; overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    flex-shrink: 0; background: rgba(255,255,255,0.15);
+}
+.home3-ava img {
+    width: 100% !important; height: 100% !important;
+    max-width: 42px !important; max-height: 42px !important;
+    object-fit: cover; display: block;
+}
+.home3-meta { min-width: 0; }
+.home3-name {
+    font-size: 13px; font-weight: 600; color: #fff;
+    white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.home3-status {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11px; color: rgba(255,255,255,0.72);
+    margin-top: 2px; white-space: nowrap;
+}
+.home3-status .dot { display: none !important; }
+
+/* 顶部心电图 + 爱心 */
+.home3-heartline {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    min-width: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+.hl-ecg {
+    width: 100%;
+    height: 44px;
+    display: block;
+    overflow: visible;
+}
+.ecg-line {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.88);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(255,255,255,0.35));
+}
+.hl-heart-line {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.25));
+}
+
+/* 右上：星期 + 想说的话 + 日期 */
+.home3-moodline {
+    position: absolute;
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    right: 16px; z-index: 15; text-align: right; pointer-events: none;
+}
+.home3-week {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #f3d7dd;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(128, 28, 40, 0.55);
+    border: 1px solid rgba(200,80,100,0.55);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    margin-bottom: 6px;
+}
+.home3-mood {
+    display: inline-block;          /* 让宽度只包住文字 */
+    width: auto;                    /* 不撑满 */
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    border-bottom: 1px solid rgba(255,255,255,0.55);
+    padding-bottom: 4px;
+    margin-top: 0;
+}
+.home3-date {
+    font-size: 10px; color: rgba(255,255,255,0.65);
+    margin-top: 5px; letter-spacing: 1px;
+}
+
+/* 人物层 */
+#homePage .home3-char-wrap {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 6 !important;
+    pointer-events: none;
+}
+#homePage .home3-moodline {
+    z-index: 25 !important;
+}
+#homePage .brand-row {
+    z-index: 25 !important;
+}
+#homePage .home3-char {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+    display: block !important;
+}
+/* 左侧三小卡 */
+.home3-side-cards {
+    position: absolute !important;
+    left: 14px !important;
+    top: calc(118px + env(safe-area-inset-top, 0px)) !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 18 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+.home3-card-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; cursor: pointer;
+}
+.home3-mini-card {
+    width: 72px; height: 72px;
+    border-radius: 14px;
+    background: rgba(20, 12, 10, 0.42);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    transition: transform 0.2s;
+}
+.home3-card-item:active .home3-mini-card { transform: scale(0.95); }
+.home3-mini-card.has-bg::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background-image: var(--card-bg-image);
+    background-size: var(--card-bg-size, 100%);
+    background-position: var(--card-bg-position, center);
+    background-repeat: no-repeat;
+    opacity: var(--card-bg-opacity, 1);
+    pointer-events: none;
+}
+.home3-card-item .mini-name {
+    font-size: 11px; color: #fff; letter-spacing: 1px;
+    text-align: center; text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+/* 右下圆卡 */
+.home3-round-wrap {
+    position: absolute !important;
+    right: 18px !important;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 18 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+.home3-round-wrap .round-name {
+    font-size: 12px; font-weight: 600; color: #fff;
+    letter-spacing: 2px; text-shadow: 0 1px 5px rgba(0,0,0,0.6);
+}
+.home3-round-card {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(20, 12, 10, 0.45);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    cursor: pointer; overflow: hidden; position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.32);
+    transition: transform 0.2s;
+    display: flex;               /* ★ 新增：文字居中 */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.home3-round-card .round-name {
+    position: relative; z-index: 1;
+    font-size: 12px; font-weight: 600; color: #fff;
+    letter-spacing: 1.5px; line-height: 1.3;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.6);
+}
+.home3-round-wrap:active .home3-round-card { transform: scale(0.94); }
+.home3-round-card.has-bg::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background-image: var(--card-bg-image);
+    background-size: var(--card-bg-size, 100%);
+    background-position: var(--card-bg-position, center);
+    background-repeat: no-repeat;
+    opacity: var(--card-bg-opacity, 1);
+    pointer-events: none;
+}
+
+/* 底部品牌 */
+#homePage .brand-row {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    z-index: 15; padding: 10px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex; justify-content: center; pointer-events: none;
+}
+#homePage .brand {
+    font-size: 10px; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.55); text-align: center;
+}
+#homePage .brand em { font-style: normal; color: #e0455a; margin-left: 3px; }
+
     </style>
 <!-- ===== 农历库 ===== -->
     <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"></script>
@@ -2192,66 +2421,119 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 <!-- 所有页面HTML结构（完整保留） -->
 <div class="page active" id="homePage">
   <div class="home-page-inner" id="homeInner">
+    <!-- 背景层（bgInit 会注入 .bg-layer-standalone） -->
 
-<div style="display:block;width:100%;text-align:center;padding-top:30px;">
-    <span style="font-size:13px;letter-spacing:.32em;color:var(--theme-muted);font-weight:500;">我们的时光</span>
+<!-- 顶部状态区（整栏半透明打底） -->
+<div class="home3-top">
+  <div class="home3-person left">
+    <div class="home3-ava" onclick="document.getElementById('contactAvatarInput').click()">
+      <img id="homeContactAvatar" src="" alt="">
+    </div>
+    <div class="home3-meta">
+      <div class="home3-name" id="home3ContactName">秦彻</div>
+      <div class="home3-status"><span id="homeStatusText">休息中</span></div>
+    </div>
+  </div>
+
+<div class="home3-heartline">
+  <svg class="hl-ecg" viewBox="0 0 260 60" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <filter id="ecgGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.2" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+<radialGradient id="heartGrad" cx="50%" cy="35%" r="70%">
+  <stop offset="0%" stop-color="#ffffff"/>
+  <stop offset="65%" stop-color="#ffe3ec"/>
+  <stop offset="100%" stop-color="#f08aa5"/>
+</radialGradient>
+    </defs>
+
+    <!-- 左侧 ECG -->
+    <path class="ecg-line" filter="url(#ecgGlow)"
+      d="M 6 30 L 46 30 L 54 30 L 58 20 L 62 42 L 66 30 L 76 30 L 84 36 L 92 26 L 100 30 L 112 30" />
+    <!-- 右侧 ECG（镜像） -->
+    <path class="ecg-line" filter="url(#ecgGlow)"
+      d="M 254 30 L 214 30 L 206 30 L 202 20 L 198 42 L 194 30 L 184 30 L 176 36 L 168 26 L 160 30 L 148 30" />
+
+    <!-- 小点装饰 -->
+<circle cx="88" cy="18" r="1.6" fill="rgba(255,255,255,0.75)"/>
+<circle cx="72" cy="42" r="1" fill="rgba(255,255,255,0.45)"/>
+<circle cx="172" cy="18" r="1.6" fill="rgba(255,255,255,0.75)"/>
+<circle cx="188" cy="42" r="1" fill="rgba(255,255,255,0.45)"/>
+
+<!-- 中间爱心：线条版，不跳动 -->
+<path class="hl-heart-line"
+      d="M130 44
+         C130 44, 114 34, 114 23
+         A 8.5 8.5 0 0 1 130 17.5
+         A 8.5 8.5 0 0 1 146 23
+         C146 34, 130 44, 130 44 Z"
+      fill="none" />
+    </g>
+  </svg>
 </div>
 
-<div class="hero" id="heroComponent"></div>
-
-    <div class="grid">
-<div class="card" onclick="checkLock(this, openChatPage)">
-    <svg class="deco" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M14 28 a12 12 0 0 1 12 -12 h6 l8 -8 v8 a12 12 0 0 1 12 12 v12 a12 12 0 0 1 -12 12 h-6 l-8 8 v-8 a12 12 0 0 1 -12 -12 z"/>
-        <line x1="22" y1="28" x2="42" y2="28" stroke-linecap="round"/>
-        <line x1="22" y1="34" x2="36" y2="34" stroke-linecap="round"/>
-    </svg>
-    <div class="num">I</div>
-    <h3>私语闲叙</h3>
-    <div class="arrow">→</div>
-</div>
-      <div class="card" onclick="openWordCardLibrary()">
-<svg class="deco" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
-    <rect x="12" y="8" width="40" height="48" rx="3"/>
-    <line x1="20" y1="18" x2="44" y2="18"/>
-    <line x1="20" y1="26" x2="44" y2="26"/>
-    <line x1="20" y1="34" x2="36" y2="34"/>
-    <circle cx="46" cy="14" r="3"/>
-</svg>
-<div class="num">II</div>
-        <h3>笺语成册</h3>
-        <div class="arrow">→</div>
-      </div>
-      <div class="card" onclick="openHeartStation()">
-<svg class="deco" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
-    <path d="M32 52 C32 52, 12 40, 12 24 A10 10 0 0 1 32 14 A10 10 0 0 1 52 24 C52 40, 32 52, 32 52 Z"/>
-    <circle cx="32" cy="24" r="4"/>
-</svg>
-        <div class="num">III</div>
-        <h3>心动小站</h3>
-        <div class="arrow">→</div>
-      </div>
-      <div class="card" onclick="openOurUniverse()">
-<svg class="deco" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
-    <circle cx="32" cy="32" r="22" stroke-dasharray="2 4"/>
-    <circle cx="32" cy="32" r="12"/>
-    <line x1="32" y1="6" x2="32" y2="14"/>
-    <line x1="32" y1="50" x2="32" y2="58"/>
-    <line x1="6" y1="32" x2="14" y2="32"/>
-    <line x1="50" y1="32" x2="58" y2="32"/>
-</svg>
-        <div class="num">IV</div>
-        <h3>此间万象</h3>
-        <div class="arrow">→</div>
+  <div class="home3-person right">
+    <div class="home3-meta" style="text-align:right;">
+      <div class="home3-name" id="home3MyName">笑笑</div>
+      <div class="home3-status" onclick="editMyStatus()" style="cursor:pointer;justify-content:flex-end;">
+        <span id="home3MyStatus">休息中</span>
       </div>
     </div>
-
-    <div class="brand-row">
-      <div class="brand" id="homeFooter">秦彻和笑笑的时光树洞 <em>2.0</em></div>
+    <div class="home3-ava" onclick="document.getElementById('myAvatarInput').click()">
+      <img id="homeMyAvatar" src="" alt="">
     </div>
-
   </div>
 </div>
+
+<!-- 右上：星期圆框 + 想说的话 + 日期 -->
+<div class="home3-moodline">
+<div class="home3-week" id="home3Week">星期三</div>
+<div class="mood-line-wrap">
+  <div class="home3-mood" id="homeMoodPreview">今天也在想你。</div>
+</div>
+<div class="home3-date" id="home3Date">12月25日</div>
+</div>
+
+<!-- 人物层 -->
+<div class="home3-char-wrap" id="home3CharWrap" onclick="openHisRoom()">
+  <img id="home3Char" class="home3-char" alt="">
+</div>
+
+<!-- 左侧三小卡：卡内空白 + 字在下面 -->
+<div class="home3-side-cards">
+  <div class="home3-card-item" onclick="openWordCardLibrary()">
+    <div class="home3-mini-card has-bg" data-card="2"></div>
+    <div class="mini-name">笺语成册</div>
+  </div>
+  <div class="home3-card-item" onclick="openHeartStation()">
+    <div class="home3-mini-card has-bg" data-card="3"></div>
+    <div class="mini-name">心动小站</div>
+  </div>
+  <div class="home3-card-item" onclick="openOurUniverse()">
+    <div class="home3-mini-card has-bg" data-card="4"></div>
+    <div class="mini-name">此间万象</div>
+  </div>
+</div>
+
+<div class="home3-round-wrap">
+  <div class="home3-round-card has-bg" data-card="1" onclick="checkLock(this, openChatPage)">
+    <span class="round-name">私语闲叙</span>
+  </div>
+</div>
+
+<!-- 底部品牌 -->
+<div class="brand-row">
+  <div class="brand" id="homeFooter">秦彻和笑笑的时光树洞 <em>3.0</em></div>
+</div>
+  </div>
+</div>
+
+
 <div class="page" id="voiceRoomPage">
     <div class="navbar">
         <button class="back-btn" onclick="goHome()">←</button>
@@ -7206,6 +7488,8 @@ async function renderStoryHome() {
                 margin-top: 2px;
             }
 
+
+
         </style>
 
         <div class="story-page">
@@ -10655,9 +10939,10 @@ async function bgSaveCardBgs() {
 }
 
 function applyCardBgs() {
-    var cards = document.querySelectorAll('.home-page-inner .card');
-    cards.forEach(function(card, idx) {
-        var bg = bgCardBgs[idx + 1];
+    var cards = document.querySelectorAll('.home3-mini-card[data-card], .home3-round-card[data-card]');
+    cards.forEach(function(card) {
+        var idx = parseInt(card.dataset.card, 10);
+        var bg = bgCardBgs[idx];
         if (bg && bg.image) {
             card.classList.add('has-bg');
             card.style.setProperty('--card-bg-image', 'url(' + bg.image + ')');
@@ -20698,16 +20983,21 @@ h += '</div>';
 
 h += '<div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--theme-border);">';
 h += '<div style="font-size:12px;font-weight:600;color:var(--theme-text);margin-bottom:8px;">🃏 卡片背景</div>';
+var CARD_NAMES = { 1: '私语闲叙', 2: '笺语成册', 3: '心动小站', 4: '此间万象' };
+
 h += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">';
 for (var ci = 1; ci <= 4; ci++) {
     var bgItem = bgCardBgs[ci];
-var bgImg = (bgItem && bgItem.image) ? bgItem.image : '';
-    h += '<div style="position:relative;aspect-ratio:1;border-radius:10px;border:1px solid var(--theme-border);cursor:pointer;overflow:hidden;background:' + (bgImg ? 'url(' + bgImg + ') center/cover' : 'var(--theme-bg)') + ';display:flex;align-items:center;justify-content:center;" onclick="bgUploadCardBg(' + ci + ')">';
+    var bgImg = (bgItem && bgItem.image) ? bgItem.image : '';
+    h += '<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">';
+    h += '<div style="position:relative;width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--theme-border);cursor:pointer;overflow:hidden;background:' + (bgImg ? 'url(' + bgImg + ') center/cover' : 'var(--theme-bg)') + ';display:flex;align-items:center;justify-content:center;" onclick="bgUploadCardBg(' + ci + ')">';
     if (!bgImg) {
         h += '<span style="font-size:18px;color:var(--theme-muted);">+</span>';
     } else {
         h += '<span onclick="event.stopPropagation();bgClearCardBg(' + ci + ')" style="position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,0.5);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">✕</span>';
     }
+    h += '</div>';
+    h += '<div style="font-size:10px;color:var(--theme-muted);text-align:center;white-space:nowrap;">' + CARD_NAMES[ci] + '</div>';
     h += '</div>';
 }
 h += '</div>';
@@ -28881,6 +29171,138 @@ window.buildVoiceCardHTML = buildVoiceCardHTML;
 window.toggleKeepAlive = toggleKeepAlive;
 window.cycleChatBubbleMode = cycleChatBubbleMode;
 
+/* ================= 桌面 3.0 收尾 ================= */
+(function() {
+'use strict';
+
+// ===== 我的状态编辑 =====
+window.editMyStatus = function() {
+    var cur = localStorage.getItem('myStatus') || '休息中';
+    var dialogRef = null;
+    createDialog({
+        title: '我的状态',
+        message: '现在在做什么？',
+        content: '<input type="text" id="myStatusInput" value="' + cur.replace(/"/g, '&quot;') + '" placeholder="比如：休息中 / 学习中 / 想你了" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--theme-input-border);font-size:14px;outline:none;box-sizing:border-box;margin-bottom:12px;background:var(--theme-input-bg);color:var(--theme-text);">',
+        width: '300px',
+        buttons: [
+            { text: '取消' },
+            { text: '保存', primary: true, onClick: function() {
+                var inp = document.getElementById('myStatusInput');
+                var val = (inp && inp.value.trim()) || '休息中';
+                localStorage.setItem('myStatus', val);
+                var el = document.getElementById('home3MyStatus');
+                if (el) el.textContent = val;
+                showToast('✅ 已更新');
+            }}
+        ],
+        onOpen: function(d) {
+            dialogRef = d;
+            var inp = d.querySelector('#myStatusInput');
+            if (inp) { inp.focus(); inp.select(); }
+        }
+    });
+};
+
+// ===== 星期 + 日期 =====
+function updateWeekDate() {
+    var now = new Date();
+    var weeks = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    var weekEl = document.getElementById('home3Week');
+    var dateEl = document.getElementById('home3Date');
+    if (weekEl) weekEl.textContent = weeks[now.getDay()];
+    if (dateEl) dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日';
+}
+
+// ===== 桌面人物渲染（复用房间状态） =====
+async function renderHomeCharacter() {
+    var img = document.getElementById('home3Char');
+    var wrap = document.getElementById('home3CharWrap');
+    if (!img || !wrap) return;
+
+    try {
+        var st = (typeof window.__roomGetState === 'function') ? window.__roomGetState() : null;
+        if (!st) { img.removeAttribute('src'); return; }
+
+        if (st.action === 'away') {
+            img.style.opacity = '0';
+            img.removeAttribute('src');
+            return;
+        }
+
+        var outfits = (typeof window.__roomGetOutfits === 'function') ? await window.__roomGetOutfits() : [];
+        var outfit = outfits.find(function(o) { return o.id === st.outfitId; });
+        if (!outfit) {
+            var pool = outfits.filter(function(o) {
+                return st.hair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+            });
+            if (pool.length) outfit = pool[0];
+        }
+        if (!outfit) { img.removeAttribute('src'); return; }
+
+        var part = st.action === 'sit' ? 'sit' : 'stand';
+        var src = null;
+        if (typeof window.__roomGetOutfitImage === 'function') {
+            src = await window.__roomGetOutfitImage(outfit.id, part);
+            if (!src) src = await window.__roomGetOutfitImage(outfit.id, 'stand');
+        }
+        if (!src && typeof window.__roomGetHairImage === 'function') {
+            src = await window.__roomGetHairImage(st.hair);
+        }
+        if (src) {
+            img.src = src;
+            img.style.opacity = '1';
+            img.style.display = 'block';
+        } else {
+            img.removeAttribute('src');
+        }
+    } catch(e) {
+        console.warn('桌面人物渲染失败', e);
+    }
+}
+
+// ===== 覆盖 updateHome =====
+var _origUpdateHome = window.updateHome;
+window.updateHome = function() {
+    // 调原函数保底（有些旧逻辑可能还在用）
+    if (typeof _origUpdateHome === 'function') {
+        try { _origUpdateHome(); } catch(e) {}
+    }
+
+    var ca = document.getElementById('homeContactAvatar');
+    var ma = document.getElementById('homeMyAvatar');
+    if (ca) ca.src = getAvatar('contact');
+    if (ma) ma.src = getAvatar('me');
+
+    var cn = document.getElementById('home3ContactName');
+    if (cn) cn.textContent = S.contactName || '秦彻';
+    var mn = document.getElementById('home3MyName');
+    if (mn) mn.textContent = S.myName || '笑笑';
+
+    var st = document.getElementById('homeStatusText');
+    if (st) st.textContent = S.contactStatus || '在线';
+
+    var ms = document.getElementById('home3MyStatus');
+    if (ms) ms.textContent = localStorage.getItem('myStatus') || '休息中';
+
+    var mood = document.getElementById('homeMoodPreview');
+    if (mood) mood.textContent = S.contactMood || '今天也在想你。';
+
+    updateWeekDate();
+    renderHomeCharacter();
+};
+
+// 进入桌面时也刷新一次人物和日期
+window.addEventListener('pageshow', function() {
+    if (typeof window.updateHome === 'function') window.updateHome();
+});
+
+// 暴露
+window.editMyStatus = window.editMyStatus;
+window.renderHomeCharacter = renderHomeCharacter;
+window.updateWeekDate = updateWeekDate;
+
+})();
+
 /* ============================================================
    ===== 秦彻的家（他的房间）完整模块 =====
    ============================================================ */
@@ -29581,8 +30003,149 @@ window.roomCharClick = roomCharClick;
 window.openHisRoom = window.openHisRoom;
 window.openRoomSettings = window.openRoomSettings;
 window.openRoomDress = window.openRoomDress;
+window.__roomGetState = getRoomState;
+window.__roomGetOutfits = getOutfits;
+window.__roomGetOutfitImage = getOutfitImage;
+window.__roomGetHairImage = getHairImage;
+window.__roomSetState = setRoomState;
+window.__roomRenderStage = renderHisRoomStage;
 
 })();
+
+
+/* ================= 桌面 3.0 收尾 ================= */
+(function() {
+'use strict';
+
+// ===== 我的状态编辑 =====
+window.editMyStatus = function() {
+    var cur = localStorage.getItem('myStatus') || '休息中';
+    var dialogRef = null;
+    createDialog({
+        title: '我的状态',
+        message: '现在在做什么？',
+        content: '<input type="text" id="myStatusInput" value="' + cur.replace(/"/g, '&quot;') + '" placeholder="比如：休息中 / 学习中 / 想你了" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--theme-input-border);font-size:14px;outline:none;box-sizing:border-box;margin-bottom:12px;background:var(--theme-input-bg);color:var(--theme-text);">',
+        width: '300px',
+        buttons: [
+            { text: '取消' },
+            { text: '保存', primary: true, onClick: function() {
+                var inp = document.getElementById('myStatusInput');
+                var val = (inp && inp.value.trim()) || '休息中';
+                localStorage.setItem('myStatus', val);
+                var el = document.getElementById('home3MyStatus');
+                if (el) el.textContent = val;
+                showToast('✅ 已更新');
+            }}
+        ],
+        onOpen: function(d) {
+            dialogRef = d;
+            var inp = d.querySelector('#myStatusInput');
+            if (inp) { inp.focus(); inp.select(); }
+        }
+    });
+};
+
+// ===== 星期 + 日期 =====
+function updateWeekDate() {
+    var now = new Date();
+    var weeks = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    var weekEl = document.getElementById('home3Week');
+    var dateEl = document.getElementById('home3Date');
+    if (weekEl) weekEl.textContent = weeks[now.getDay()];
+    if (dateEl) dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日';
+}
+
+// ===== 桌面人物渲染（复用房间状态） =====
+async function renderHomeCharacter() {
+    var img = document.getElementById('home3Char');
+    var wrap = document.getElementById('home3CharWrap');
+    if (!img || !wrap) return;
+
+    try {
+        var st = (typeof window.__roomGetState === 'function') ? window.__roomGetState() : null;
+        if (!st) { img.removeAttribute('src'); return; }
+
+        if (st.action === 'away') {
+            img.style.opacity = '0';
+            img.removeAttribute('src');
+            return;
+        }
+
+        var outfits = (typeof window.__roomGetOutfits === 'function') ? await window.__roomGetOutfits() : [];
+        var outfit = outfits.find(function(o) { return o.id === st.outfitId; });
+        if (!outfit) {
+            var pool = outfits.filter(function(o) {
+                return st.hair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+            });
+            if (pool.length) outfit = pool[0];
+        }
+        if (!outfit) { img.removeAttribute('src'); return; }
+
+        var part = st.action === 'sit' ? 'sit' : 'stand';
+        var src = null;
+        if (typeof window.__roomGetOutfitImage === 'function') {
+            src = await window.__roomGetOutfitImage(outfit.id, part);
+            if (!src) src = await window.__roomGetOutfitImage(outfit.id, 'stand');
+        }
+        if (!src && typeof window.__roomGetHairImage === 'function') {
+            src = await window.__roomGetHairImage(st.hair);
+        }
+        if (src) {
+            img.src = src;
+            img.style.opacity = '1';
+            img.style.display = 'block';
+        } else {
+            img.removeAttribute('src');
+        }
+    } catch(e) {
+        console.warn('桌面人物渲染失败', e);
+    }
+}
+
+// ===== 覆盖 updateHome =====
+var _origUpdateHome = window.updateHome;
+window.updateHome = function() {
+    // 调原函数保底（有些旧逻辑可能还在用）
+    if (typeof _origUpdateHome === 'function') {
+        try { _origUpdateHome(); } catch(e) {}
+    }
+
+    var ca = document.getElementById('homeContactAvatar');
+    var ma = document.getElementById('homeMyAvatar');
+    if (ca) ca.src = getAvatar('contact');
+    if (ma) ma.src = getAvatar('me');
+
+    var cn = document.getElementById('home3ContactName');
+    if (cn) cn.textContent = S.contactName || '秦彻';
+    var mn = document.getElementById('home3MyName');
+    if (mn) mn.textContent = S.myName || '笑笑';
+
+    var st = document.getElementById('homeStatusText');
+    if (st) st.textContent = S.contactStatus || '在线';
+
+    var ms = document.getElementById('home3MyStatus');
+    if (ms) ms.textContent = localStorage.getItem('myStatus') || '休息中';
+
+    var mood = document.getElementById('homeMoodPreview');
+    if (mood) mood.textContent = S.contactMood || '今天也在想你。';
+
+    updateWeekDate();
+    renderHomeCharacter();
+};
+
+// 进入桌面时也刷新一次人物和日期
+window.addEventListener('pageshow', function() {
+    if (typeof window.updateHome === 'function') window.updateHome();
+});
+
+// 暴露
+window.editMyStatus = window.editMyStatus;
+window.renderHomeCharacter = renderHomeCharacter;
+window.updateWeekDate = updateWeekDate;
+
+})();
+
+
 
 window.testSendVoice = async function() {
     var voiceCards = await dbGetAll('voiceCards');
@@ -29979,6 +30542,7 @@ document.addEventListener('click', function(e) {
         }
     }
 });
+
 
 </script>
 <div id="lockInputPanel">
