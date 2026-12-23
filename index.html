@@ -1962,27 +1962,26 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 /* ===== 秦彻的家 · 人物对齐修正 ===== */
 /* 舞台：占满整个容器 */
 .his-room-stage {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 5 !important;
     overflow: hidden;
 }
 
 /* 人物层：和背景完全同尺寸、同定位、同 cover 规则 */
 .his-room-char {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;          /* ★ 和背景 cover 一致 */
-    object-position: center;    /* ★ 和背景 center 一致 */
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
     pointer-events: auto;
     cursor: pointer;
-    transition: opacity .35s ease;
-    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    opacity: 1;
+    z-index: 6;
 }
 .his-room-char.away { opacity: 0; pointer-events: none; }
-
 
 /* ===== 游戏风换装全屏页 ===== */
 .room-dress-full {
@@ -2164,9 +2163,11 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     top: 0; left: 0; right: 0;
     z-index: 20;
     display: flex;
-    align-items: center;
+    align-items: center;          /* 垂直居中 */
     justify-content: space-between;
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+    height: auto;
+    min-height: 58px;             /* 给一个固定最小高度方便居中 */
     gap: 8px;
     width: 100%;
     box-sizing: border-box;
@@ -2238,10 +2239,16 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 
 /* 右上：星期 + 想说的话 + 日期 */
 .home3-moodline {
-    position: absolute;
-    top: calc(72px + env(safe-area-inset-top, 0px));
-    right: 16px; z-index: 15; text-align: right; pointer-events: none;
+    position: absolute !important;
+    top: calc(118px + env(safe-area-inset-top, 0px)) !important;
+    right: 16px !important;
+    left: auto !important;
+    z-index: 40 !important;
+    text-align: right !important;
+    pointer-events: none !important;
+    max-width: 42% !important;
 }
+
 .home3-week {
     display: inline-block;
     font-size: 10px;
@@ -2255,15 +2262,16 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     margin-bottom: 6px;
 }
 .home3-mood {
-    display: inline-block;          /* 让宽度只包住文字 */
-    width: auto;                    /* 不撑满 */
+    display: inline-block;
+    width: auto;
     font-size: 15px;
     font-weight: 500;
-    color: #fff;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.45);
-    border-bottom: 1px solid rgba(255,255,255,0.55);
+    color: #ffffff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
     padding-bottom: 4px;
     margin-top: 0;
+    opacity: 1 !important;
 }
 .home3-date {
     font-size: 10px; color: rgba(255,255,255,0.65);
@@ -2277,6 +2285,7 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     z-index: 6 !important;
     pointer-events: none;
 }
+
 #homePage .home3-moodline {
     z-index: 25 !important;
 }
@@ -2284,6 +2293,8 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     z-index: 25 !important;
 }
 #homePage .home3-char {
+    pointer-events: none !important;
+    cursor: default;
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -2291,6 +2302,18 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     object-fit: cover !important;
     opacity: 1 !important;
     display: block !important;
+}.home3-char-hotspot {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 260px;
+    z-index: 8;
+    pointer-events: auto;
+    cursor: pointer;
+    background: transparent;
+    border-radius: 50%;
 }
 /* 左侧三小卡 */
 .home3-side-cards {
@@ -2387,10 +2410,23 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     display: flex; justify-content: center; pointer-events: none;
 }
 #homePage .brand {
+    pointer-events: auto !important;   /* ★ 3.0 可点 */
+    cursor: pointer;
+    position: relative;
+    z-index: 41;
     font-size: 10px; letter-spacing: 0.2em;
     color: rgba(255,255,255,0.55); text-align: center;
 }
 #homePage .brand em { font-style: normal; color: #e0455a; margin-left: 3px; }
+
+#homePage .home3-round-wrap {
+    z-index: 40 !important;
+    pointer-events: auto !important;
+}
+#homePage .home3-round-card {
+    pointer-events: auto !important;
+    cursor: pointer;
+}
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -2500,8 +2536,9 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 </div>
 
 <!-- 人物层 -->
-<div class="home3-char-wrap" id="home3CharWrap" onclick="openHisRoom()">
+<div class="home3-char-wrap" id="home3CharWrap">
   <img id="home3Char" class="home3-char" alt="">
+  <div class="home3-char-hotspot" onclick="openHisRoom()"></div>
 </div>
 
 <!-- 左侧三小卡：卡内空白 + 字在下面 -->
@@ -26759,7 +26796,7 @@ async function renderDataManage() {
 
     document.getElementById('dataManageContent').innerHTML = html;
 }
-async function exportChat(){const msgs=await dbGetAll('messages');msgs.sort((a,b)=>a.timestamp-b.timestamp);let t='秦彻和笑笑的时光树洞 2.0\n'+'='.repeat(30)+'\n\n';msgs.forEach(m=>{const s=m.sender==='me'?S.myName:S.contactName;const c=m.type==='text'?m.content:(m.type==='emoji'?'[表情]':'[图片]');t+='['+new Date(m.timestamp).toLocaleString('zh-CN')+'] '+s+': '+c+'\n';});downloadBlob(t,'聊天记录.txt');}
+async function exportChat(){const msgs=await dbGetAll('messages');msgs.sort((a,b)=>a.timestamp-b.timestamp);let t='秦彻和笑笑的时光树洞 3.0\n'+'='.repeat(30)+'\n\n';msgs.forEach(m=>{const s=m.sender==='me'?S.myName:S.contactName;const c=m.type==='text'?m.content:(m.type==='emoji'?'[表情]':'[图片]');t+='['+new Date(m.timestamp).toLocaleString('zh-CN')+'] '+s+': '+c+'\n';});downloadBlob(t,'聊天记录.txt');}
 
 function exportAll() {
     showStoragePicker(
@@ -29220,14 +29257,14 @@ async function renderHomeCharacter() {
     if (!img || !wrap) return;
 
     try {
-        var st = (typeof window.__roomGetState === 'function') ? window.__roomGetState() : null;
-        if (!st) { img.removeAttribute('src'); return; }
-
-        if (st.action === 'away') {
-            img.style.opacity = '0';
-            img.removeAttribute('src');
-            return;
-        }
+var st = window.__roomGetState ? window.__roomGetState() : null;
+if (st) {
+    var roll = Math.random();
+    var next = roll < 0.10 ? 'away' : (roll < 0.60 ? 'sit' : 'stand');
+    st.action = next;
+    if (window.__roomSetState) window.__roomSetState({ action: next });
+}
+        
 
         var outfits = (typeof window.__roomGetOutfits === 'function') ? await window.__roomGetOutfits() : [];
         var outfit = outfits.find(function(o) { return o.id === st.outfitId; });
@@ -29300,6 +29337,10 @@ window.addEventListener('pageshow', function() {
 window.editMyStatus = window.editMyStatus;
 window.renderHomeCharacter = renderHomeCharacter;
 window.updateWeekDate = updateWeekDate;
+
+window.addEventListener('load', function() {
+    if (typeof window.updateHome === 'function') window.updateHome();
+});
 
 })();
 
@@ -29632,23 +29673,21 @@ function pickRoomAction() {
 function startRoomActionLoop() {
     if (roomActionTimer) clearInterval(roomActionTimer);
     roomActionTimer = setInterval(function() {
-        var page = document.getElementById('hisRoomPage');
-        if (!page || !page.classList.contains('active')) return;
         var next = pickRoomAction();
         setRoomState({ action: next });
-        renderHisRoomStage();
-    }, 30 * 60 * 1000);
+        // 如果当前在房间页，重绘房间；如果在主页，重绘主页
+        if (document.getElementById('hisRoomPage').classList.contains('active')) {
+            renderHisRoomStage();
+        }
+        if (typeof window.updateHome === 'function') window.updateHome();
+    }, 5 * 60 * 1000);
 }
 // ===== 入口（每次进入/刷新随机一次姿势） =====
 var roomJustEntered = false;
 
 window.openHisRoom = async function() {
     showPage('hisRoomPage');
-    if (!roomJustEntered) {
-        roomJustEntered = true;
-        setRoomState({ action: pickRoomAction() });
-        setTimeout(function() { roomJustEntered = false; }, 500);
-    }
+    // ★ 不再随机，继承主页/已有状态
     await renderHisRoomStage();
     startRoomActionLoop();
 };
@@ -29809,6 +29848,7 @@ window.roomSaveDress = async function() {
     localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
     closeRoomDress();
     await renderHisRoomStage();
+    if (typeof window.updateHome === 'function') window.updateHome();   // ★ 同步主页人物
     showToast('✅ 已换装');
 };
 
@@ -30062,13 +30102,13 @@ async function renderHomeCharacter() {
     if (!img || !wrap) return;
 
     try {
-        var st = (typeof window.__roomGetState === 'function') ? window.__roomGetState() : null;
-        if (!st) { img.removeAttribute('src'); return; }
-
-        if (st.action === 'away') {
-            img.style.opacity = '0';
-            img.removeAttribute('src');
-            return;
+    // ★ 主页每次加载随机一次姿势
+    var st = window.__roomGetState ? window.__roomGetState() : null;
+    if (st) {
+        var roll = Math.random();
+        var next = roll < 0.10 ? 'away' : (roll < 0.60 ? 'sit' : 'stand');
+        st.action = next;
+        if (window.__roomSetState) window.__roomSetState({ action: next });
         }
 
         var outfits = (typeof window.__roomGetOutfits === 'function') ? await window.__roomGetOutfits() : [];
