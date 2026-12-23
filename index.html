@@ -1782,7 +1782,391 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     border-color: var(--theme-primary);
 }
 
+/* ===== 秦彻的家 · 基础布局 ===== */
+#hisRoomPage {
+    background: #141010;
+}
+#hisRoomInner {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.his-room-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+.his-room-bg.dim {
+    background-color: #1c1512;
+}
+.his-room-topbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    flex-shrink: 0;
+}
+.his-room-topbar .room-back,
+.his-room-topbar .room-set-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.his-room-topbar .room-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+.his-room-action-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+    flex-shrink: 0;
+}
+.his-room-action-bar button {
+    padding: 8px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+.his-room-action-bar button:active { transform: scale(0.96); }
+.his-room-empty-tip {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    text-align: center;
+    background: rgba(0,0,0,0.35);
+    padding: 8px 14px;
+    border-radius: 14px;
+    backdrop-filter: blur(4px);
+}
+.his-room-bubble {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+    transform: translateX(-50%);
+    z-index: 20;
+    max-width: 80%;
+    background: rgba(255,255,255,0.94);
+    color: #3a2a20;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    animation: roomBubbleIn 0.25s ease;
+    pointer-events: none;
+}
+@keyframes roomBubbleIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.96); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
 
+/* ===== 房间弹层通用 ===== */
+.room-modal-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.room-modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: var(--theme-card, #fff);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    max-height: 82vh;
+    overflow-y: auto;
+    animation: roomSheetUp 0.25s ease;
+}
+@keyframes roomSheetUp {
+    from { transform: translateY(24px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.room-modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--theme-text, #333);
+    text-align: center;
+    margin-bottom: 14px;
+}
+/* 素材管理内部行样式（如果也被删了，一起补上） */
+.room-asset-section { margin-bottom: 18px; }
+.room-asset-section h4 { font-size: 13px; color: var(--theme-muted, #888); margin-bottom: 8px; }
+.room-outfit-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; border: 1px solid var(--theme-border, #eee);
+    border-radius: 12px; margin-bottom: 8px; background: var(--theme-card, #fff);
+}
+.room-outfit-thumb {
+    width: 46px; height: 46px; border-radius: 10px; background: #f5f5f5;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; font-size: 12px; color: #bbb;
+}
+.room-outfit-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.room-outfit-info { flex: 1; min-width: 0; }
+.room-outfit-name {
+    font-size: 13px; font-weight: 600; color: var(--theme-text, #333);
+    background: transparent; border: none; outline: none; width: 100%;
+}
+.room-outfit-style {
+    display: inline-block; font-size: 11px; color: var(--theme-muted, #888);
+    margin-top: 2px; cursor: pointer;
+}
+.room-outfit-uploads { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.room-outfit-uploads label {
+    font-size: 10px; padding: 4px 8px; border-radius: 8px;
+    border: 1px dashed var(--theme-border, #ddd); color: var(--theme-muted, #888); cursor: pointer;
+}
+.room-del-btn { color: #e05252; font-size: 16px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+.room-dialogue-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.room-dialogue-row input[type="text"] {
+    flex: 1; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--theme-input-border, #ddd);
+    background: var(--theme-input-bg, #fff); color: var(--theme-text, #333);
+    font-size: 13px; outline: none;
+}
+.room-dialogue-row input[type="number"] {
+    width: 56px; padding: 8px 6px; border-radius: 10px;
+    border: 1px solid var(--theme-input-border, #ddd);
+    background: var(--theme-input-bg, #fff); color: var(--theme-text, #333);
+    font-size: 12px; text-align: center; outline: none;
+}
+.room-add-row { display: flex; justify-content: center; margin-top: 8px; }
+.room-add-row button {
+    padding: 8px 18px; border-radius: 14px;
+    border: 1px dashed var(--theme-primary, #d4a8b8);
+    background: transparent; color: var(--theme-primary, #d4a8b8);
+    font-size: 13px; cursor: pointer;
+}
+
+/* ===== 秦彻的家 · 人物对齐修正 ===== */
+.his-room-stage {
+    position: relative;
+    flex: 1;
+    z-index: 5;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.his-room-char {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 92%;              /* ★ 不要 100%，留一点边 */
+    max-height: 92%;
+    width: auto;
+    max-width: 92%;
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    transition: opacity .35s ease, transform .35s ease;
+}
+.his-room-char.stand { height: 92%; bottom: 0; }
+.his-room-char.sit   { height: 80%; bottom: 0; }
+.his-room-char.away  { opacity: 0; pointer-events: none; }
+
+
+/* ===== 游戏风换装全屏页 ===== */
+.room-dress-full {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: rgba(12, 8, 6, 0.92);
+    display: flex;
+    flex-direction: column;
+    animation: roomFadeIn 0.2s ease;
+}
+@keyframes roomFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.room-dress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    flex-shrink: 0;
+    color: #fff;
+}
+.room-dress-top .rd-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+.room-dress-top button {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.room-dress-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.room-dress-preview {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+.room-dress-preview img {
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+}
+
+/* 右侧/底部滑动选择区 */
+.room-dress-selector {
+    flex-shrink: 0;
+    background: rgba(22, 16, 14, 0.96);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.room-dress-hair-row {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 10px;
+    overflow-x: auto;
+}
+.room-dress-hair-card {
+    flex: 0 0 auto;
+    padding: 8px 18px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: #eee;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+}
+.room-dress-hair-card.active {
+    border-color: var(--theme-primary, #d4a8b8);
+    background: rgba(212,168,184,0.18);
+    color: #fff;
+}
+
+.room-dress-outfit-strip {
+    display: flex;
+    gap: 12px;
+    padding: 4px 16px 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+}
+.room-dress-outfit-strip::-webkit-scrollbar { display: none; }
+
+.room-dress-card {
+    flex: 0 0 104px;
+    scroll-snap-align: center;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    color: #eee;
+}
+.room-dress-card:active { transform: scale(0.96); }
+.room-dress-card.active {
+    border-color: var(--theme-primary, #d4a8b8);
+    background: rgba(212,168,184,0.16);
+}
+.room-dress-card.locked {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+.room-dress-card .rd-thumb {
+    width: 100%;
+    height: 76px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+.room-dress-card .rd-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.room-dress-card .rd-name {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.room-dress-card .rd-style {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 2px;
+}
+.room-dress-card .rd-lock {
+    font-size: 10px;
+    color: #e05252;
+    margin-top: 2px;
+}
+
+.room-dress-outfit-strip {
+    cursor: grab;
+    user-select: none;
+}
+.room-dress-outfit-strip.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -2011,6 +2395,14 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 <div class="page" id="ourUniversePage"><div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">此间万象</span></div><div class="generic-content" id="ourUniverseContent"></div></div>
 <div class="page" id="wordcardLibraryPage"><div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">笺语成册</span></div><div class="wordcard-content" id="wordcardContent"></div></div>
 <div class="page" id="emojiManagePage"><div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">表情包辑</span></div><div class="generic-content" id="emojiManageContent"></div></div>
+
+<!-- 秦彻的家 -->
+<div class="page" id="hisRoomPage">
+    <div id="hisRoomInner" style="height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;">
+        <!-- 内容由 JS 渲染 -->
+    </div>
+</div>
+
 <div class="page" id="wishPage">
     <div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">许愿珍藏</span></div>
     <div id="wishTabContent" style="flex:1;overflow-y:auto;background:var(--page-bg);"></div>
@@ -9412,7 +9804,7 @@ const TAROT_ALLOW_DENY = {
 
 // ============ IndexedDB 存储层 ============
 const DB_NAME = 'TimeTreeDB';
-const DB_VERSION = 25;
+const DB_VERSION = 26;
 
 function openDB() {
     return new Promise(function(resolve, reject) {
@@ -9442,9 +9834,9 @@ function openDB() {
                 'mailState', 'tideDays', 'cardOverridesCache',
                 'extraMoodCards', 'extraEmotionCards', 'dailyCounts',
                 'story_meta', 'story_categories', 'stories', 'story_settings', 
-     'voiceCards', 'callSettings'
+     'voiceCards', 'callSettings','roomAssets'
             ];
-     var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings'];
+     var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets'];
             var MANUAL_ID_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages', 'story_categories', 'stories'];
             stores.forEach(function(s) {
                 if (!d.objectStoreNames.contains(s)) {
@@ -19612,13 +20004,14 @@ closeAllBottomPanels();
 function renderHeartStation(){
     var items = [
         { name: '倾心之约', icon: '📖', desc: '与他的故事，都在这里', fn: 'openStoryHome()' },
+        { name: '秦彻的家', icon: '🏠', desc: '看看他在做什么', fn: 'openHisRoom()' },
+        { name: '见字如晤', icon: '💌', desc: '树心邮筒与回音', fn: 'openMailboxPage()' },
         { name: '观牌叙言', icon: '🔮', desc: '翻一张牌，听他说', fn: 'openTarotPage()' },
-        { name: '话题扭蛋', icon: '🎱', desc: '不知道聊什么的时候', fn: 'openTopicGacha()' },
         { name: '许愿珍藏', icon: '✨', desc: '把愿望放进去', fn: 'openWishPage()' },
         { name: '耳语传音', icon: '🎧', desc: '想听什么，点', fn: 'openVoiceRoom()' },
         { name: '黑胶唱片', icon: '💿', desc: '与你分享，我喜欢的音乐', fn: 'openMusicPage()' },
         { name: '朝夕纪念', icon: '📅', desc: '重要的日子都算数', fn: 'openAnniversaryPage()' },
-        { name: '见字如晤', icon: '💌', desc: '树心邮筒与回音', fn: 'openMailboxPage()' }
+        { name: '话题扭蛋', icon: '🎱', desc: '不知道聊什么的时候', fn: 'openTopicGacha()' }
     ];
 
     var h = '<div style="padding:16px;display:flex;flex-direction:column;align-items:center;background:var(--page-bg);min-height:100vh;">' +
@@ -22260,7 +22653,7 @@ window.db = null;
 
 window.openDB = function() {
     return new Promise(function(resolve, reject) {
-        var req = indexedDB.open('TimeTreeDB', 25);  
+        var req = indexedDB.open('TimeTreeDB', 26);  
         req.onupgradeneeded = function(e) {
             console.log('🔄 数据库升级触发，从', e.oldVersion, '到', e.newVersion);
             var d = e.target.result;
@@ -22285,9 +22678,9 @@ window.openDB = function() {
                 'pendingReplies', 'echoMessages', 'collectedMessages',
                 'mailState', 'tideDays', 'cardOverridesCache',
                 'extraMoodCards', 'extraEmotionCards', 'dailyCounts',
-      'voiceCards', 'callSettings'
+      'voiceCards', 'callSettings','roomAssets'
             ];
-      var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings'];
+      var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets'];
             var MANUAL_ID_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages', 'story_categories', 'stories'];
             stores.forEach(function(s) {
                 if (!d.objectStoreNames.contains(s)) {
@@ -22305,7 +22698,7 @@ window.openDB = function() {
 
         req.onsuccess = function(e) { 
             window.db = e.target.result; 
-            console.log('✅ 数据库已打开，版本 25');
+            console.log('✅ 数据库已打开，版本 26');
             resolve(window.db); 
         };
         req.onerror = function(e) { 
@@ -28492,6 +28885,680 @@ window.renderVoiceTab = renderVoiceTab;
 window.buildVoiceCardHTML = buildVoiceCardHTML;
 window.toggleKeepAlive = toggleKeepAlive;
 window.cycleChatBubbleMode = cycleChatBubbleMode;
+
+/* ============================================================
+   ===== 秦彻的家（他的房间）完整模块 =====
+   ============================================================ */
+(function() {
+'use strict';
+
+// ===== 默认服装槽位（3古风 + 7现代） =====
+var DEFAULT_OUTFITS = [
+    { id: 'hanshanke',   name: '寒山客', style: 'ancient' },
+    { id: 'jiangluye',   name: '绛炉夜', style: 'ancient' },   
+    { id: 'xuezhaohan',  name: '雪照寒', style: 'ancient' },
+    { id: 'baiciyue',    name: '白瓷月', style: 'modern' },
+    { id: 'jiangxueyin', name: '绛雪引', style: 'modern' },
+    { id: 'nuanyangxin', name: '暖阳信', style: 'modern' },
+    { id: 'shuangdu',    name: '霜渡',   style: 'modern' },
+    { id: 'yehang',      name: '夜航',   style: 'modern' },
+    { id: 'yezhuohong',  name: '夜酌红', style: 'modern' },
+    { id: 'changfengci', name: '长风辞', style: 'modern' }
+];
+
+var ROOM_OUTFITS_KEY = 'roomOutfits';
+var ROOM_DIALOGUES_KEY = 'roomDialogues';
+var ROOM_STATE_KEY = 'roomState';
+var ROOM_ASSET_PREFIX = 'roomAsset_';
+
+// ===== 保透明压缩（WebP，失败回退 PNG） =====
+function compressTransparent(file, maxW, maxH) {
+    return new Promise(function(resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var img = new Image();
+            img.onload = function() {
+                var w = img.width, h = img.height;
+                if (w > maxW || h > maxH) {
+                    var r = Math.min(maxW / w, maxH / h);
+                    w = Math.floor(w * r);
+                    h = Math.floor(h * r);
+                }
+                var c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                var ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                var webp = c.toDataURL('image/webp', 0.86);
+                if (webp.indexOf('data:image/webp') === 0) resolve(webp);
+                else resolve(c.toDataURL('image/png'));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+// ===== KV 封装（用 roomAssets 表，keyPath:'key'） =====
+async function roomAssetGet(key) {
+    var all = await dbGetAll('roomAssets');
+    var hit = all.find(function(x) { return x.key === key; });
+    return hit ? hit.value : null;
+}
+async function roomAssetSet(key, value) {
+    await dbPut('roomAssets', { key: key, value: value, updatedAt: Date.now() });
+}
+async function roomAssetDel(key) {
+    var all = await dbGetAll('roomAssets');
+    var hit = all.find(function(x) { return x.key === key; });
+    if (hit && hit.id) await dbDelete('roomAssets', hit.id);
+}
+
+// ===== 配置读写 =====
+async function getOutfits() {
+    var raw = await roomAssetGet(ROOM_OUTFITS_KEY);
+    var arr = null;
+    if (raw) {
+        try {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) arr = parsed;
+        } catch(e) {}
+    }
+    if (!arr) arr = DEFAULT_OUTFITS.map(function(o) { return Object.assign({}, o); });
+
+    // ★ 校正：按 id 强制同步古风/现代（防止旧数据错误）
+    var styleMap = {};
+    DEFAULT_OUTFITS.forEach(function(o) { styleMap[o.id] = o.style; });
+    arr.forEach(function(o) {
+        if (styleMap[o.id]) o.style = styleMap[o.id];
+    });
+    return arr;
+}
+
+async function saveOutfits(arr) {
+    await roomAssetSet(ROOM_OUTFITS_KEY, JSON.stringify(arr));
+}
+async function getDialogues() {
+    var raw = await roomAssetGet(ROOM_DIALOGUES_KEY);
+    if (raw) {
+        try {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+        } catch(e) {}
+    }
+    return [
+        { id: 'd1', text: '你来了。', weight: 5, audioKey: null },
+        { id: 'd2', text: '今天想做什么？', weight: 3, audioKey: null }
+    ];
+}
+async function saveDialogues(arr) {
+    await roomAssetSet(ROOM_DIALOGUES_KEY, JSON.stringify(arr));
+}
+
+// ===== 当前状态 =====
+function getRoomState() {
+    try {
+        var s = JSON.parse(localStorage.getItem(ROOM_STATE_KEY) || '{}');
+        return {
+            hair: s.hair || 'short',
+            outfitId: s.outfitId || '',
+            action: s.action || 'stand',
+            lastDailyDressDate: s.lastDailyDressDate || ''
+        };
+    } catch(e) {
+        return { hair: 'short', outfitId: '', action: 'stand', lastDailyDressDate: '' };
+    }
+}
+function setRoomState(patch) {
+    var s = getRoomState();
+    Object.assign(s, patch || {});
+    localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
+    return s;
+}
+
+// ===== 取素材图片 =====
+async function getHairImage(hair) {
+    return await roomAssetGet('hair_' + hair);
+}
+async function getOutfitImage(outfitId, part) {
+    // part: 'thumb' | 'stand' | 'sit'
+    return await roomAssetGet('outfit_' + outfitId + '_' + part);
+}
+
+// ===== 背景（沿用主页背景） =====
+async function applyRoomBackground() {
+    var bg = document.getElementById('hisRoomBg');
+    if (!bg) return;
+
+    // 直接读 IndexedDB，不依赖内存变量
+    var cfg = null;
+    try {
+        var all = await dbGetAll('bgSettings');
+        var item = all.find(function(x) { return x.key === 'bgHome'; });
+        if (item && item.value) cfg = JSON.parse(item.value);
+    } catch(e) {}
+    if (!cfg && typeof bgHomeConfig !== 'undefined' && bgHomeConfig) cfg = bgHomeConfig;
+
+    if (cfg && cfg.type === 'image' && cfg.image) {
+        bg.style.backgroundImage = 'url("' + cfg.image + '")';
+        bg.style.backgroundColor = '';
+        bg.classList.remove('dim');
+    } else if (cfg && cfg.type === 'color' && cfg.color) {
+        bg.style.backgroundImage = 'none';
+        bg.style.backgroundColor = cfg.color;
+        bg.classList.remove('dim');
+    } else if (cfg && cfg.type === 'gradient' && cfg.gradient) {
+        bg.style.backgroundImage = cfg.gradient;
+        bg.style.backgroundColor = '';
+        bg.classList.remove('dim');
+    } else {
+        bg.style.backgroundImage = 'none';
+        bg.style.backgroundColor = '#1c1512';
+        bg.classList.add('dim');
+    }
+}
+
+// ===== 每日随机换装 =====
+async function maybeDailyRandomDress() {
+    var s = getRoomState();
+    var today = new Date().toDateString();
+    if (s.lastDailyDressDate === today) return s;
+    var outfits = await getOutfits();
+    var hair = s.hair || 'short';
+    var pool = outfits.filter(function(o) {
+        return hair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+    });
+    if (pool.length) {
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        s.outfitId = pick.id;
+    }
+    s.lastDailyDressDate = today;
+    localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
+    return s;
+}
+
+// ===== 渲染房间 =====
+async function renderHisRoomStage() {
+    var inner = document.getElementById('hisRoomInner');
+    if (!inner) return;
+    if (!document.getElementById('hisRoomBg')) {
+        // 首次构建骨架
+        inner.innerHTML =
+            '<div class="his-room-bg" id="hisRoomBg"></div>' +
+            '<div class="his-room-topbar">' +
+                '<button class="room-back" onclick="openHeartStation()">←</button>' +
+                '<span class="room-title">秦彻的家</span>' +
+                '<button class="room-set-btn" onclick="openRoomSettings()">⚙️</button>' +
+            '</div>' +
+            '<div class="his-room-stage" id="hisRoomStage">' +
+                '<img class="his-room-char" id="hisRoomChar" alt="">' +
+                '<div class="his-room-empty-tip" id="hisRoomEmptyTip" style="display:none;">还没有上传这套服装的图片<br>点右上角 ⚙️ 去素材管理上传</div>' +
+            '</div>' +
+            '<div class="his-room-action-bar">' +
+                '<button onclick="openRoomDress()">🕶️ 换装</button>' +
+                '<button onclick="roomCharClick()">💬 搭话</button>' +
+            '</div>';
+    }
+    await applyRoomBackground();
+
+    var s = await maybeDailyRandomDress();
+    var charImg = document.getElementById('hisRoomChar');
+    var tip = document.getElementById('hisRoomEmptyTip');
+    if (!charImg) return;
+
+    // 动作：away 隐藏
+    charImg.classList.remove('stand', 'sit', 'away');
+    if (s.action === 'away') {
+        charImg.classList.add('away');
+        charImg.removeAttribute('src');
+        if (tip) tip.style.display = 'none';
+        return;
+    }
+
+    // 需要发型 + 服装图
+    var outfits = await getOutfits();
+    var outfit = outfits.find(function(o) { return o.id === s.outfitId; });
+    if (!outfit) {
+        // 默认选当前发型下第一套
+        var pool = outfits.filter(function(o) {
+            return s.hair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+        });
+        if (pool.length) {
+            outfit = pool[0];
+            s.outfitId = outfit.id;
+            localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
+        }
+    }
+
+    var hairImg = await getHairImage(s.hair);
+    var bodyImg = outfit ? await getOutfitImage(outfit.id, s.action === 'sit' ? 'sit' : 'stand') : null;
+
+    // 简化：优先显示服装整套图（你提供的素材是人物+服装一体），如果没有再尝试拼发型
+    // 注：你的素材里站立/坐姿图本身已包含发型与服装，这里按服装图优先
+    var finalSrc = bodyImg || hairImg || '';
+    if (finalSrc) {
+        charImg.src = finalSrc;
+        charImg.style.display = 'block';
+        charImg.classList.add(s.action === 'sit' ? 'sit' : 'stand');
+        if (tip) tip.style.display = 'none';
+    } else {
+        charImg.removeAttribute('src');
+        charImg.style.display = 'none';
+        if (tip) tip.style.display = 'block';
+    }
+}
+
+// ===== 点击人物：随机台词 =====
+async function roomCharClick() {
+    var s = getRoomState();
+    if (s.action === 'away') return;
+    var dialogues = await getDialogues();
+    var pool = dialogues.filter(function(d) { return d && d.text && (d.weight || 0) > 0; });
+    if (!pool.length) return;
+    var total = pool.reduce(function(a, d) { return a + (d.weight || 0); }, 0);
+    var roll = Math.random() * total;
+    var pick = pool[0];
+    for (var i = 0; i < pool.length; i++) {
+        roll -= (pool[i].weight || 0);
+        if (roll < 0) { pick = pool[i]; break; }
+    }
+    showRoomBubble(pick.text);
+}
+function showRoomBubble(text) {
+    var old = document.getElementById('roomBubble');
+    if (old) old.remove();
+    var stage = document.getElementById('hisRoomStage');
+    if (!stage) return;
+    var b = document.createElement('div');
+    b.id = 'roomBubble';
+    b.className = 'his-room-bubble';
+    b.textContent = text;
+    stage.appendChild(b);
+    setTimeout(function() { if (b && b.parentNode) b.remove(); }, 4000);
+}
+
+// ===== 随机动作循环 =====
+var roomActionTimer = null;
+function startRoomActionLoop() {
+    if (roomActionTimer) clearInterval(roomActionTimer);
+    // ★ 30 分钟一次
+    roomActionTimer = setInterval(function() {
+        var page = document.getElementById('hisRoomPage');
+        if (!page || !page.classList.contains('active')) return;
+        var r = Math.random();
+        var next = r < 0.45 ? 'stand' : (r < 0.85 ? 'sit' : 'away');
+        setRoomState({ action: next });
+        renderHisRoomStage();
+    }, 30 * 60 * 1000);
+}
+
+// ===== 入口 =====
+window.openHisRoom = async function() {
+    showPage('hisRoomPage');
+    await renderHisRoomStage();
+    startRoomActionLoop();
+};
+
+// ===== 换装页 =====
+var roomDressHair = 'short';
+var roomDressOutfitId = '';
+
+window.openRoomDress = async function() {
+    var s = getRoomState();
+    roomDressHair = s.hair || 'short';
+    roomDressOutfitId = s.outfitId || '';
+
+    var old = document.getElementById('roomDressFull');
+    if (old) old.remove();
+
+    var full = document.createElement('div');
+    full.id = 'roomDressFull';
+    full.className = 'room-dress-full';
+    full.innerHTML =
+        '<div class="room-dress-top">' +
+            '<button onclick="closeRoomDress()">←</button>' +
+            '<span class="rd-title">换装</span>' +
+            '<button onclick="roomSaveDress()">✓</button>' +
+        '</div>' +
+        '<div class="room-dress-body">' +
+            '<div class="room-dress-preview"><img id="roomDressPreviewImg" src="" alt=""></div>' +
+            '<div class="room-dress-selector">' +
+                '<div class="room-dress-hair-row" id="roomDressHairRow"></div>' +
+                '<div class="room-dress-outfit-strip" id="roomDressOutfitStrip"></div>' +
+            '</div>' +
+        '</div>';
+    document.body.appendChild(full);
+
+    await renderRoomDressUI();
+};
+
+window.closeRoomDress = function() {
+    var el = document.getElementById('roomDressFull');
+    if (el) el.remove();
+};
+
+async function renderRoomDressUI() {
+    var outfits = await getOutfits();
+
+    // 若当前选中与发型不兼容，自动选兼容的第一套
+    var cur = outfits.find(function(o) { return o.id === roomDressOutfitId; });
+    var compatible = function(o) {
+        return roomDressHair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+    };
+    if (!cur || !compatible(cur)) {
+        var pool = outfits.filter(compatible);
+        if (pool.length) roomDressOutfitId = pool[0].id;
+        else roomDressOutfitId = '';
+    }
+
+    // 发型行
+    var hairRow = document.getElementById('roomDressHairRow');
+    if (hairRow) {
+        hairRow.innerHTML =
+            '<div class="room-dress-hair-card' + (roomDressHair === 'short' ? ' active' : '') + '" onclick="roomDressPickHair(\'short\')">短发 · 现代</div>' +
+            '<div class="room-dress-hair-card' + (roomDressHair === 'long' ? ' active' : '') + '" onclick="roomDressPickHair(\'long\')">长发 · 古风</div>';
+        enableDragScroll(hairRow);
+    }
+
+    // 服装横滑条
+    var strip = document.getElementById('roomDressOutfitStrip');
+    if (strip) {
+        var html = '';
+        outfits.forEach(function(o) {
+            var locked = !compatible(o);
+            var active = o.id === roomDressOutfitId;
+            html += '<div class="room-dress-card' + (active ? ' active' : '') + (locked ? ' locked' : '') + '" ' +
+                (locked ? '' : 'onclick="roomDressPickOutfit(\'' + o.id + '\')"') + ' data-oid="' + o.id + '">' +
+                '<div class="rd-thumb" id="rdThumb_' + o.id + '">…</div>' +
+                '<div class="rd-name">' + o.name + '</div>' +
+                '<div class="rd-style">' + (o.style === 'ancient' ? '古风' : '现代') + '</div>' +
+                (locked ? '<div class="rd-lock">🔒 已锁</div>' : '') +
+                '</div>';
+        });
+        strip.innerHTML = html;
+enableDragScroll(strip);
+
+        // 异步填缩略图
+        outfits.forEach(async function(o) {
+            var th = await getOutfitImage(o.id, 'thumb');
+            var el = document.getElementById('rdThumb_' + o.id);
+            if (el) el.innerHTML = th ? '<img src="' + th + '">' : '无';
+        });
+    }
+
+    // 预览图：优先站立图，没有就坐姿图，再没有就发型图
+    var preview = document.getElementById('roomDressPreviewImg');
+    if (preview) {
+        var src = '';
+        if (roomDressOutfitId) {
+            src = await getOutfitImage(roomDressOutfitId, 'stand')
+               || await getOutfitImage(roomDressOutfitId, 'sit')
+               || '';
+        }
+        if (!src) src = await getHairImage(roomDressHair) || '';
+        if (src) {
+            preview.src = src;
+            preview.style.display = 'block';
+        } else {
+            preview.removeAttribute('src');
+            preview.style.display = 'none';
+        }
+    }
+}
+
+function enableDragScroll(el) {
+    if (!el || el.dataset.dragBound) return;
+    el.dataset.dragBound = '1';
+    var isDown = false, startX = 0, startLeft = 0, moved = false;
+    el.addEventListener('mousedown', function(e) {
+        isDown = true; moved = false;
+        startX = e.pageX;
+        startLeft = el.scrollLeft;
+        el.classList.add('dragging');
+        e.preventDefault();
+    });
+    el.addEventListener('mousemove', function(e) {
+        if (!isDown) return;
+        var dx = e.pageX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        el.scrollLeft = startLeft - dx;
+    });
+    document.addEventListener('mouseup', function() {
+        if (!isDown) return;
+        isDown = false;
+        el.classList.remove('dragging');
+    });
+    // 防止拖动后误触卡片点击
+    el.addEventListener('click', function(e) {
+        if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+}
+
+window.roomDressPickHair = async function(hair) {
+    roomDressHair = hair;
+    await renderRoomDressUI();
+};
+
+window.roomDressPickOutfit = async function(outfitId) {
+    var outfits = await getOutfits();
+    var o = outfits.find(function(x) { return x.id === outfitId; });
+    if (!o) return;
+    if ((roomDressHair === 'short' && o.style === 'ancient') || (roomDressHair === 'long' && o.style === 'modern')) return;
+    roomDressOutfitId = outfitId;
+    await renderRoomDressUI();
+};
+
+window.roomSaveDress = async function() {
+    var s = getRoomState();
+    s.hair = roomDressHair;
+    s.outfitId = roomDressOutfitId;
+    localStorage.setItem(ROOM_STATE_KEY, JSON.stringify(s));
+    closeRoomDress();
+    await renderHisRoomStage();
+    showToast('✅ 已换装');
+};
+
+// ===== 房间设置 / 素材管理 =====
+window.openRoomSettings = async function() {
+    var outfits = await getOutfits();
+    var dialogues = await getDialogues();
+
+    var mask = document.createElement('div');
+    mask.className = 'room-modal-mask';
+    mask.id = 'roomSettingsMask';
+    mask.onclick = function(e) { if (e.target === mask) mask.remove(); };
+    var sheet = document.createElement('div');
+    sheet.className = 'room-modal-sheet';
+    sheet.onclick = function(e) { e.stopPropagation(); };
+
+    // 发型上传
+    var hairShort = await getHairImage('short');
+    var hairLong = await getHairImage('long');
+
+    var outfitsHtml = outfits.map(function(o, idx) {
+        return '<div class="room-outfit-row" data-oid="' + o.id + '">' +
+            '<div class="room-outfit-thumb" id="stThumb_' + o.id + '">…</div>' +
+            '<div class="room-outfit-info">' +
+                '<input class="room-outfit-name" value="' + o.name + '" onchange="roomRenameOutfit(\'' + o.id + '\', this.value)">' +
+                '<div class="room-outfit-style" onclick="roomToggleStyle(\'' + o.id + '\')">风格：' + (o.style === 'ancient' ? '古风' : '现代') + '（点击切换）</div>' +
+                '<div class="room-outfit-uploads">' +
+                    '<label onclick="roomUploadOutfit(\'' + o.id + '\', \'thumb\')">缩略图</label>' +
+                    '<label onclick="roomUploadOutfit(\'' + o.id + '\', \'stand\')">站立</label>' +
+                    '<label onclick="roomUploadOutfit(\'' + o.id + '\', \'sit\')">坐姿</label>' +
+                '</div>' +
+            '</div>' +
+            '<span class="room-del-btn" onclick="roomDeleteOutfit(\'' + o.id + '\')">✕</span>' +
+        '</div>';
+    }).join('');
+
+    var dialoguesHtml = dialogues.map(function(d, idx) {
+        return '<div class="room-dialogue-row">' +
+            '<input type="text" value="' + (d.text || '').replace(/"/g, '&quot;') + '" onchange="roomUpdateDialogue(' + idx + ', \'text\', this.value)">' +
+            '<input type="number" min="0" value="' + (d.weight || 1) + '" onchange="roomUpdateDialogue(' + idx + ', \'weight\', this.value)">' +
+            '<span class="room-del-btn" onclick="roomDeleteDialogue(' + idx + ')">✕</span>' +
+        '</div>';
+    }).join('');
+
+    sheet.innerHTML =
+        '<div class="room-modal-title">⚙️ 房间素材管理</div>' +
+
+        '<div class="room-asset-section">' +
+            '<h4>发型</h4>' +
+            '<div class="room-outfit-row">' +
+                '<div class="room-outfit-thumb" id="stHairShort">' + (hairShort ? '<img src="' + hairShort + '">' : '无') + '</div>' +
+                '<div class="room-outfit-info"><div style="font-size:13px;font-weight:600;color:var(--theme-text);">短发（现代）</div>' +
+                '<div class="room-outfit-uploads"><label onclick="roomUploadHair(\'short\')">上传</label></div></div>' +
+            '</div>' +
+            '<div class="room-outfit-row">' +
+                '<div class="room-outfit-thumb" id="stHairLong">' + (hairLong ? '<img src="' + hairLong + '">' : '无') + '</div>' +
+                '<div class="room-outfit-info"><div style="font-size:13px;font-weight:600;color:var(--theme-text);">长发（古风）</div>' +
+                '<div class="room-outfit-uploads"><label onclick="roomUploadHair(\'long\')">上传</label></div></div>' +
+            '</div>' +
+        '</div>' +
+
+        '<div class="room-asset-section">' +
+            '<h4>服装</h4>' +
+            '<div id="roomOutfitAdminList">' + outfitsHtml + '</div>' +
+            '<div class="room-add-row"><button onclick="roomAddOutfit()">＋ 新增服装</button></div>' +
+        '</div>' +
+
+        '<div class="room-asset-section">' +
+            '<h4>互动台词（权重越高出现越频繁）</h4>' +
+            '<div id="roomDialogueAdminList">' + dialoguesHtml + '</div>' +
+            '<div class="room-add-row"><button onclick="roomAddDialogue()">＋ 新增台词</button></div>' +
+        '</div>' +
+
+        '<div style="display:flex;gap:10px;margin-top:16px;">' +
+            '<button onclick="document.getElementById(\'roomSettingsMask\').remove()" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--theme-border);background:var(--theme-card);color:var(--theme-muted);font-size:14px;cursor:pointer;">关闭</button>' +
+        '</div>';
+
+    mask.appendChild(sheet);
+    document.body.appendChild(mask);
+
+    // 异步填服装缩略图
+    outfits.forEach(async function(o) {
+        var th = await getOutfitImage(o.id, 'thumb');
+        var el = document.getElementById('stThumb_' + o.id);
+        if (el) {
+            if (th) el.innerHTML = '<img src="' + th + '">';
+            else el.textContent = '无图';
+        }
+    });
+};
+
+// ===== 素材上传实现 =====
+function pickFile(accept) {
+    return new Promise(function(resolve) {
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = accept || 'image/*';
+        inp.onchange = function() { resolve(inp.files[0] || null); };
+        inp.click();
+    });
+}
+
+window.roomUploadHair = async function(hair) {
+    var f = await pickFile('image/*');
+    if (!f) return;
+    showToast('⏳ 正在压缩上传...');
+    var data = await compressTransparent(f, 600, 900);
+    await roomAssetSet('hair_' + hair, data);
+    showToast('✅ 已上传');
+    var el = document.getElementById(hair === 'short' ? 'stHairShort' : 'stHairLong');
+    if (el) el.innerHTML = '<img src="' + data + '">';
+};
+
+window.roomUploadOutfit = async function(outfitId, part) {
+    var f = await pickFile('image/*');
+    if (!f) return;
+    showToast('⏳ 正在压缩上传...');
+    var maxW = part === 'thumb' ? 160 : 600;
+    var maxH = part === 'thumb' ? 160 : 900;
+    var data = await compressTransparent(f, maxW, maxH);
+    await roomAssetSet('outfit_' + outfitId + '_' + part, data);
+    showToast('✅ 已上传');
+    if (part === 'thumb') {
+        var el = document.getElementById('stThumb_' + outfitId);
+        if (el) el.innerHTML = '<img src="' + data + '">';
+    }
+};
+
+window.roomRenameOutfit = async function(outfitId, name) {
+    var outfits = await getOutfits();
+    var o = outfits.find(function(x) { return x.id === outfitId; });
+    if (o) { o.name = (name || '').trim() || o.name; await saveOutfits(outfits); }
+};
+window.roomToggleStyle = async function(outfitId) {
+    var outfits = await getOutfits();
+    var o = outfits.find(function(x) { return x.id === outfitId; });
+    if (o) {
+        o.style = (o.style === 'ancient') ? 'modern' : 'ancient';
+        await saveOutfits(outfits);
+        var sm = document.getElementById('roomSettingsMask');
+        if (sm) sm.remove();
+        await openRoomSettings();
+    }
+};
+window.roomDeleteOutfit = async function(outfitId) {
+    window.showConfirmDialog('删除这套服装？', async function() {
+        var outfits = await getOutfits();
+        outfits = outfits.filter(function(x) { return x.id !== outfitId; });
+        await saveOutfits(outfits);
+        await roomAssetDel('outfit_' + outfitId + '_thumb');
+        await roomAssetDel('outfit_' + outfitId + '_stand');
+        await roomAssetDel('outfit_' + outfitId + '_sit');
+        var sm = document.getElementById('roomSettingsMask');
+        if (sm) sm.remove();
+        await openRoomSettings();
+        showToast('已删除');
+    });
+};
+window.roomAddOutfit = async function() {
+    var outfits = await getOutfits();
+    var id = 'outfit_' + Date.now();
+    outfits.push({ id: id, name: '新服装', style: 'modern' });
+    await saveOutfits(outfits);
+    var sm = document.getElementById('roomSettingsMask');
+    if (sm) sm.remove();
+    await openRoomSettings();
+};
+
+window.roomUpdateDialogue = async function(idx, field, val) {
+    var dialogues = await getDialogues();
+    if (!dialogues[idx]) return;
+    if (field === 'weight') dialogues[idx].weight = Math.max(0, parseInt(val) || 0);
+    else dialogues[idx].text = val;
+    await saveDialogues(dialogues);
+};
+window.roomAddDialogue = async function() {
+    var dialogues = await getDialogues();
+    dialogues.push({ id: 'd' + Date.now(), text: '', weight: 1, audioKey: null });
+    await saveDialogues(dialogues);
+    var sm = document.getElementById('roomSettingsMask');
+    if (sm) sm.remove();
+    await openRoomSettings();
+};
+window.roomDeleteDialogue = async function(idx) {
+    var dialogues = await getDialogues();
+    dialogues.splice(idx, 1);
+    await saveDialogues(dialogues);
+    var sm = document.getElementById('roomSettingsMask');
+    if (sm) sm.remove();
+    await openRoomSettings();
+};
+
+// 点击人物（房间页内）
+window.roomCharClick = roomCharClick;
+
+// 暴露入口
+window.openHisRoom = window.openHisRoom;
+window.openRoomSettings = window.openRoomSettings;
+window.openRoomDress = window.openRoomDress;
+
+})();
+
 window.testSendVoice = async function() {
     var voiceCards = await dbGetAll('voiceCards');
     var validVoices = voiceCards.filter(function(v) { return v.enabled !== false; });
@@ -28934,6 +30001,8 @@ document.addEventListener('click', function(e) {
 </div>
 
 <script>
+
+
 (function() {
 'use strict';
 
