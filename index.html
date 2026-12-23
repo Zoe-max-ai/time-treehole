@@ -1814,8 +1814,7 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 16px;
-    padding-top: calc(4px + env(safe-area-inset-top, 0px));
+    padding: 10px 16px 0;   /* ★ 改成这个，不要 env 叠加 */
 }
 .his-room-topbar .room-back,
 .his-room-topbar .room-set-btn {
@@ -1876,10 +1875,9 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 .his-room-bubble {
     position: absolute;
     left: 50%;
-    top: 16%;
     transform: translateX(-50%);
     z-index: 20;
-    max-width: 80%;
+    max-width: 78%;
     background: rgba(255,255,255,0.94);
     color: #3a2a20;
     padding: 10px 16px;
@@ -1889,6 +1887,7 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     animation: roomBubbleIn 0.25s ease;
     pointer-events: none;
+    bottom: auto;
 }
 @keyframes roomBubbleIn {
     from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.96); }
@@ -29158,7 +29157,10 @@ function refreshRoomDialogueList(dialogues) {
 // ===== 点击人物：随机台词 =====
 async function roomCharClick() {
     var s = getRoomState();
-    if (s.action === 'away') return;
+    if (s.action === 'away') {
+        showRoomBubble('他暂时不在家，晚点再来看看吧。');
+        return;
+    }
     var dialogues = await getDialogues();
     var pool = dialogues.filter(function(d) { return d && d.text && (d.weight || 0) > 0; });
     if (!pool.length) return;
@@ -29174,12 +29176,23 @@ async function roomCharClick() {
 function showRoomBubble(text) {
     var old = document.getElementById('roomBubble');
     if (old) old.remove();
+
     var stage = document.getElementById('hisRoomStage');
     if (!stage) return;
+
     var b = document.createElement('div');
     b.id = 'roomBubble';
     b.className = 'his-room-bubble';
     b.textContent = text;
+
+    // 根据当前动作给气泡高度
+    var s = getRoomState();
+    if (s.action === 'sit') {
+        b.style.top = '38%';   // 坐姿时头顶大概在这个位置
+    } else {
+        b.style.top = '18%';   // 站姿
+    }
+
     stage.appendChild(b);
     setTimeout(function() { if (b && b.parentNode) b.remove(); }, 4000);
 }
