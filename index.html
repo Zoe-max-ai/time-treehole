@@ -11774,32 +11774,43 @@ function showStoragePicker(title, desc, entries, confirmText, onConfirm) {
     dialog.style.cssText = 'background:var(--theme-card);border-radius:16px;padding:20px 22px;width:90%;max-width:400px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.15);';
     dialog.onclick = function(e) { e.stopPropagation(); };
 
+    var CORE_IDS = [
+        'messages','boardMessages','callLogs','wordcards','emojis','wishes','anniversaries',
+        'tarotHistory','stories','story_categories','echoMessages','mailLetters',
+        'collectedMessages','musicLibrary','musicFiles','roomAssets','avatars',
+        'pendingReplies','patOptions','tideDays'
+    ];
+    function getBackupGroup(entry) {
+        return CORE_IDS.indexOf(entry.id) !== -1 ? '核心内容' : '设置与状态';
+    }
+
     var groups = {};
     entries.forEach(function(entry) {
-        var g = entry.group || '其他';
+        var g = getBackupGroup(entry);
         if (!groups[g]) groups[g] = [];
         groups[g].push(entry);
     });
 
     var listHtml = '';
-    ['内容', '状态', '设置', '其他'].forEach(function(g) {
+    ['核心内容', '设置与状态'].forEach(function(g) {
         if (!groups[g]) return;
         listHtml += '<div style="font-size:11px;color:var(--theme-muted);margin:10px 0 6px;padding-left:4px;">' + g + '</div>';
         groups[g].forEach(function(entry) {
+            var checked = (g === '核心内容');
             listHtml += '<label style="display:flex;align-items:center;gap:10px;padding:6px 4px;cursor:pointer;">' +
-                '<input type="checkbox" class="picker-checkbox" value="' + entry.id + '" checked style="width:16px;height:16px;accent-color:var(--theme-primary);flex-shrink:0;">' +
+                '<input type="checkbox" class="picker-checkbox" value="' + entry.id + '"' + (checked ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:var(--theme-primary);flex-shrink:0;">' +
                 '<span style="font-size:13px;color:var(--theme-text);">' + entry.label + '</span>' +
                 '</label>';
         });
     });
 
-    // 把标题、描述、警告、列表、按钮一次性正确拼接
     dialog.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
         '<span style="font-size:15px;font-weight:600;color:var(--theme-text);">' + title + '</span>' +
         '<span id="pickerToggleAll" style="font-size:12px;color:var(--theme-primary);cursor:pointer;">全选/取消</span>' +
         '</div>' +
         '<div style="font-size:11px;color:var(--theme-muted);margin-bottom:4px;">' + desc + '</div>' +
+        '<div style="font-size:11px;color:var(--theme-muted);margin-bottom:6px;">核心内容默认勾选；设置与状态默认不勾，避免覆盖当前主题/背景/状态</div>' +
         '<div style="font-size:11px;color:#e05252;margin-bottom:10px;font-weight:500;">⚠️ 注意：导入会覆盖勾选项目现有的数据</div>' + 
         '<div style="flex:1;overflow-y:auto;border:1px solid var(--theme-border);border-radius:10px;padding:6px 10px;">' + listHtml + '</div>' +
         '<div style="display:flex;gap:10px;margin-top:14px;">' +
