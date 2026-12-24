@@ -776,6 +776,7 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     padding:22px;
     position:relative;
     overflow:hidden;
+    color: var(--theme-text);  
 }
 .letter-paper::before { content:""; position:absolute; top:14px; bottom:14px; left:8px; width:2px; background:linear-gradient(to bottom,transparent,#b55252,transparent); opacity:.35; }
 .postmark { position:absolute; bottom:12px; right:14px; width:46px; height:46px; border:1.5px solid #8b3a3a; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#8b3a3a; font-size:8px; letter-spacing:1px; text-align:center; line-height:1.2; opacity:.5; }
@@ -2160,22 +2161,23 @@ body.theme-shuimo .home-page-inner .status span:last-child {
 /* 顶部状态区 */
 .home3-top {
     position: absolute;
-    top: calc(10px + env(safe-area-inset-top, 0px));
-    left: 12px;
-    right: 12px;
+    top: calc(6px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
     z-index: 30;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
-    min-height: 62px;
+    padding: 8px 12px;
+    min-height: 58px;
     gap: 8px;
+    width: 100%;
     box-sizing: border-box;
-    border-radius: 18px;
     background: rgba(15, 10, 9, 0.28);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
 }
 .home3-person { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
 .home3-person.right { justify-content: flex-end; }
@@ -10132,14 +10134,6 @@ function openDB() {
             console.log('🔄 数据库升级触发，从版本', e.oldVersion, '到', e.newVersion);
             var d = e.target.result;
 
-            // ★ v22：先删掉要重建的表（改用手动 id 作主键）
-            var REBUILD_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages'];
-            REBUILD_STORES.forEach(function(s) {
-                if (d.objectStoreNames.contains(s)) {
-                    d.deleteObjectStore(s);
-                    console.log('🗑 删除旧表重建:', s);
-                }
-            });
 
             var stores = [
                 'messages', 'settings', 'wordcards', 'emojis', 'avatars',
@@ -15786,6 +15780,37 @@ function renderVoiceRoom() {
             80% { opacity: 1; transform: translate(-50%, 0); }
             100% { opacity: 0; transform: translate(-50%, -10px); }
         }
+
+/* ===== 暗黑域主题文字/图标修复 ===== */
+.bottombar input,
+.bottombar textarea {
+    color: var(--theme-text) !important;
+    caret-color: var(--theme-text) !important;
+}
+.bottombar input::placeholder {
+    color: var(--theme-muted) !important;
+}
+#btnQuickEmoji,
+#btnMore,
+#sendBtn {
+    color: var(--theme-text) !important;
+}
+#btnQuickEmoji svg,
+#btnMore svg,
+#sendBtn svg {
+    stroke: currentColor !important;
+}
+.letter-paper,
+.letter-paper * {
+    color: var(--theme-text) !important;
+}
+.letter-content, .mail-body, .echo-text {
+    color: var(--theme-text) !important;
+}
+html body .letter-paper,
+html body .letter-paper * {
+    color: var(--theme-text) !important;
+}
 
         </style>
 
@@ -24546,7 +24571,7 @@ async function openLetter(id) {
         
         contentHtml = 
             '<div style="font-size:14px;color:var(--theme-text);margin-bottom:14px;padding-left:6px;">' + toName + '：</div>' +
-            '<div style="font-size:14px;line-height:2;color:#3a3c3f;padding-left:6px;white-space:pre-line;">' + letter.content + '</div>' +
+'<div style="font-size:14px;line-height:2;padding-left:6px;white-space:pre-line;">' + letter.content + '</div>' +
             '<div style="margin-top:20px;font-size:14px;color:var(--theme-text);text-align:right;padding-right:10px;line-height:2;">' + fromName + '</div>' +
             '<div style="font-size:11px;color:#9a9da2;text-align:right;letter-spacing:.5px;">' + letter.dateStr + '</div>';
     } else {
@@ -24576,7 +24601,7 @@ async function openLetter(id) {
         
         // 渲染：正文 + 强制右对齐的落款
         contentHtml = 
-            '<div style="font-size:14px;line-height:2;color:#3a3c3f;padding-left:6px;white-space:pre-line;">' + mainContent + '</div>' +
+'<div style="font-size:14px;line-height:2;padding-left:6px;white-space:pre-line;">' + mainContent + '</div>' +
             '<div style="margin-top:20px;font-size:14px;color:var(--theme-text);text-align:right;padding-right:10px;line-height:2;">秦彻</div>' +
             '<div style="font-size:11px;color:#9a9da2;text-align:right;letter-spacing:.5px;padding-right:10px;">' + signDate + '</div>';
     }
@@ -25555,7 +25580,7 @@ function renderTarotMain() {
 
     '<div onclick="startDreamTarot()" style="background:var(--theme-card);border:1px solid var(--theme-border);border-radius:16px;padding:20px 18px;cursor:pointer;margin-bottom:12px;">' +
     '<div style="font-size:16px;font-weight:500;color:var(--theme-text);margin-bottom:6px;">梦占</div>' +
-    '<div style="font-size:12px;color:var(--theme-muted);line-height:1.6;">只占他那边此刻是什么情形。需先选一位角色，征求他的意见</div>' +
+    '<div style="font-size:12px;color:var(--theme-muted);line-height:1.6;">只占他那边此刻是什么情形，需要征求他的意见</div>' +
     '</div>' +
 
     '<div onclick="startNormalTarot()" style="background:var(--theme-card);border:1px solid var(--theme-border);border-radius:16px;padding:20px 18px;cursor:pointer;margin-bottom:12px;">' +
