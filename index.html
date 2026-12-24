@@ -23012,14 +23012,6 @@ window.openDB = function() {
             console.log('🔄 数据库升级触发，从', e.oldVersion, '到', e.newVersion);
             var d = e.target.result;
 
-            // ★ v22：先删掉要重建的表（改用手动 id 作主键）
-            var REBUILD_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages'];
-            REBUILD_STORES.forEach(function(s) {
-                if (d.objectStoreNames.contains(s)) {
-                    d.deleteObjectStore(s);
-                    console.log('🗑 删除旧表重建:', s);
-                }
-            });
 
             var stores = [
                 'messages', 'settings', 'wordcards', 'emojis', 'avatars',
@@ -29575,7 +29567,7 @@ async function renderHisRoomStage() {
                 '<div class="his-room-empty-tip" id="hisRoomEmptyTip" style="display:none;">还没有上传这套服装的图片<br>点右上角 ⚙️ 去素材管理上传</div>' +
             '</div>' +
             '<div class="his-room-action-bar">' +
-                '<button onclick="openRoomDress()">🕶️ 换装</button>' +
+                '<button onclick="openRoomDress()">🕶️ 衣橱</button>' +
                 '<button onclick="roomCharClick()">💗 想你</button>' +
             '</div>';
     }
