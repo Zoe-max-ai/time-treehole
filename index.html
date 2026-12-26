@@ -2433,6 +2433,146 @@ body.theme-shuimo .home-page-inner .status span:last-child {
     cursor: pointer;
 }
 
+/* 房间右侧换装按钮（齿轮下方） */
+.room-dress-side-btn {
+    position: absolute;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    right: 16px;
+    z-index: 12;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.room-dress-side-btn:active { transform: scale(0.94); }
+
+/* ===== 倾诉页 · 三级气泡 ===== */
+#voiceRoomPage { background: #111; }
+#voiceRoomContent {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+.vr-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    z-index: 0;
+}
+.vr-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 55%, rgba(8,8,8,0.92) 100%);
+    z-index: 1;
+}
+.vr-topbar {
+    position: absolute;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    left: 16px; right: 16px;
+    z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+}
+.vr-back {
+    position: absolute; left: 0;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+}
+.vr-title {
+    font-size: 15px; font-weight: 600;
+    color: #fff; letter-spacing: 4px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+.vr-char-wrap {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    pointer-events: none;
+}
+#voiceRoomChar,
+.vr-char {
+    height: 170vh !important;
+    max-height: 150vh !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+    margin-bottom: -25vh !important;
+    transform: none !important;
+    display: block !important;
+}
+.vr-bubbles {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+    display: flex; flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 16px;
+}
+.vr-bubble {
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(20,20,20,0.85);
+    border: 1px solid rgba(255,42,42,0.4);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(255,42,42,0.1);
+}
+.vr-bubble:active { transform: scale(0.95); }
+
+/* ===== 暗黑域主题文字/图标修复 ===== */
+.bottombar input,
+.bottombar textarea {
+    color: var(--theme-text) !important;
+    caret-color: var(--theme-text) !important;
+}
+.bottombar input::placeholder {
+    color: var(--theme-muted) !important;
+}
+#btnQuickEmoji,
+#btnMore,
+#sendBtn {
+    color: var(--theme-text) !important;
+}
+#btnQuickEmoji svg,
+#btnMore svg,
+#sendBtn svg {
+    stroke: currentColor !important;
+}
+.letter-paper,
+.letter-paper * {
+    color: var(--theme-text) !important;
+}
+.letter-content, .mail-body, .echo-text {
+    color: var(--theme-text) !important;
+}
+html body .letter-paper,
+html body .letter-paper * {
+    color: var(--theme-text) !important;
+}
+
+
     </style>
 <!-- ===== 农历库 ===== -->
     <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"></script>
@@ -2575,20 +2715,9 @@ body.theme-shuimo .home-page-inner .status span:last-child {
   </div>
 </div>
 
-
 <div class="page" id="voiceRoomPage">
-    <div class="navbar">
-        <button class="back-btn" onclick="goHome()">←</button>
-        <span class="title">耳语传音</span>
-    </div>
-    <div id="voiceRoomContent" style="
-    flex:1;
-    overflow-y:auto;
-    background:linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%), url('images/qinche_bg.jpg');
-    background-size:cover;
-    background-position:center;
-    padding:16px 12px 80px;
-"></div>
+    <div id="voiceRoomContent"></div>
+</div>
 
 </div>
 <div class="page" id="chatPage"><div style="height:100%;display:flex;flex-direction:column;">
@@ -13651,16 +13780,21 @@ async function doTarotSend(userText) {
         var chatContext = await getRecentChats(5);
 
         // 3. 系统人设 Prompt（完美贴合你测试的结果）
-        var sysPrompt = '你是一个顶尖的塔罗及占星大师，也是用户私人的占卜师和爱人，你的名字叫秦彻。你现在就是秦彻本人。\n' +
-            '规则：\n' +
-            '1. 必须用日常聊天的口吻。巧妙地把牌的【核心意象】或【画面元素】融入台词，不要像念经一样报牌名。\n' +
-            '2. 必须结合她的问题以及你们的聊天记录。\n' +
-            '3. 语气可以直白、暧昧、张扬、露骨，带点调侃与心理博弈，不宜过度顺从或抗拒。\n' +
-            '4. 你的性格是：自信、强大、傲慢、自洽、从不内耗，但会对她展现独有的柔和与纵容。\n' +
-            '5. 【严厉禁止】：不要每次都用“哼”作为句首。你可以用“啧”、“哦？”、“怎么？”、“行了”来代替，或者直接切入正题。\n' +
-            '6. 【严厉禁止】：禁止使用“作为AI”、“建议你”等词。\n' +
-            '7. 字数在 100 字以内，不要分段，直接输出秦彻的台词。\n' +
-            '8. 只写你说出口的话，不要写“挑眉”、“勾唇”、“轻笑”这种动作描写。';
+var sysPrompt = '你是一个顶尖的塔罗及占星大师，也是用户私人的占卜师和爱人，你的名字叫秦彻。你现在就是秦彻本人。\n' +
+    '规则：\n' +
+    '1. 必须用日常聊天的口吻。巧妙地把牌的【核心意象】或【画面元素】融入台词，不要像念经一样报牌名。\n' +
+    '2. 必须结合她的问题以及你们的聊天记录。\n' +
+    '3. 语气可以直白、暧昧、张扬、露骨，带点调侃与心理博弈，但底色是珍惜和护着她。\n' +
+    '4. 你的性格是：自信、强大、傲慢、自洽、从不内耗，但会对她展现独有的柔和与纵容。\n' +
+    '5. 【严厉禁止】：不要每次都用“哼”作为句首。可以用“啧”、“哦？”、“怎么？”、“行了”代替，或直接切入正题。\n' +
+    '6. 【严厉禁止】：禁止使用“作为AI”、“建议你”等词。\n' +
+    '7. 字数在 100 字以内，不要分段，直接输出秦彻的台词。\n' +
+    '8. 只写你说出口的话，不要写“挑眉”、“勾唇”、“轻笑”这种动作描写。\n' +
+    '9. 【牌面视角】牌代表秦彻/关系/事件的状态，先正面回答用户的问题，不许把负面牌义一律扣到用户头上审问。\n' +
+    '10. 【禁止反咬】不许用“你心虚/你算计/你拿担心当幌子/你兜圈子/你拧巴”这类话反咬用户的关心。\n' +
+    '11. 秦彻可以嘴硬、可以有掌控感，但底色是珍惜和护着用户，不能把关心翻译成恶意。\n' +
+    '12. 如果牌面有负面，先讲他自己这边的压力和影响，再讲关系，不许全推给用户。\n' +
+    '13. 情绪激烈时可以强势，但必须留台阶、给安抚，不能纯审讯。';
 
         // 4. 用户 Prompt
         var userPrompt = '用户问："' + userText + '"\n\n抽到的牌阵及牌义：\n' + cardsText;
@@ -15606,7 +15740,20 @@ var openGroups = {}; // 兼容旧代码的空壳
 // ===== 打开传声筒 =====
 function openVoiceRoom() {
     showPage('voiceRoomPage');
-    renderVoiceRoom();
+    (async function() {
+        try {
+            var all = await dbGetAll('bgSettings');
+            var item = all.find(function(x) { return x.key === 'bgHome'; });
+            if (item && item.value) {
+                window.__voiceBgCfg = JSON.parse(item.value);
+            } else if (typeof bgHomeConfig !== 'undefined' && bgHomeConfig) {
+                window.__voiceBgCfg = bgHomeConfig;
+            }
+        } catch(e) {
+            console.warn('读取倾诉页背景失败', e);
+        }
+        renderVoiceRoom();
+    })();
 }
 
 // ===== 渲染传声筒 =====
@@ -15624,241 +15771,164 @@ var voiceModes = [
     { id: '节日', prompt: '今天是什么好日子？', img: 'images/qinche_2.jpg' }
 ];
 
+var voiceLevel = 1;
+var voiceTopic = '';       // 'ear' | 'happy' | 'sad'
+var voiceGroup = '';       // 二级选中的分组名
+var voiceHappyGroup = '';  // 开心/难过选中的二级
+
 function renderVoiceRoom() {
     var container = document.getElementById('voiceRoomContent');
     if (!container) return;
 
-    var currentMode = voiceModes[currentVoiceModeIndex];
-    var bgImage = currentMode.img;
-    var isFirst = currentVoiceModeIndex === 0;
-    var isLast = currentVoiceModeIndex === voiceModes.length - 1;
+    // 背景：沿用主页背景
+var bgStyle = '';
+var cfg = window.__voiceBgCfg || (typeof bgHomeConfig !== 'undefined' ? bgHomeConfig : null);
+if (cfg) {
+    if (cfg.type === 'image' && cfg.image) {
+        bgStyle = 'background-image:url("' + cfg.image + '");background-size:cover;background-position:center;';
+    } else if (cfg.type === 'color' && cfg.color) {
+        bgStyle = 'background-color:' + cfg.color + ';';
+    } else if (cfg.type === 'gradient' && cfg.gradient) {
+        bgStyle = 'background-image:' + cfg.gradient + ';';
+    }
+}
+if (!bgStyle) {
+    bgStyle = 'background:radial-gradient(circle at 50% 30%, #2a2020 0%, #0d0a0a 70%);';
+}
+    // 人物：当前服装站立图
+    var charHtml = '';
+    (async function() {
+        try {
+            var st = window.__roomGetState ? window.__roomGetState() : null;
+            if (st && st.action !== 'away' && window.__roomGetOutfits && window.__roomGetOutfitImage) {
+                var outfits = await window.__roomGetOutfits();
+                var outfit = outfits.find(function(o) { return o.id === st.outfitId; });
+                if (!outfit) {
+                    var pool = outfits.filter(function(o) {
+                        return st.hair === 'long' ? o.style === 'ancient' : o.style === 'modern';
+                    });
+                    if (pool.length) outfit = pool[0];
+                }
+                if (outfit) {
+                    var src = await window.__roomGetOutfitImage(outfit.id, 'stand');
+                    if (src) {
+                        var imgEl = document.getElementById('voiceRoomChar');
+                        if (imgEl) {
+                            imgEl.src = src;
+                            imgEl.style.display = 'block';
+                        }
+                    }
+                }
+            }
+        } catch(e) {}
+    })();
 
-    // 拼装胶囊
-    var groupData = VOICE_DATA.groups.find(function(g) { return g.name === currentMode.id; });
-    var buttonsHtml = '';
-    
-    // 胶囊的样式：带呼吸发光效果
-    var capsuleStyle = 'padding:10px 18px;border-radius:30px;background:rgba(20,20,20,0.85);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:14px;cursor:pointer;backdrop-filter:blur(10px);transition:all 0.2s;white-space:nowrap;box-shadow: 0 0 10px rgba(255,42,42,0.1);animation: breathe 3s ease-in-out infinite;';
-    var capsuleHover = 'onmouseover="this.style.borderColor=\'#ff2a2a\';this.style.boxShadow=\'0 0 15px rgba(255,42,42,0.5)\';this.style.transform=\'scale(1.05)\';" onmouseout="this.style.borderColor=\'rgba(255,42,42,0.4)\';this.style.boxShadow=\'0 0 10px rgba(255,42,42,0.1)\';this.style.transform=\'scale(1)\';"';
-
-    if (groupData) {
-        groupData.keywords.forEach(function(kw) {
-            // 点击时调用 playVoiceAndClose
-            buttonsHtml += '<div onclick="playVoiceAndClose(this, \'' + groupData.name + '\', \'' + kw.text + '\')" style="' + capsuleStyle + '" ' + capsuleHover + '>' + kw.text + '</div>';
-        });
-    } else if (currentMode.id === '节日') {
-        Object.keys(HOLIDAY_DATA).forEach(function(name) {
-            // 点击时调用 playHolidayAndClose
-            buttonsHtml += '<div onclick="playHolidayAndClose(\'' + name + '\')" style="' + capsuleStyle + '" ' + capsuleHover + '>' + name + '</div>';
-        });
+    // 气泡数据
+    var bubblesHtml = '';
+    if (voiceLevel === 1) {
+        bubblesHtml =
+            bubbleBtn('耳语传音', 'voiceEnterTopic(\'ear\')') +
+            bubbleBtn('开心的事', 'voiceEnterTopic(\'happy\')') +
+            bubbleBtn('难过的事', 'voiceEnterTopic(\'sad\')');
+    } else if (voiceLevel === 2) {
+        if (voiceTopic === 'ear') {
+            bubblesHtml =
+                bubbleBtn('此刻想喊你什么呢？', 'voiceEnterGroup(\'称呼\')') +
+                bubbleBtn('此刻想和你互动……', 'voiceEnterGroup(\'亲昵\')') +
+                bubbleBtn('想和你说些悄悄话……', 'voiceEnterGroup(\'心绪\')') +
+                bubbleBtn('今天是什么好日子？', 'voiceEnterGroup(\'节日\')');
+        } else if (voiceTopic === 'happy') {
+            bubblesHtml =
+                bubbleBtn('关于工作', 'voiceEnterPlaceholder(\'开心的事·工作\')') +
+                bubbleBtn('关于人际', 'voiceEnterPlaceholder(\'开心的事·人际\')') +
+                bubbleBtn('关于生活', 'voiceEnterPlaceholder(\'开心的事·生活\')');
+        } else if (voiceTopic === 'sad') {
+            bubblesHtml =
+                bubbleBtn('关于工作', 'voiceEnterPlaceholder(\'难过的事·工作\')') +
+                bubbleBtn('关于人际', 'voiceEnterPlaceholder(\'难过的事·人际\')') +
+                bubbleBtn('关于生活', 'voiceEnterPlaceholder(\'难过的事·生活\')');
+        }
+    } else if (voiceLevel === 3) {
+        if (voiceTopic === 'ear') {
+            if (voiceGroup === '节日') {
+                Object.keys(HOLIDAY_DATA).forEach(function(name) {
+                    bubblesHtml += bubbleBtn(name, 'voicePlayHoliday(\'' + name + '\')');
+                });
+            } else {
+                var groupData = VOICE_DATA.groups.find(function(g) { return g.name === voiceGroup; });
+                if (groupData) {
+                    groupData.keywords.forEach(function(kw) {
+                        bubblesHtml += bubbleBtn(kw.text, 'voicePlayKeyword(\'' + groupData.name + '\',\'' + kw.text + '\')');
+                    });
+                }
+            }
+        } else {
+            bubblesHtml = '<div style="color:rgba(255,255,255,0.6);font-size:13px;padding:10px;">敬请期待</div>';
+        }
     }
 
-    // 极简的“语音/声波”SVG图标
-    var svgIcon = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-        <line x1="12" x2="12" y1="19" y2="22"/>
-    </svg>`;
+    var title = voiceLevel === 1 ? '倾诉' : (voiceLevel === 2 ? '倾诉' : '耳语传音');
+    container.innerHTML =
+        '<div class="vr-bg" id="vrBg"></div>' +
+        '<div class="vr-overlay"></div>' +
+        '<div class="vr-topbar">' +
+            '<button class="vr-back" onclick="voiceBack()">←</button>' +
+            '<div class="vr-title">' + title + '</div>' +
+        '</div>' +
+        '<div class="vr-char-wrap"><img id="voiceRoomChar" class="vr-char" alt=""></div>' +
+        '<div class="vr-bubbles">' + bubblesHtml + '</div>';
 
-    container.innerHTML = `
-        <style>
-            @keyframes breathe {
-                0%, 100% { box-shadow: 0 0 8px rgba(255,42,42,0.1); }
-                50% { box-shadow: 0 0 18px rgba(255,42,42,0.4); }
-            }
-            @keyframes slideUp {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-
-            #voiceRoomContent { padding: 0 !important; overflow: hidden !important; }
-            
-            /* 背景图 */
-            .vr-bg {
-                position: absolute; inset: 0;
-                background-image: url('${bgImage}');
-                background-size: cover;
-                background-position: center 20%;
-                transition: background-image 0.6s ease;
-                z-index: 0;
-            }
-            .vr-overlay {
-                position: absolute; inset: 0;
-                background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 60%, rgba(10,10,10,0.95) 100%);
-                z-index: 1;
-            }
-            .vr-ui {
-                position: relative; z-index: 2;
-                display: flex; flex-direction: column;
-                height: 100%; box-sizing: border-box;
-            }
-            .vr-top-space { flex: 1; }
-            
-            /* 底部操作台 */
-            .vr-bottom-console {
-                padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px));
-                display: flex; flex-direction: column; gap: 16px;
-            }
-
-            /* 胶囊弹窗区 */
-            .vr-capsule-popup {
-                display: ${isCapsuleOpen ? 'flex' : 'none'};
-                flex-wrap: wrap; justify-content: center; gap: 12px;
-                padding: 10px 10px 20px;
-                animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            }
-
-            /* 新增：通过 class 隐藏胶囊 */
-            .vr-capsule-popup.hidden {
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
-                animation: none;
-            }
-
-            /* 输入框区域 */
-            .vr-input-bar {
-                display: flex; align-items: center; gap: 10px;
-                background: rgba(0,0,0,0.7);
-                border: 1px solid rgba(255,255,255,0.1);
-                border-radius: 24px;
-                padding: 6px 6px 6px 16px;
-                backdrop-filter: blur(10px);
-                transition: border-color 0.3s;
-            }
-            .vr-input-bar.active {
-                border-color: rgba(255,42,42,0.5);
-            }
-            .vr-arrow {
-                width: 32px; height: 32px;
-                display: flex; align-items: center; justify-content: center;
-                color: #ccc; font-size: 16px; cursor: pointer;
-                border-radius: 50%; transition: all 0.2s;
-                opacity: ${isFirst ? '0.2' : '1'};
-                pointer-events: ${isFirst ? 'none' : 'auto'};
-            }
-            .vr-arrow:hover { color: #fff; background: rgba(255,255,255,0.1); }
-            .vr-arrow.right {
-                opacity: ${isLast ? '0.2' : '1'};
-                pointer-events: ${isLast ? 'none' : 'auto'};
-            }
-            
-            .vr-fake-input {
-                flex: 1;
-                color: ${isCapsuleOpen ? '#fff' : '#888'};
-                font-size: 14px;
-                letter-spacing: 1px;
-                cursor: pointer;
-                user-select: none;
-                text-align: center;
-            }
-
-            /* 右侧发送/图标按钮 */
-            .vr-send-btn {
-                width: 38px; height: 38px;
-                border-radius: 50%;
-                background: ${isCapsuleOpen ? '#c81414' : 'rgba(255,255,255,0.05)'};
-                color: ${isCapsuleOpen ? '#fff' : '#888'};
-                display: flex; align-items: center; justify-content: center;
-                cursor: pointer; transition: all 0.3s;
-            }
-            .vr-send-btn.active {
-                box-shadow: 0 0 10px rgba(255,42,42,0.4);
-            }
-
-            /* 呼吸缩放动画 */
-            @keyframes bgBreathe {
-                0% { transform: scale(1); }
-                50% { transform: scale(1.03); }
-                100% { transform: scale(1); }
-            }
-
-            /* 背景图 */
-            .vr-bg {
-                position: absolute; inset: 0;
-                background-image: url('${bgImage}');
-                background-size: cover;
-                background-position: center 20%;
-                transition: background-image 0.6s ease;
-                z-index: 0;
-                animation: bgBreathe 8s ease-in-out infinite; /* 8秒一个循环，非常平缓 */
-                will-change: transform; /* 开启硬件加速，手机不发烫 */
-            }
-
-        @keyframes fadeInOut {
-            0% { opacity: 0; transform: translate(-50%, 10px); }
-            20% { opacity: 1; transform: translate(-50%, 0); }
-            80% { opacity: 1; transform: translate(-50%, 0); }
-            100% { opacity: 0; transform: translate(-50%, -10px); }
+    var bgEl = document.getElementById('vrBg');
+    if (bgEl) {
+        var cfg2 = window.__voiceBgCfg || null;
+        if (cfg2 && cfg2.type === 'image' && cfg2.image) {
+            bgEl.style.backgroundImage = 'url("' + cfg2.image + '")';
+            bgEl.style.backgroundSize = 'cover';
+            bgEl.style.backgroundPosition = 'center';
+        } else if (cfg2 && cfg2.type === 'color' && cfg2.color) {
+            bgEl.style.backgroundColor = cfg2.color;
+        } else if (cfg2 && cfg2.type === 'gradient' && cfg2.gradient) {
+            bgEl.style.backgroundImage = cfg2.gradient;
+        } else {
+            bgEl.style.background = 'radial-gradient(circle at 50% 30%, #2a2020 0%, #0d0a0a 70%)';
         }
-
-/* ===== 暗黑域主题文字/图标修复 ===== */
-.bottombar input,
-.bottombar textarea {
-    color: var(--theme-text) !important;
-    caret-color: var(--theme-text) !important;
-}
-.bottombar input::placeholder {
-    color: var(--theme-muted) !important;
-}
-#btnQuickEmoji,
-#btnMore,
-#sendBtn {
-    color: var(--theme-text) !important;
-}
-#btnQuickEmoji svg,
-#btnMore svg,
-#sendBtn svg {
-    stroke: currentColor !important;
-}
-.letter-paper,
-.letter-paper * {
-    color: var(--theme-text) !important;
-}
-.letter-content, .mail-body, .echo-text {
-    color: var(--theme-text) !important;
-}
-html body .letter-paper,
-html body .letter-paper * {
-    color: var(--theme-text) !important;
+    }
 }
 
-        </style>
 
-        <div class="vr-bg"></div>
-        <div class="vr-overlay"></div>
-        
-        <!-- 顶部栏 -->
-        <div style="position:absolute;top:calc(20px + env(safe-area-inset-top, 0px));left:16px;right:16px;z-index:10;display:flex;align-items:center;justify-content:center;">
-            <button onclick="goHome()" style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,42,42,0.4);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(4px);">←</button>
-            <div style="font-size:15px;font-weight:600;color:#fff;letter-spacing:4px;text-shadow:0 2px 10px rgba(0,0,0,0.6);">耳语传音</div>
-        </div>
-        
-        <div class="vr-ui">
-            <div class="vr-top-space"></div>
-
-            <div class="vr-bottom-console">
-                <!-- 弹出胶囊区 -->
-                <div class="vr-capsule-popup">
-                    ${buttonsHtml}
-                </div>
-
-                <!-- 底部假输入框 -->
-                <div class="vr-input-bar ${isCapsuleOpen ? 'active' : ''}">
-                    <div class="vr-arrow" onclick="switchVoiceMode(-1)">‹</div>
-                    <div class="vr-fake-input" onclick="toggleVoiceCapsule()">
-                        ${currentMode.prompt}
-                    </div>
-                    <div class="vr-arrow right" onclick="switchVoiceMode(1)">›</div>
-                    
-                    <div class="vr-send-btn ${isCapsuleOpen ? 'active' : ''}" onclick="toggleVoiceCapsule()">
-                        ${svgIcon}
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
+function bubbleBtn(text, onclick) {
+    return '<div class="vr-bubble" onclick="' + onclick + '">' + text + '</div>';
 }
+
+window.voiceEnterTopic = function(topic) {
+    voiceTopic = topic;
+    voiceLevel = 2;
+    voiceGroup = '';
+    renderVoiceRoom();
+};
+window.voiceEnterGroup = function(group) {
+    voiceGroup = group;
+    voiceLevel = 3;
+    renderVoiceRoom();
+};
+window.voiceEnterPlaceholder = function(label) {
+    voiceGroup = label;
+    voiceLevel = 3;
+    renderVoiceRoom();
+};
+window.voiceBack = function() {
+    if (voiceLevel === 3) { voiceLevel = 2; renderVoiceRoom(); }
+    else if (voiceLevel === 2) { voiceLevel = 1; voiceTopic = ''; voiceGroup = ''; renderVoiceRoom(); }
+    else { openHisRoom(); }
+};
+window.voicePlayKeyword = function(groupName, kwText) {
+    playVoice(null, groupName, kwText);
+};
+window.voicePlayHoliday = function(name) {
+    playHolidayVoice(name);
+};
+
+
 
 // 切换模式（带方向参数：-1 左，1 右）
 function switchVoiceMode(dir) {
@@ -16215,7 +16285,7 @@ function showPlayOverlay(displayText) {
         <div style="display:flex;align-items:center;justify-content:center;gap:3px;height:20px;margin-bottom:4px;">
             ${'<div class="wave-bar" style="width:2.5px;height:10px;background:rgba(200,200,216,0.4);border-radius:2px;animation:waveAnim 0.6s ease-in-out infinite alternate;"></div>'.repeat(5)}
         </div>
-        <div style="font-size:8px;color:rgba(255,255,255,0.15);letter-spacing:3px;margin-bottom:4px;">耳语传音</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.15);letter-spacing:3px;margin-bottom:4px;">倾诉</div>
         <div style="font-size:14px;color:#e8e8ea;letter-spacing:1px;font-weight:300;line-height:1.8;word-break:break-word;">“${displayText}”</div>
         <div style="margin-top:4px;font-size:8px;color:rgba(255,255,255,0.08);letter-spacing:1px;">点击关闭</div>
     `;
@@ -20368,7 +20438,6 @@ function renderHeartStation(){
         { name: '见字如晤', icon: '💌', desc: '树心邮筒与回音', fn: 'openMailboxPage()' },
         { name: '观牌叙言', icon: '🔮', desc: '翻一张牌，听他说', fn: 'openTarotPage()' },
         { name: '许愿珍藏', icon: '✨', desc: '把愿望放进去', fn: 'openWishPage()' },
-        { name: '耳语传音', icon: '🎧', desc: '想听什么，点', fn: 'openVoiceRoom()' },
         { name: '黑胶唱片', icon: '💿', desc: '与你分享，我喜欢的音乐', fn: 'openMusicPage()' },
         { name: '朝夕纪念', icon: '📅', desc: '重要的日子都算数', fn: 'openAnniversaryPage()' },
         { name: '话题扭蛋', icon: '🎱', desc: '不知道聊什么的时候', fn: 'openTopicGacha()' }
@@ -29573,14 +29642,15 @@ async function renderHisRoomStage() {
 '</button>'
  +
             '</div>' +
+'<button class="room-dress-side-btn" onclick="openRoomDress()">🕶️</button>' +
             '<div class="his-room-stage" id="hisRoomStage">' +
                 '<img class="his-room-char" id="hisRoomChar" alt="">' +
                 '<div class="his-room-empty-tip" id="hisRoomEmptyTip" style="display:none;">还没有上传这套服装的图片<br>点右上角 ⚙️ 去素材管理上传</div>' +
             '</div>' +
-            '<div class="his-room-action-bar">' +
-                '<button onclick="openRoomDress()">🕶️ 衣橱</button>' +
-                '<button onclick="roomCharClick()">💗 想你</button>' +
-            '</div>';
+'<div class="his-room-action-bar">' +
+    '<button onclick="roomCharClick()">💗 想你</button>' +
+    '<button onclick="openVoiceRoom()">💭 倾诉</button>' +
+'</div>'
     }
     await applyRoomBackground();
 
