@@ -2572,6 +2572,267 @@ html body .letter-paper * {
     color: var(--theme-text) !important;
 }
 
+/* ===== 古婚仪式 ===== */
+#weddingHomePage, #weddingStoryPage, #weddingReturnPage { background: #141010; }
+.wedding-home {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+.wedding-home-title {
+    text-align: center; color: #f0e0c8; font-size: 20px;
+    letter-spacing: 6px; margin: 8px 0 4px;
+    font-family: "Songti SC", "STSong", serif;
+}
+.wedding-home-sub { text-align: center; color: rgba(240,224,200,0.55); font-size: 12px; letter-spacing: 2px; margin-bottom: 8px; }
+.wedding-module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wedding-module-card {
+    background: linear-gradient(160deg, #2a1a18, #1c1210);
+    border: 1px solid rgba(200,160,120,0.35);
+    border-radius: 16px; padding: 18px 14px;
+    color: #f0e0c8; cursor: pointer; position: relative;
+    transition: transform .2s, border-color .2s;
+    min-height: 96px; display: flex; flex-direction: column; justify-content: center;
+}
+.wedding-module-card:active { transform: scale(.97); }
+.wedding-module-card .wm-name { font-size: 17px; letter-spacing: 3px; font-weight: 600; }
+.wedding-module-card .wm-desc { font-size: 11px; color: rgba(240,224,200,0.5); margin-top: 6px; }
+.wedding-module-card.locked { opacity: 0.45; }
+.wedding-progress-bar {
+    width: 100%; height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 8px;
+}
+.wedding-progress-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #c8544a, #e0a060); }
+
+/* 阅读页 */
+.wedding-story {
+    position: relative; flex: 1; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: #141010;
+}
+.ws-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; transition: background-image .4s; }
+.ws-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.35) 50%, rgba(10,6,5,0.95) 100%); }
+.ws-topbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: calc(12px + env(safe-area-inset-top,0px)) 16px 8px; }
+.ws-topbar .ws-back { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.4); color: #fff; font-size: 16px; cursor: pointer; }
+.ws-topbar .ws-title { color: #f0e0c8; font-size: 15px; letter-spacing: 2px; }
+.ws-topbar .ws-date { color: rgba(240,224,200,0.6); font-size: 11px; letter-spacing: 1px; }
+.ws-chars { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.ws-chars img { max-height: 62%; max-width: 80%; object-fit: contain; margin-bottom: 210px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.5)); }
+.ws-view-label {
+    position: absolute;
+    top: calc(74px + env(safe-area-inset-top,0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #e0b080;
+    padding: 3px 14px;
+    border-radius: 12px;
+    background: rgba(20,10,8,.6);
+    border: 1px solid rgba(200,160,120,.35);
+}
+.ws-text-panel {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+    background: linear-gradient(to top, rgba(10,6,5,0.97) 60%, transparent);
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom,0px));
+}
+.ws-text {
+    color: #ece0cc; font-size: 14px; line-height: 2;
+    font-family: "Songti SC", "STSong", serif;
+    white-space: pre-wrap; max-height: 42vh; overflow-y: auto;
+    text-shadow: 0 1px 4px rgba(0,0,0,.6);
+}
+.ws-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.ws-choice {
+    padding: 12px 16px; border-radius: 12px;
+    border: 1px solid rgba(200,160,120,0.45);
+    background: rgba(40,24,20,0.8); color: #f0e0c8;
+    font-size: 13px; line-height: 1.6; cursor: pointer;
+}
+.ws-choice:active { transform: scale(.98); }
+.ws-continue {
+    margin-top: 14px; text-align: center; color: #e0b080;
+    font-size: 13px; letter-spacing: 3px; cursor: pointer;
+    animation: wsBreath 2.4s ease-in-out infinite;
+}
+@keyframes wsBreath { 0%,100%{opacity:.4} 50%{opacity:1} }
+.ws-progress {
+    position: absolute; top: 64px; left: 16px; right: 16px; z-index: 6;
+    height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px;
+}
+.ws-progress > i { display: block; height: 100%; background: #e0a060; border-radius: 2px; transition: width .3s; }
+
+/* 礼/观/还 */
+.wedding-progress, .wedding-gallery { flex: 1; overflow-y: auto; padding: 14px; }
+.wp-day-card, .wg-card {
+    background: rgba(40,28,24,0.8); border: 1px solid rgba(200,160,120,0.25);
+    border-radius: 14px; padding: 14px; margin-bottom: 10px; color: #ece0cc;
+}
+.wp-day-card.done { border-color: rgba(224,160,96,0.6); }
+.wp-day-card.locked { opacity: 0.4; }
+.wp-day-title { font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+.wp-day-desc { font-size: 12px; color: rgba(236,224,204,0.65); margin-top: 6px; line-height: 1.7; }
+.wedding-gallery-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+.wg-card { padding: 0; overflow: hidden; }
+.wg-card img { width: 100%; aspect-ratio: 1.4; object-fit: cover; display: block; }
+.wg-card .wg-name { font-size: 12px; padding: 8px 10px; }
+.wg-card.locked { display: flex; align-items: center; justify-content: center; aspect-ratio: 1.4; color: rgba(255,255,255,0.25); font-size: 20px; }
+
+/* ===== 古婚阅读页 · 场景+人物+对话框 ===== */
+.wedding-story { position: relative; flex: 1; overflow: hidden; background: #141010; }
+.ws-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; transition: background-image .4s; }
+.ws-overlay { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,.15) 40%, rgba(8,5,4,.88) 100%); }
+.ws-topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: calc(12px + env(safe-area-inset-top,0px)) 16px 8px; }
+.ws-back { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(212,168,120,.4);
+    background: rgba(0,0,0,.45); color: #f0dcc0; font-size: 16px; cursor: pointer; }
+.ws-title { color: #f0dcc0; font-size: 15px; letter-spacing: 3px; font-weight: 600; }
+.ws-date { color: rgba(240,220,192,.6); font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+.ws-progress { position: absolute; top: calc(64px + env(safe-area-inset-top,0px)); left: 16px; right: 16px; z-index: 10;
+    height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; }
+.ws-progress > i { display: block; height: 100%; background: linear-gradient(90deg,#c8544a,#e0a060); border-radius: 2px; transition: width .3s; }
+.ws-view-label { position: absolute; top: calc(74px + env(safe-area-inset-top,0px)); left: 50%; transform: translateX(-50%);
+    z-index: 10; font-size: 11px; letter-spacing: 4px; color: #e0b080;
+    padding: 3px 14px; border-radius: 12px; background: rgba(20,10,8,.6); border: 1px solid rgba(200,160,120,.35); }
+
+/* 人物叠在场景上（说话时才有） */
+.ws-char-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+.ws-char-img {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    height: 90vh;         
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,.55));
+}
+/* 对话框（底部） */
+.ws-dialog { position: absolute; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom,0px));
+    z-index: 6; background: rgba(18,10,8,.9); border: 1px solid rgba(200,160,120,.35);
+    border-radius: 16px; padding: 16px 18px 12px; backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.ws-speaker { display: inline-block; font-size: 12px; color: #f0dcc0; letter-spacing: 2px;
+    background: linear-gradient(90deg, rgba(140,40,34,.9), rgba(90,28,24,.9));
+    padding: 3px 12px; border-radius: 10px; margin-bottom: 8px; }
+.ws-dialog-text { color: #ece0cc; font-size: 14px; line-height: 1.95;
+    font-family: "Songti SC","STSong",serif; white-space: pre-wrap;
+    max-height: 34vh; overflow-y: auto; }
+.ws-continue { text-align: center; margin-top: 10px; color: #e0b080; font-size: 12px;
+    letter-spacing: 3px; cursor: pointer; animation: wsBreath 2.4s ease-in-out infinite; }
+@keyframes wsBreath { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+/* ===== 六礼成婚首页 ===== */
+#weddingHomePage { background: #0f0c0a; }
+.wedding-home { flex: 1; overflow-y: auto; padding: 0 14px 24px; }
+.wh-wrap { position: relative; }
+.wh-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 4px 14px; }
+.wh-title { font-size: 30px; font-weight: 700; color: #d8b06a; letter-spacing: 3px; font-family: "Songti SC","STSong",serif; }
+.wh-sub { font-size: 15px; color: #c9a468; letter-spacing: 2px; margin-top: 4px; }
+.wh-couple { font-size: 11px; color: rgba(200,170,120,.65); margin-top: 8px; letter-spacing: 1px; }
+.wh-countdown { text-align: center; border-left: 1px solid rgba(200,160,120,.3); padding-left: 12px; }
+.wh-cd-label { font-size: 11px; color: rgba(200,170,120,.75); writing-mode: vertical-rl; letter-spacing: 2px; margin: 0 auto; }
+.wh-cd-num { font-size: 30px; color: #e0b060; font-weight: 700; margin-top: 4px; }
+.wh-cd-unit { font-size: 11px; color: rgba(200,170,120,.75); }
+
+.wh-cover {
+    width: 100%; aspect-ratio: 16/10; border-radius: 12px;
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(200,160,120,.35);
+    background-color: #1a1210;
+}
+
+.wh-modules { display: flex; gap: 8px; margin-top: 40px; }
+.wh-mod {
+    flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px;
+    border: 1px solid rgba(200,160,120,.3); background: rgba(40,26,22,.7);
+    color: #d8b88a; font-size: 12px; cursor: pointer;
+}
+.wh-mod:active { transform: scale(.97); }
+
+.wh-list { margin-top: 14px; }
+.wh-day {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 10px; border-bottom: 1px solid rgba(200,160,120,.12);
+    cursor: pointer;
+}
+.wh-day.locked { opacity: .5; cursor: default; }
+.wh-day.today .wh-day-title { color: #e0b060; }
+.wh-dot { width: 22px; text-align: center; color: #c9a468; font-size: 14px; }
+.wh-day-main { flex: 1; min-width: 0; }
+.wh-day-title { font-size: 14px; color: #e6d6b8; letter-spacing: 1px; }
+.wh-day-status { font-size: 11px; color: rgba(200,170,120,.65); white-space: nowrap; }
+.wh-foot {
+    text-align: center; font-size: 11px; color: rgba(200,170,120,.5);
+    letter-spacing: 4px; padding: 22px 0 8px;
+}
+
+.wedding-entry { flex: 1; overflow-y: auto; padding: 14px; }
+.we-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+.we-tab {
+    flex: 1; text-align: center; padding: 10px;
+    border-radius: 12px; border: 1px solid rgba(200,160,120,.3);
+    background: rgba(40,26,22,.6); color: #c9a468; font-size: 13px; cursor: pointer;
+}
+.we-tab.active { background: rgba(140,40,34,.8); color: #fff; border-color: rgba(200,160,120,.6); }
+
+.we-today { text-align: center; padding: 30px 10px; }
+.we-today-title { font-size: 20px; color: #d8b06a; letter-spacing: 3px; font-family: "Songti SC",serif; }
+.we-today-desc { font-size: 13px; color: rgba(240,224,200,.7); margin: 12px 0 24px; }
+.we-btn {
+    padding: 12px 28px; border-radius: 14px; border: none;
+    background: linear-gradient(90deg, #a8322a, #c8544a); color: #fff;
+    font-size: 14px; letter-spacing: 2px; cursor: pointer;
+}
+
+/* 阅读页底部 Tab */
+#weddingStoryPage.active { display: flex; flex-direction: column; }
+#weddingStoryPage .wedding-story { flex: 1; min-height: 0; }
+.ws-tabs {
+    display: flex; gap: 10px; flex-shrink: 0;
+    padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(15,10,8,0.95);
+    border-top: 1px solid rgba(200,160,120,.2);
+}
+.ws-tab {
+    flex: 1; text-align: center; padding: 8px 0; border-radius: 12px;
+    border: 1px solid rgba(200,160,120,.3); background: rgba(40,26,22,.6);
+    color: #c9a468; font-size: 13px; cursor: pointer;
+}
+.ws-tab.active { background: rgba(140,40,34,.8); color: #fff; border-color: rgba(200,160,120,.6); }
+
+#weddingStoryPage .wedding-story { flex: 1; min-height: 0; overflow-y: auto; }
+
+.wp-ritual-stage {
+    display: inline-block; margin-top: 8px;
+    font-size: 12px; color: #e0b060; letter-spacing: 2px;
+    padding: 2px 10px; border-radius: 10px;
+    border: 1px solid rgba(200,160,120,.4);
+    background: rgba(140,40,34,.25);
+}
+.wp-ritual-summary {
+    font-size: 12px; color: rgba(236,224,204,.75);
+    margin-top: 8px; line-height: 1.7;
+}
+.wp-ritual-row {
+    display: flex; gap: 8px; margin-top: 8px;
+    font-size: 13px; color: #ece0cc; line-height: 1.7;
+}
+.wp-who {
+    flex-shrink: 0; font-size: 12px; color: #e0b060;
+    border-right: 1px solid rgba(200,160,120,.3);
+    padding-right: 8px; height: fit-content;
+}
+.wp-who.both { color: #e0a060; }
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -2910,6 +3171,55 @@ html body .letter-paper * {
 <div class="page" id="moduleSettingsPage"><div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">模块管理</span></div><div class="generic-content" id="moduleSettingsContent"></div></div>
 <div class="page" id="dataManagePage"><div class="navbar"><button class="back-btn" onclick="goHome()">←</button><span class="title">数据备份</span></div><div class="generic-content" id="dataManageContent"></div></div>
 
+
+<!-- 古婚仪式 -->
+<div class="page" id="weddingHomePage">
+    <div class="navbar">
+        <button class="back-btn" onclick="openHeartStation()">←</button>
+        <span class="title">六礼成婚</span>
+    </div>
+    <div class="wedding-home" id="weddingHomeContent"></div>
+</div>
+
+<div class="page" id="weddingStoryPage">
+    <div class="wedding-story" id="weddingStoryContent"></div>
+    <div class="ws-tabs">
+        <div class="ws-tab active" id="wsTabToday" onclick="weSwitchTab('today')">今日</div>
+        <div class="ws-tab" id="wsTabLog" onclick="weSwitchTab('log')">礼簿</div>
+    </div>
+</div>
+
+
+<div class="page" id="weddingProgressPage">
+    <div class="navbar">
+        <button class="back-btn" onclick="openWeddingHome()">←</button>
+        <span class="title">礼 · 礼程</span>
+    </div>
+    <div class="wedding-progress" id="weddingProgressContent"></div>
+</div>
+
+<div class="page" id="weddingGalleryPage">
+    <div class="navbar">
+        <button class="back-btn" onclick="openWeddingHome()">←</button>
+        <span class="title">景 · 图鉴</span>
+        <span onclick="openWeddingAdmin()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--theme-primary);letter-spacing:1px;cursor:pointer;">匣</span>
+    </div>
+    <div class="wedding-gallery" id="weddingGalleryContent"></div>
+</div>
+
+<div class="page" id="weddingReturnPage">
+    <div class="wedding-return" id="weddingReturnContent"></div>
+</div>
+
+<div class="page" id="weddingAdminPage">
+    <div class="navbar">
+        <button class="back-btn" onclick="openWeddingHome()">←</button>
+        <span class="title">古婚素材管理</span>
+    </div>
+    <div class="generic-content" id="weddingAdminContent"></div>
+</div>
+
+
 <input type="file" id="imageMsgInput" accept="image/*" onchange="handleImageMessage(event)">
 <input type="file" id="emojiInput" accept="image/*" onchange="handleEmojiUpload(event)" multiple>
 <input type="file" id="emojiManageInput" accept="image/*" onchange="handleEmojiUpload(event)" multiple>
@@ -2918,6 +3228,8 @@ html body .letter-paper * {
 <input type="file" id="importFileInput" accept=".json" onchange="importAllData(event)">
 <input type="file" id="importCardsInput" accept=".json,.txt" onchange="importCardsFile(event)">
 <input type="file" id="storyImportFile" accept=".json,application/json" onchange="handleStoryImport(event)">
+
+
 
 <script>
 // ============ 完整2.0代码 ============
@@ -9667,6 +9979,976 @@ async function runStoryImport(data, mode) {
 
 console.log('✅ 倾心之约主界面已加载');
 
+/* ============ 古婚仪式 · 数据 ============ */
+
+// 素材 id 定义（后台按这个槽位上传）
+var WEDDING_ASSET_SLOTS = [
+    // ===== 场景 =====
+{ id: 'scene_wedding_home', name: '六礼成婚·首页图', type: 'scene', usage: '首页封面' },
+    { id: 'scene_qinfu_hall',    name: '秦府大厅',       type: 'scene', usage: '序章/备婚/请期/纳吉' },
+    { id: 'scene_qinfu_zuzu',    name: '秦府秦祖',       type: 'scene', usage: '告祖/大婚' },
+    { id: 'scene_jiangnan_yard', name: '江南庭院',       type: 'scene', usage: '序章/回门' },
+    { id: 'scene_jiangnan_room', name: '江南闺阁',       type: 'scene', usage: '问名/庚帖/备婚' },
+    { id: 'scene_jiangnan_hall', name: '江南大厅',       type: 'scene', usage: '纳采' },
+    { id: 'scene_jiangnan_chujia_hall', name: '江南出嫁大厅', type: 'scene', usage: '出嫁/回门' },
+    { id: 'scene_jiangnan_chujia_room', name: '江南出嫁闺阁', type: 'scene', usage: '出嫁/备婚' },
+    { id: 'scene_jiangnan_chujia_yard', name: '江南出嫁庭院', type: 'scene', usage: '出嫁/回门' },
+    { id: 'scene_gate_nacai',    name: '秦府大门·纳采',  type: 'scene', usage: '纳采' },
+    { id: 'scene_gate_wedding',  name: '秦府大门·婚礼',  type: 'scene', usage: '亲迎/落轿' },
+    { id: 'scene_xitang',        name: '秦府喜堂',       type: 'scene', usage: '拜堂' },
+    { id: 'scene_hunfang',       name: '秦府婚房',       type: 'scene', usage: '备婚/洞房' },
+    { id: 'scene_hunfang_table', name: '秦府婚房桌案',   type: 'scene', usage: '合卺/交杯' },
+    { id: 'scene_hunchuang',     name: '秦府婚床',       type: 'scene', usage: '坐帐/挑盖头' },
+    { id: 'scene_blockdoor',     name: '江南堵门',       type: 'scene', usage: '亲迎堵门' },
+
+    // ===== 单人 =====
+    { id: 'qin_changfu',         name: '秦彻常服',       type: 'char', usage: '序章/备婚' },
+    { id: 'qin_hunfu',           name: '秦彻婚服',       type: 'char', usage: '迎亲/拜堂/合卺' },
+    { id: 'xiao_changfu',        name: '笑笑常服',       type: 'char', usage: '闺阁/备婚' },
+    { id: 'xiao_hunfu',          name: '笑笑婚服',       type: 'char', usage: '出嫁/洞房' },
+
+    // ===== 双人/插画 =====
+    { id: 'pair_yingqin',        name: '秦彻迎亲',       type: 'pair', usage: '亲迎' },
+    { id: 'pair_baotang',        name: '夫妻对拜',       type: 'pair', usage: '拜堂' },
+    { id: 'pair_jiefa',          name: '结发',           type: 'pair', usage: '结发礼' },
+    { id: 'pair_jiaobeijiu',     name: '交杯酒',         type: 'pair', usage: '合卺/交杯' },
+    { id: 'pair_jiegaitou',      name: '掀盖头',         type: 'pair', usage: '挑盖头' },
+    { id: 'pair_xiangyong',      name: '相拥',           type: 'pair', usage: '洞房相拥' },
+
+    // ===== 物品 =====
+    { id: 'item_dayan',          name: '大雁',           type: 'item', usage: '纳采' },
+    { id: 'item_gengtie',        name: '庚帖',           type: 'item', usage: '问名/压炉' },
+    { id: 'item_yupei',          name: '玉佩',         type: 'item', usage: '纳吉' },
+    { id: 'item_jian',           name: '金剪',           type: 'item', usage: '结发' },
+    { id: 'item_jinnang',        name: '锦囊',           type: 'item', usage: '结发' },
+    { id: 'item_xiangnang',      name: '并蒂莲香囊',     type: 'item', usage: '备婚/洞房' }
+];
+
+// 章节数据（date 用真实日期解锁）
+var WEDDING_DAYS = [
+  // ================= 12/27 序章 =================
+  {
+    date: '2026-12-27',
+    key: 'prologue',
+    title: '序章 · 备婚',
+ritual: {
+  stage: '备婚（婚前预备）',
+  summary: '六礼未启，两府先备仪物。',
+  qin: [
+    '清点聘礼，备活雁、聘书、信物。',
+    '命薛明薛影统筹婚仪：丈量红绸、督办吉服、定宴席。',
+    '亲备白玉佩一对，为定情信物。'
+  ],
+  xiao: [
+    '绣娘赶制凤冠霞帔、绣金线鸾凤。',
+    '定陪嫁箱笼，清点衣料首饰。',
+    '母亲姐姐传授婚后规矩。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '薛明与薛影一左一右统筹婚仪诸事——丈量红绸、督办吉服、敲定宴席菜单，事事亲力亲为。' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '临水秦府，秋意渐深。\n府中上下已忙碌半月有余。' },
+     { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '廊下，秦彻一身素色常服，指尖捻着一枚白玉佩。那是他预备的定情信物。' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '他极少这般心神不宁。纵横商海、杀伐果决之人，竟也会为一桩婚事辗转难眠。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '旁人只当他是在筹备一桩联姻，唯有薛明薛影清楚——他求的不是世俗姻缘，是笑笑。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '梅菲斯特停在他肩头，机械羽翼轻轻收拢，发出细微嗡鸣，似是感知到主人心绪。' },
+      { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
+        text: '千里之外，江南笑笑闺阁。\n庭院桂树开得正盛，甜香漫进窗棂。' },
+      { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
+        text: '绣娘跪坐在绣架前，一针一线缝制凤冠霞帔。金线勾勒鸾凤，青绿绣片错落其间，日光一照，流光浮动。' },
+      { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑端坐镜前，任由侍女梳理长发。她垂着眼，指尖无意识地摩挲腕上玉镯。' },
+      { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: 'xiao_changfu',
+        text: '母亲与姐姐坐在一旁，絮絮说着婚后规矩。姐姐半开玩笑打趣她日后远嫁，她只安静听着，偶尔点头。' },
+      { view: '', bg: 'scene_jiangnan_yard', speaker: '母亲', charImg: '',
+        text: '“那秦家公子……就是你之前同我们说的？”' },
+{ view: '', bg: 'scene_jiangnan_yard', speaker: '笑笑', charImg: 'xiao_changfu',
+  text: '笑笑脸红：“是的，就是他。”' },
+{ view: '', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
+  text: '一旁梅菲斯特的影子掠过窗棂——秦彻遣它千里传信，早已抵达江南。' }
+    ],
+    items: ['item_yupei'],
+    gallery: ['scene_qinfu_hall', 'scene_jiangnan_yard']
+  },
+
+  // ================= 12/28 纳采 =================
+  {
+    date: '2026-12-28',
+    key: 'nacai',
+    title: '纳采 · 提亲',
+ritual: {
+  stage: '纳采（六礼之一）',
+  summary: '男家遣媒提亲，以雁为贽。',
+  qin: [
+    '备白雁一只，红绸系颈。',
+    '雁入檀木匣，随礼担列队。',
+    '遣媒人登门求娶，依礼不亲往。'
+  ],
+  xiao: [
+    '帘后听媒人陈词。',
+    '由父母受雁，代答允婚。',
+    '收雁匣，六礼自此启。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_gate_nacai', speaker: '', charImg: '',
+        text: '这一日，天光微亮。\n秦府门前，八抬礼担已列队整齐。' },
+      { view: 'qin', bg: 'scene_gate_nacai', speaker: '', charImg: '',
+        text: '最前方的檀木匣中，一只白雁安静栖伏——雁为六礼之首信，取其顺阴阳、守节操、忠贞不离之意。' },
+      { view: 'qin', bg: 'scene_gate_nacai', speaker: '', charImg: '',
+        text: '媒人整一整衣襟，手捧雁匣，登车前往江南笑笑府邸。' },
+      { view: 'qin', bg: 'scene_gate_nacai', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻立在阶前目送车队远去，晨风卷起他一缕白发。他本想亲自前往，依礼却须遣媒代劳。' },
+      { view: '', bg: 'scene_gate_nacai', speaker: '薛明', charImg: '',
+        text: '薛影低声禀报行程安排，薛明则递上一封密信：“公子，梅菲斯特已先行飞往江南，暗中护送媒人车驾。”' },
+      { view: '', bg: 'scene_gate_nacai', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻微微颔首，指尖攥紧袖中那枚玉佩。梅菲斯特振翅升空，机械羽翼划破晨雾。' },
+      { view: 'xiao', bg: 'scene_jiangnan_hall', speaker: '', charImg: '',
+        text: '日暮时分，媒人抵达笑笑府门。\n朱漆大门缓缓开启一线，门内女眷探头打量。' },
+      { view: '', bg: 'scene_jiangnan_hall', speaker: '媒人', charImg: '',
+        text: '“秦府秦彻，遣媒求娶令媛，谨备活雁为贽，敬乞俯允。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_hall', speaker: '', charImg: '',
+        text: '雁声清唳，划破暮色。' },
+      { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑立于后院花厅帘后，隔着一层薄纱，听见媒人温言陈词。她看不见院中情形，却能想象那只白雁振翅的模样。' },
+      { view: '', bg: 'scene_jiangnan_hall', speaker: '', charImg: '',
+        text: '母亲与父亲对视一眼，缓缓点头。\n大雁收下，婚嫁六礼，自此正式启动。' },
+      { view: '', bg: 'scene_jiangnan_yard', speaker: '',charImg: 'xiao_changfu',
+        text: '',
+        choices: [
+          { text: '笑笑隔着帘幕，轻声道一句“但凭父母做主”。',
+            result: '帘后传来她轻声一句“但凭父母做主”，媒人含笑，母亲点头，气氛端稳。' },
+          { text: '笑笑退回闺房，提笔写下一枚平安符，托侍女转交媒人带给秦彻。',
+            result: '她转身回房，写平安符，侍女追出交给媒人，媒人怔了一下，收好带回秦府。' }
+        ] }
+    ],
+    items: ['item_dayan'],
+    gallery: ['scene_gate_nacai']
+  },
+
+  // ================= 12/29 问名 =================
+  {
+    date: '2026-12-29',
+    key: 'wenming',
+    title: '问名 · 合婚',
+ritual: {
+  stage: '问名（六礼之二）',
+  summary: '取女方姓名生辰，归男方合婚。',
+  qin: [
+    '收庚帖，压于灶君香炉之下三日。',
+    '三日之内家宅安宁、无碎器口舌。',
+    '期满请术士合算八字。'
+  ],
+  xiao: [
+    '书姓名生辰于红纸，交媒人。',
+    '庚帖收入锦匣，交媒带回。'
+  ]
+},
+    pages: [
+      { view: 'none', bg: 'scene_jiangnan_hall', speaker: '', charImg: '',
+        text: '媒人再度登门。\n此行不为别事，专为“问名”——取女方姓名、生辰八字，归与男方合算命格。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑端坐闺房，侍女将一张裁好的红纸递至案上。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '她提笔，字迹清秀工整，写下自己的姓名与生辰。墨迹未干，便被侍女小心收好，交到媒人手中。' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '媒人', charImg: '',
+        text: '“此帖带回秦府，压于灶君香炉之下三日。三日内家宅安宁、无碎器之争、无口舌之扰，再请术士合算八字。”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '媒人', charImg: '',
+        text: '她顿了顿，含笑看向帘后方向：“秦公子说，若得天赐良缘，他便亲自来迎。”' }
+    ],
+    items: ['item_gengtie'],
+    gallery: ['scene_jiangnan_room']
+  },
+
+  // ================= 12/30 庚帖压炉·第一日 =================
+  {
+    date: '2026-12-30',
+    key: 'gengtie1',
+    title: '庚帖压炉 · 第一日',
+ritual: {
+  stage: '问名·压炉（第一日）',
+  summary: '庚帖压炉，验家宅吉兆。',
+  qin: [
+    '守灶前，拨香灰稳火。',
+    '收梅菲斯特千里传回的“安”字。'
+  ],
+  xiao: [
+    '绣并蒂莲香囊，静候消息。'
+  ]
+},
+    pages: [
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻将庚帖接回府中，依礼置于灶君香炉之下。' },
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '「庚帖已置于灶君香炉之下，静候三日。」' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '香炉青烟稳稳，庚帖压于炉下。\n秦彻立于灶台前，静静看着庚帖。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '薛影', charImg: '',
+        text: '薛影端上热茶：“老大，才第一日，不必日日来守着。”' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '',  charImg: 'qin_changfu',
+        text: '秦彻不答，只伸手拨了拨香炉里的香灰，让火势稳些。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '秦彻',  charImg: 'qin_changfu',
+        text: '“我倒不是怕合婚不利。”他低声道，“只是这三日，比等任何一桩生意都难熬。”' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '梅菲斯特落在他肩头，轻轻蹭了蹭他的耳廓。\n它爪上系着一小截红绳，绳端坠着半枚指甲盖大的纸片。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻解下展开，上面只有一个字——“安”。字迹清秀，墨色尚新。他捏着纸片看了许久，才慢慢折好，收入袖中。' },
+
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '江南闺阁。\n笑笑坐在窗边，指尖捻着一枚未绣完的香囊。针脚细密，是并蒂莲的纹样。' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '侍女', charImg: '',
+        text: '侍女轻声道：“姑娘，庚帖送去了，要等三日才有消息。”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '笑笑', charImg: 'xiao_changfu',
+        text: '笑笑低头浅笑，将丝线穿过针眼：“嗯。”\n她绣了一整日，香囊上的莲花开了半朵。' }
+    ],
+    items: ['item_xiangnang'],
+    gallery: ['scene_jiangnan_room']
+  },
+
+  // ================= 12/31 庚帖压炉·第二日 =================
+  {
+    date: '2026-12-31',
+    key: 'gengtie2',
+    title: '庚帖压炉 · 第二日',
+ritual: {
+  stage: '问名·压炉（第二日）',
+  summary: '三日之期，家宅无争。',
+  qin: [
+    '后厨碎碗换新，未惊旁人。',
+    '取龙凤烛晒之，备大婚用。'
+  ],
+  xiao: [
+    '与姐姐话家常。',
+    '问“江南到临水，快马几日”。'
+  ]
+},
+
+    pages: [
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '「庚帖压炉第二日。家宅安宁，无有纷争。」' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '薛明', charImg: 'qin_changfu',
+        text: '第二日。薛明一早便来禀报：“公子，昨夜后厨失手打碎一只碗，已换了新的，未惊动旁人。”' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻微微颔首——依礼，压炉期间若家有碎器、口舌之争，便为不吉。' },
+      { view: '', bg: 'scene_qinfu_hall', speaker: '秦彻', charImg: 'qin_changfu',
+        text: '“还有两日。”他望向窗外，“去库房把那对龙凤烛取出来，晒一晒。”' },
+
+{ view: '', bg: 'scene_qinfu_hall', speaker: '薛明', charImg: '',
+  text: '薛明迟疑：“吉日未定，烛火不急吧？”' },
+{ view: '', bg: 'scene_qinfu_hall', speaker: '秦彻', charImg: 'qin_changfu',
+  text: '秦彻唇角微扬：“我急。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: '',
+        text: '姐姐端着一盘桂花糕走进闺房，在笑笑身边坐下。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '姐姐', charImg: '',
+        text: '“你倒是沉得住气。”姐姐笑着捏了捏她的脸，“我当年定亲那会儿，三天两头派人去打听消息。”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '笑笑',charImg: 'xiao_changfu',
+        text: '笑笑耳尖微红，手里的针线却没停。“姐，我知晓他的性子，所以我只要等着那天到来就好。”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '姐姐', charImg: '',
+        text: '姐姐捏了捏她的脸打趣道：“要成亲了到底是不一样啊，你这沉静的模样，和往日可不一样了。”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '笑笑', charImg: 'xiao_changfu',
+        text: '姐姐走后，笑笑搁下针线，忽然轻声问侍女：“江南到临水，快马几日能到？”' },
+      { view: '', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '侍女一怔，正要答话，她却已低头重新穿针，仿佛方才那一问只是随口。\n\n针尖落下，并蒂莲又开了一瓣。' }
+    ],
+    items: [],
+    gallery: []
+  },
+
+  // ================= 1/1 庚帖压炉·第三日 =================
+  {
+    date: '2027-01-01',
+    key: 'gengtie3',
+    title: '庚帖压炉 · 第三日',
+ritual: {
+  stage: '问名·压炉（第三日）',
+  summary: '三日期满，术士合婚得吉。',
+  qin: [
+    '受合婚帖，命备纳吉之礼。',
+    '取白玉佩置聘书之上。',
+    '遣媒送聘书与信物。'
+  ],
+  xiao: [
+    '收密信，折好压枕下。'
+  ]
+},
+    pages: [
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '系统提示：「庚帖压炉第三日。三日期满，术士将至。」' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '第三日清晨。\n术士捧着合婚结果入厅，展开红纸，朗声道：“二位命格相合，天作之合，大吉。”' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '',charImg: '',
+        text: '满堂仆从齐齐道喜。' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '',charImg: 'qin_changfu',
+        text: '秦彻接过那张合婚帖，指腹摩挲过纸上字迹。' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '秦彻', charImg: 'qin_changfu',
+        text: '他不信命数，却因这一纸吉言，唇角微微扬起。“纳吉之礼，即刻准备。”' }, 
+     { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '他将那枚早已备好的白玉佩取出，置于聘书之上。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '午后，媒人遣人送来一封密信。\n笑笑展开信笺，只有一行字——' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '秦彻（信）',charImg: 'qin_changfu',
+        text: '“合婚得吉。等待的这几日，我不觉得紧张——心有所系，便只剩珍重。世间万物于我皆不算珍贵，因为秦彻眼中，唯你一人。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '',charImg: 'xiao_changfu',
+        text: '字迹凌厉，力透纸背。\n她将信笺折好，压在枕下。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '',charImg: '',
+        text: '窗外梅菲斯特的影子一闪而过，振翅声消失在暮色里。' }
+
+    ],
+    items: ['item_yupei'],
+    gallery: []
+  },
+
+  // ================= 1/2 纳吉·订盟 =================
+  {
+    date: '2027-01-02',
+    key: 'naji',
+    title: '纳吉 · 订盟',
+ritual: {
+  stage: '纳吉（六礼之三）· 纳征',
+  summary: '合婚得吉，送聘书与信物。',
+  qin: [
+    '纳吉与纳征并作一处。',
+    '遣媒送聘书、白玉佩。',
+    '书婚约誓词：“愿以余生为聘，共赴山河万里。”'
+  ],
+  xiao: [
+    '受聘书，展读誓词。',
+    '系玉佩于腰间。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '合婚得吉。秦彻将纳吉与纳征之礼并作一处，遣媒人正式送交聘书与信物。\n白玉佩随聘书送至笑笑手中。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '聘书展开，朱笔写着秦彻的名讳与婚约誓词。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '秦彻', charImg: 'qin_changfu',
+        text: '秦彻亲笔聘书末行：“愿以余生为聘，与君恣意无拘，共赴山河万里。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑拿起温润剔透的白玉佩，将玉佩系在腰间，对着铜镜照了照。\n镜中人，眉眼含羞。' }
+    ],
+    items: ['item_yupei'],
+    gallery: []
+  },
+
+  // ================= 1/3 请期·择吉 =================
+  {
+    date: '2027-01-03',
+    key: 'qingqi',
+    title: '请期 · 择吉',
+ritual: {
+  stage: '请期（六礼之四）',
+  summary: '择定大婚正日，两家备婚。',
+  qin: [
+    '术士择正日：腊月初二（1月9日）。',
+    '命府中五日备齐一切。'
+  ],
+  xiao: [
+    '绣娘赶制霞帔。',
+    '喜娘定开面吉时。',
+    '嫁妆封箱。'
+  ]
+},
+    pages: [
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '术士择定大婚正日：腊月初二（公历一月九日）。' },
+      { view: 'none', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
+        text: '吉日既定，两家同时启动备婚。' },
+      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻下令：府中上下，五日内备齐一切。\n薛明薛影领命而去，府中顿时忙碌起来。' },
+      { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '',charImg: 'xiao_changfu',
+        text: '江南那边，绣娘日夜赶制霞帔，喜娘定下开面吉时，嫁妆一箱箱封好。' },
+      { view: 'none', bg: 'scene_jiangnan_room', speaker: '', charImg: '',
+        text: '千里两端，同时进入倒计时。' }
+    ],
+    items: [],
+    gallery: []
+  },
+  // ================= 1/4 备婚·第一日 =================
+  {
+    date: '2027-01-04',
+    key: 'beihun1',
+    title: '备婚 · 第一日',
+ritual: {
+  stage: '备婚（距大婚五日）',
+  summary: '喜房与嫁妆俱备。',
+  qin: [
+    '验喜房：拔步床、龙凤烛、鸳鸯锦帐。',
+    '命换素来喜爱的软棉枕。'
+  ],
+  xiao: [
+    '验霞帔成品，抚金线纹路。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻入内亲自查验喜房布置。\n拔步床已经安置妥当，龙凤花烛成对陈列，帐幔悬起大红鸳鸯锦帐。' },
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '他缓步至床沿，指尖虚虚悬在床沿，并未落下。' },
+      { view: '', bg: 'scene_hunfang', speaker: '薛明', charImg: '',
+        text: '薛明随在一侧，轻声问询：“老大，可有何处需要调整？”' },
+      { view: '', bg: 'scene_hunfang', speaker: '秦彻', charImg: 'qin_changfu',
+        text: '秦彻静默片刻，声线低缓：“枕衾，换她素来喜爱的软棉枕。”' },
+      { view: '', bg: 'scene_hunfang', speaker: '薛明', charImg: '',
+        text: '薛明躬身应下：“是。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '绣娘将霞帔铺于长案，请笑笑验看成品。\n金线盘绕鸾凤，青绿绣片错落点缀，流光婉转。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑指尖轻轻抚过凸起的金线纹路。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '侍女', charImg: '',
+        text: '侍女在旁含笑发问：“姑娘可还满意？”' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '笑笑', charImg: 'xiao_changfu',
+        text: '笑笑微微颔首，眼尾柔和：“他的眼光，一向很好。”' }
+    ],
+    items: [],
+    gallery: ['scene_hunfang', 'scene_jiangnan_chujia_room']
+  },
+
+  // ================= 1/5 备婚·第二日 =================
+  {
+    date: '2027-01-05',
+    key: 'beihun2',
+    title: '备婚 · 第二日',
+ritual: {
+  stage: '备婚（距大婚四日）',
+  summary: '试吉服、清嫁妆。',
+  qin: [
+    '试迎亲吉服，整冠带垂缨。',
+    '命取合卺玉杯查验。'
+  ],
+  xiao: [
+    '清点陪嫁箱笼：衣料、首饰、绣品、书卷。',
+    '姐姐赠私房小包。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_xitang', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻试穿迎亲吉服。\n红金织就的礼服，衣身以细密金线绣龙纹，衣料厚重华贵，愈发衬得一头白发清绝醒目。' },
+      { view: '', bg: 'scene_xitang', speaker: '薛影', charImg: '',
+        text: '薛影立在他身后，细心替他整理冠带垂缨：“公子，这身吉服，极衬您。”' },
+      { view: '', bg: 'scene_xitang', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '秦彻抬眼望向铜镜里的人影，淡淡扬眉：“去库房取出那对合卺玉杯，仔细查验，不可有一丝磕碰。”' },
+      { view: '', bg: 'scene_xitang', speaker: '薛影', charImg: '',
+        text: '薛影应道：“早已取出擦拭干净，妥善收在喜房案上锦盒之中。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '这一日，江南这边开始整理陪嫁箱笼。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '母亲与姐姐陪着笑笑清点嫁妆，衣料、头面首饰、手作绣品、古籍书卷，一件件登记入册。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '姐姐', charImg: '',
+        text: '姐姐趁旁人不备，悄悄塞给她一个粗布小包，压低声：“这里是我攒下的私房，你收好，到了那边，遇事方便。”' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑捏着布包，鼻尖一酸。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '姐姐', charImg: '',
+        text: '姐姐轻轻拍她手背：“不许红眼眶，是喜事。”' }
+    ],
+    items: [],
+    gallery: ['scene_xitang']
+  },
+
+  // ================= 1/6 备婚·第三日 =================
+  {
+    date: '2027-01-06',
+    key: 'beihun3',
+    title: '备婚 · 第三日',
+ritual: {
+  stage: '备婚（距大婚三日）',
+  summary: '送催妆礼与喜帖。',
+  qin: [
+    '备催妆礼：喜糕、香烛、脂粉、吉物。',
+    '添赤金步摇一支，刻莲纹。',
+    '派人送迎亲喜帖。'
+  ],
+  xiao: [
+    '喜娘上门，定上头、开脸时辰。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '薛影捧着礼单入内，一一报上送往女方家的催妆礼。\n各色喜糕、香烛、脂粉、吉物，尽数备齐。' },
+      { view: '', bg: 'scene_xitang', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '秦彻指尖轻轻叩着案面，低声吩咐：“再添一支赤金步摇，刻上莲纹。”' },
+      { view: '', bg: 'scene_xitang', speaker: '薛影', charImg: '',
+        text: '薛影应下，又问：“公子，可要一并派人送去迎亲的喜帖？”' },
+      { view: '', bg: 'scene_xitang', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '秦彻垂眸，目光落在案上叠好的大红笺纸：“送去，嘱人好生交到她手上。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '喜娘上门，与笑笑约定上头、开脸的时辰。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑坐在窗前，静静听喜娘讲明日开脸的规矩，指尖反复摩挲腰间长久佩戴的玉佩。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '喜娘', charImg: '',
+        text: '喜娘笑着宽慰：“姑娘生得清秀，上头那日薄施胭脂，便足够好看。”' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '笑笑垂眸，轻轻应了一声。' }
+    ],
+    items: [],
+    gallery: []
+  },
+
+  // ================= 1/7 备婚·第四日 =================
+  {
+    date: '2027-01-07',
+    key: 'beihun4',
+    title: '备婚 · 第四日',
+ritual: {
+  stage: '备婚（距大婚二日）',
+  summary: '喜物查验，上头开脸。',
+  qin: [
+    '验玉佩，两玉相合为完整一块。',
+    '命花轿启程一路稳妥。'
+  ],
+  xiao: [
+    '喜娘开脸、梳新妇发髻。',
+    '绣完并蒂莲香囊最后一针。',
+    '将香囊与信收入妆匣。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '喜房诸事皆已打点完毕，四下静了下来。\n秦彻坐在窗前，指尖摩挲着手中的玉佩。' },
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '下聘之时，另一半已经送到她手中，两玉相合，便是完整一块。' },
+      { view: '', bg: 'scene_hunfang', speaker: '薛明', charImg: '',
+        text: '薛明奉茶进来，见他神色沉静，轻声道：“府中一应喜物，都已查验妥当。”' },
+      { view: '', bg: 'scene_hunfang', speaker: '秦彻', charImg: 'qin_changfu',
+        text: '秦彻抬眼，淡淡吩咐：“花轿启程，一路稳妥，好好护着她。”' },
+      { view: '', bg: 'scene_hunfang', speaker: '薛明', charImg: '',
+        text: '薛明躬身应诺：“属下明白。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '婚前一日，闺中上头、开脸。\n喜娘以细棉线为笑笑开脸绞去绒毛，梳起新妇发髻。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '烛火摇曳，笑笑坐在妆镜前，趁着夜深，拿起针线，绣完香囊最后一针 —— 并蒂莲，两花相依。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '她将香囊收好，和那封她反复看过的信一并放在妆匣内。\n窗外月色清透，远处更鼓声声。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_changfu',
+        text: '明日，便是迎亲之日。\n她并无惧意，只是心口，跳得比往常急促。' }
+
+    ],
+    items: ['item_xiangnang'],
+    gallery: []
+  },
+
+  // ================= 1/8 备婚·第五日 =================
+  {
+    date: '2027-01-08',
+    key: 'beihun5',
+ritual: {
+  stage: '备婚（距大婚一日）',
+  summary: '吉时将近，诸事俱备。',
+  qin: [
+    '入喜房，置白玉佩于鸳鸯枕下。'
+  ],
+  xiao: [
+    '换大红嫁衣。',
+    '辞别母亲，回廊旧地。'
+  ]
+},
+    pages: [
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: '',
+        text: '吉时将近，喜房诸事俱已妥当。\n红烛高燃，红帐垂落，满室艳红。' },
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '秦彻独自走入喜房，从怀中取出那枚玉佩，轻轻放在鸳鸯枕下。”' },
+      { view: 'qin', bg: 'scene_hunfang', speaker: '', charImg: 'qin_changfu',
+        text: '他望着空着的拔步床，低声轻语：“很快，你就要来了。”' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: 'xiao_hunfu',
+        text: '吉时未至，笑笑换上迎亲的大红嫁衣。\n临行前，她再走一遍自小长大的回廊，桂树早已落尽繁花，只余下淡淡的余香。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: '',
+        text: '母亲立在廊下，眼眶通红。\n笑笑上前，轻轻抱住母亲。' },
+      { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '笑笑', charImg: 'xiao_hunfu',
+        text: '“我会常回来看您，也带他一同回来。”' },
+      { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: '',
+        text: '母亲抬手，一下下拍着她的后背，哽咽着点头。' }
+    ],
+    items: [],
+    gallery: []
+  },
+
+  // ================= 1/9 大婚 · 亲迎 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui',
+    title: '大婚 · 亲迎大典',
+ritual: {
+stage: '亲迎（大婚·一）',
+summary: '新郎亲往迎娶，新娘出阁上轿。',
+both: [
+  '告祖焚香，禀告先祖今日迎娶。',
+  '薛明薛影代长辈之礼，簪金花、披红绸。',
+  '迎亲队列队：开道锣、回避牌、龙凤旗、掌扇、鼓乐、花轿。',
+  '新郎骑马至女家，堵门、催妆诗三巡。',
+  '新娘由喜娘搀扶出闺，上花轿。',
+  '花轿至秦府，落轿红毡，牵巾入堂。'
+]
+},
+    pages: [
+      // —— 亲迎 1 ——
+      { view: 'qin', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '大婚正日。\n寅时未过，秦府已灯火通明。' },
+      { view: 'qin', bg: 'scene_qinfu_zuzu', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻于正厅焚香告祖，三叩首，禀告先祖：今日迎娶新妇。' },
+      { view: 'qin', bg: 'scene_qinfu_zuzu', speaker: '', charImg: 'qin_hunfu',
+        text: '无父母在堂，薛明薛影分立两侧，代行长辈之礼，为他簪上金花、披上红绸。\n镜中之人，白发束冠，红衣灼灼。' },
+      { view: 'qin', bg: 'scene_qinfu_zuzu', speaker: '', charImg: 'qin_hunfu',
+        text: '他抬手，轻轻抚过袖口金线纹路。今日之后，他不再是孤身一人。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '同一时刻，千里之外。\n笑笑于闺中香汤沐浴，洗去旧尘。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
+        text: '天未亮，喜娘入房，以五色丝线为她“开面”——绞去面部绒毛，标志少女时光就此落幕。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
+        text: '全福长辈执木梳，一梳梳到尾，二梳白发齐眉，三梳儿孙满地。\n凤冠层层戴起，霞帔一重重披上。' },
+      { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '最后，一方大红盖头，轻轻覆落，遮住眉眼。\n她看不见镜中自己，却能听见窗外鼓乐渐起。' },
+
+      { view: 'qin', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '辰时，吉时到。\n秦府门前，迎亲队伍整装列队——' },
+      { view: 'qin', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '开道锣为先，回避肃静牌、龙凤旗、掌扇依次排开，鼓乐班吹奏《迎亲曲》，花轿红绸缠绕、彩球垂挂。' },
+      { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
+        text: '秦彻翻身上马，白马昂首嘶鸣。薛明薛影骑马随行左右，梅菲斯特盘旋于队伍上空，机械羽翼在日光下泛着冷光。' },
+      { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
+        text: '他回望一眼身后的府邸——那里有他筹备数月的婚房，红绸拔步床，龙凤花烛，一切就绪。' },
+      { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
+        text: '“起轿！”\n队伍浩浩荡荡，向江南而去。' },
+
+      // —— 亲迎·堵门 ——
+      { view: 'none', bg: 'scene_blockdoor', speaker: '', charImg: '',
+        text: '巳时，迎亲队抵达笑笑府门。\n朱红大门紧闭。' },
+      { view: 'none', bg: 'scene_blockdoor', speaker: '', charImg: '',
+        text: '门内，笑笑的姐姐与丫鬟们早已蓄势待发，层层堵门，索要利市红包。' },
+      { view: 'qin', bg: 'scene_blockdoor', speaker: '',charImg: 'qin_hunfu',
+        text: '秦彻勒马立于门前，含笑不语。' },
+      { view: 'qin', bg: 'scene_blockdoor', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '他从袖中取出早已备好的厚封红包，递与薛明：“红包管够。只一条——别误了吉时。”' },
+
+      { view: '', bg: 'scene_blockdoor', speaker: '',charImg: 'qin_hunfu',
+        text: '',
+        choices: [
+          { text: '秦彻翻身下马，亲自上前叩门，朗声道：“秦彻在此，求见吾妻。”',
+            result: '门内静了一瞬，随即爆发出一阵低笑。朱漆大门吱呀一声，缓缓开启。' },
+          { text: '秦彻安坐马上，只命薛明加厚红包，从容静候。',
+            result: '红包一封封递进去，门内女眷笑闹着终于松了口，大门缓缓打开。' }
+        ] },
+
+      // —— 亲迎·进门/催妆 ——
+      { view: 'none', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: '',
+        text: '大门终开。' },
+      { view: 'qin', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: '',
+        text: '秦彻入内，女方女眷持棒棰作势轻打，戏闹“训婿”。他含笑承受，不躲不闪，薛影连忙递上红包解围。' },
+      { view: 'qin', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: 'qin_hunfu',
+        text: '随后，他立于闺房之外，高声吟诵催妆诗——' },
+      { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '“昔年将种下天阶，今向妆前索镜台。\n愿得红丝常系足，莫教云雨散阳台。”' },
+      { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '房内喜娘代答吉语，一唱一和。\n反复三巡，催妆诗成，闺门方启。' },
+
+      // —— 出闺/上轿 ——
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '门开。\n喜娘搀扶着盖红盖头的笑笑，缓步而出。\n她身姿纤细，霞帔垂落，金绣在日光下微微闪烁。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
+        text: '笑笑由喜娘搀扶，稳稳送上花轿。不带走娘家一抔土，只带一身红妆，赴千里之外的姻缘。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
+        text: '父母与姐姐站在阶前，眼眶微红。' },
+      { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
+        text: '笑笑隔着盖头，看不见她们的泪，却能听见那一声几不可闻的叹息。' },
+      { view: 'xiao', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '轿帘落下。\n起轿。鼓乐大作，鞭炮齐鸣。\n花轿离地，四平八稳，一路不落地，向秦府而去。' },
+
+      // —— 落轿/牵巾 ——
+      { view: 'none', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '午时。\n花轿抵达秦府门前，稳稳停于红毡之上。' },
+      { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
+        text: '秦彻先下马，立于轿门前。\n他伸出手，指尖微微发颤。' },
+      { view: 'qin', bg: 'scene_gate_wedding', speaker: '', charImg: '',
+        text: '喜娘掀开轿帘，搀扶笑笑出轿。红毡自轿前铺至喜堂，一路无尘。' },
+      { view: 'qin', bg: 'scene_gate_wedding', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻执起红绸一端，笑笑握住另一端。\n牵巾。\n他引路，她跟随，二人缓步，踏入秦府。' }
+
+    ],
+    items: ['item_jinnang'],
+    gallery: ['scene_gate_wedding', 'scene_blockdoor', 'pair_yingqin']
+  },
+
+  // ================= 1/9 大婚 · 拜堂 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_baotang',
+    title: '大婚 · 拜堂大礼',
+ritual: {
+stage: '拜堂（大婚·二）',
+summary: '天地桌前，行三拜礼。',
+both: [
+  '沃盥净手，以虔诚敬天地。',
+  '赞礼读告天祝文。',
+  '一拜天地，跪拜三叩首。',
+  '二拜高堂，向长辈位深深一揖。',
+  '夫妻对拜，各退半步深深一揖。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '喜堂正中，设天地桌。龙凤花烛高烧，五谷、铜镜、香案一一陈列。\n赞礼长者立于堂前，声如洪钟。' },
+      { view: 'none', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '新人就位。喜娘捧金盆，二人依次净手——沃盥。\n水声清浅，洗净尘俗，以虔诚之心，敬告天地神明。' },
+      { view: '', bg: 'scene_xitang', speaker: '赞礼', charImg: '',
+        text: '赞礼面朝天地桌，朗声诵读告天祝文：\n“维某年某月某日，秦彻、笑笑，卜吉于天地神明之前，结为夫妇。”' },
+      { view: '', bg: 'scene_xitang', speaker: '赞礼', charImg: '',
+        text: '谨以清酌庶羞，告于天地——愿永以为好，生死不相离。”' },
+      { view: 'none', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '二人拱手肃立，静听祝文。\n堂上烛火摇曳，映得红绸熠熠生辉。' },
+      { view: 'none', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '薛明薛影立于侧位，代替长辈受礼之位，神情肃穆。' },
+      { view: '', bg: 'scene_xitang', speaker: '赞礼', charImg: '',
+        text: '赞礼高唱：“一拜天地——”\n秦彻与笑笑转身，面向天地桌方向，跪于拜垫，三叩首。' },
+      { view: '', bg: 'scene_xitang', speaker: '赞礼', charImg: '',
+        text: '赞礼再唱：“二拜高堂——”\n无父母，二人转向薛明薛影所在方位，深深一揖。（薛明薛影连忙侧身避让，不敢受全礼，秦彻却执意让他们受下。）' },
+      { view: '', bg: 'pair_baotang', speaker: '赞礼', charImg: '',
+        text: '赞礼三唱：“夫妻对拜——”\n二人面对面，各退半步，深深一揖。\n\n红绸仍牵在彼此手中，指尖隔着红绸相触。' },
+      { view: '', bg: 'pair_baotang', speaker: '赞礼', charImg: '',
+        text: '秦彻望着眼前的笑笑，心中唯四字：白首永固。\n\n这一揖，自此结为正式夫妇。' },
+
+      { view: '', bg: 'pair_baotang', speaker: '', charImg: '',
+        text: '',
+        choices: [
+          { text: '对拜之时，秦彻悄悄轻轻攥紧红绸，指尖覆上她的手背。',
+            result: '红绸下的指尖轻轻一颤，却没有抽开。盖头下，她微微红了耳尖。' },
+          { text: '二人规规矩矩行礼，起身时，笑笑盖头下微微扬起唇角。',
+            result: '礼数周全，起身时红绸轻晃。盖头之下，无人看见她悄悄扬起的唇角。' }
+        ] },
+      { view: 'none', bg: 'scene_xitang', speaker: '赞礼', charImg: '',
+        text: '礼成。\n赞礼高声宣告：“礼成——送入洞房！”\n鼓乐再起，满堂宾客喝彩。' },
+      { view: '', bg: 'scene_xitang', speaker: '', charImg: '',
+        text: '喜娘搀扶笑笑，秦彻执红绸在前引路，一行人穿过回廊，向洞房而去。沿途撒五谷杂粮，驱邪祈福。' }
+    ],
+    items: [],
+    gallery: ['scene_xitang', 'pair_baotang']
+  },
+
+  // ================= 1/9 大婚 · 结发 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_jiefa',
+    title: '大婚 · 结发礼',
+ritual: {
+stage: '结发礼（大婚·三）',
+summary: '各剪一缕青丝，红线系结，收入锦囊。',
+both: [
+  '金剪、红丝线置案。',
+  '各剪一缕发丝（银白、墨黑）。',
+  '红丝线细细缠绕，系作一束。',
+  '青丝收入锦囊，妥为收存。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '洞房内，红绸拔步床近景，龙凤花烛燃于床侧。\n红帐低垂，烛光透过纱帐，将室内染成暖融融的红色。\n喜娘捧上金剪与红丝线，置于案上。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '赞礼', charImg: '',
+        text: '赞礼祝曰：“结发为夫妻，恩爱两不疑。”' },
+      { view: 'qin', bg: 'pair_jiefa', speaker: '', charImg: '',
+        text: '秦彻取过金剪，剪下自己一缕银白发丝。发丝落在掌心，纤细如雪。' },
+      { view: 'qin', bg: 'pair_jiefa', speaker: '', charImg: '',
+        text: '他转头看向笑笑。她仍覆着盖头，看不清神情，只听见她轻轻揭开盖头一角，剪下一缕乌黑长发。' },
+      { view: 'qin', bg: 'scene_hunchuang', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻俯身在笑笑耳边低声：“这算不算我与夫人心有灵犀？”' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '两缕发丝——一缕银白，一缕墨黑——被喜娘以红丝线细细缠绕，系作一束。\n红线缠绕处，黑白相绕，再也无法分开。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '喜娘将这束青丝收入锦囊，递与笑笑。' },
+
+      { view: '', bg: 'scene_hunfang', speaker: '',  charImg: 'xiao_hunfu',
+        text: '',
+        choices: [
+          { text: '锦囊由笑笑贴身收好，藏于衣襟之内。',
+            result: '她将锦囊轻轻按在衣襟内，指尖在上面停留片刻。' },
+          { text: '秦彻接过锦囊，将红线又多绕一圈，红线两端分别缠上二人手腕，各牵一端，一同收入妆匣。',
+            result: '红线在两人腕间各绕一圈，末端一同收入妆匣。像是某种郑重的约定。' }
+        ] }
+    ],
+    items: ['item_jian', 'item_jinnang'],
+    gallery: ['scene_hunfang', 'pair_jiefa']
+  },
+
+  // ================= 1/9 大婚 · 合卺酒 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_hejin',
+    title: '大婚 · 合卺酒',
+ritual: {
+stage: '合卺酒（大婚·四）',
+summary: '剖匏为两半，盛酒对饮，寓意同甘共苦。',
+both: [
+  '喜娘端合卺杯，剖匏为二，内盛甜酒。',
+  '各执一半，先饮半杯。',
+  '交换再饮，合为一体。',
+  '两半匏瓜以红线缠缚。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '喜娘端上合卺杯——一只匏瓜剖为两半，内盛甜酒。\n匏瓜味苦，酒味甘甜。苦甜相合，寓意夫妻同甘共苦，不离不弃。' },
+      { view: 'none', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '秦彻执一半，笑笑执一半。\n二人手臂微举，先各自饮下半杯。' },
+      { view: 'qin', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '饮毕，交换。\n秦彻饮下笑笑手中的半杯，笑笑亦饮下他手中的半杯。' },
+      { view: 'qin', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '酒液入喉，甜中微苦，恰如人间姻缘——有甘有涩，方为完整。' },
+      { view: 'qin', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '饮尽，喜娘将两半匏瓜重新合为一体，以红线紧紧缠缚。' },
+     { view: 'qin', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '合卺。自此，二人为一体。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '“苦也好，甜也罢。往后岁岁，我与你共饮。”' }
+    ],
+    items: [],
+    gallery: ['scene_hunfang_table']
+  },
+
+  // ================= 1/9 大婚 · 洞房·坐帐/撒帐 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_zuozhang',
+    title: '大婚 · 洞房 · 坐帐',
+ritual: {
+stage: '坐帐·撒帐（大婚·五）',
+summary: '新人并坐床沿，撒帐祈福。',
+both: [
+  '男左女右，并坐床沿，静待吉时。',
+  '全福妇人撒帐：枣、桂圆、莲子、花生、铜钱。',
+  '撒帐东、西、南、北，各唱吉语。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '红烛高烧，洞房内静了下来。\n宾客已散入宴席，回廊尽头传来隐约的鼓乐声与笑语。' },
+      { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '喜娘搀扶二人入内，安置于婚床床沿——男左女右，并排而坐。\n坐帐。自此不得随意起身，静待吉时。' },
+      { view: 'qin', bg: 'scene_hunchuang', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻侧头，看向身侧之人。红盖头仍覆在她头上，烛光将盖头边缘映得透亮，隐约能看见她低垂的眉眼轮廓。' },
+      { view: 'qin', bg: 'scene_hunchuang', speaker: '', charImg: 'qin_hunfu',
+        text: '梅菲斯特落在窗棂外侧，机械羽翼收拢，安静地守着这一方红帐。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '全福妇人', charImg: '',
+        text: '全福妇人捧着托盘，内盛红枣、桂圆、莲子、花生、铜钱，向床帐四方抛撒。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '全福妇人', charImg: '',
+        text: '“撒帐东，帘幕深围烛影红——”\n“撒帐西，锦带流苏四角垂——”\n“撒帐南，好合情怀乐且耽——”\n“撒帐北，津津一点眉间色——”' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '每一句都是吉祥话，每一粒干果都寓意着早生贵子、百年好合。\n干果落在红帐上，簌簌作响。' }
+    ],
+    items: [],
+    gallery: ['scene_hunchuang']
+  },
+
+  // ================= 1/9 大婚 · 挑盖头 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_tiaogaitou',
+    title: '大婚 · 挑盖头',
+ritual: {
+stage: '挑盖头（大婚·六）',
+summary: '以秤杆挑盖头，寓意称心如意。',
+both: [
+  '喜娘退出门外，合门。',
+  '新郎取秤杆，挑盖头一角。',
+  '红巾落帐顶，二人四目相对。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '吉时已到。\n喜娘退至门外，轻轻合上门。\n室内只剩二人，与一对龙凤花烛。' },
+      { view: 'qin', bg: 'scene_hunchuang', speaker: '', charImg: 'qin_hunfu',
+        text: '秦彻取过秤杆——秤杆寓意“称心如意”。\n他微微俯身，指尖捏住盖头一角，轻轻一挑。' },
+      { view: '', bg: 'pair_jiegaitou', speaker: '', charImg: '',
+        text: '红巾滑落，搭于床顶帐上。\n烛光骤然落满笑笑的面容。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: 'xiao_hunfu',
+        text: '她抬眸，与秦彻四目相对。\n那一瞬间，满室红烛都黯然失色。' },
+     { view: '', bg: 'scene_hunchuang',speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '',
+        choices: [
+          { text: '秦彻低声唤她：“笑笑。” 只二字，却含了千言万语。',
+            result: '“笑笑。”\n她怔了一下，眼底慢慢浮起笑意。' },
+          { text: '秦彻久久凝望着她，许久才轻声道：“终于是我的妻了。”',
+            result: '“终于是我的妻了。”\n她没说话，只是耳根悄悄红了。' }
+        ] }
+    ],
+    items: [],
+    gallery: ['scene_hunchuang', 'pair_jiegaitou']
+  },
+
+  // ================= 1/9 大婚 · 交杯酒 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_jiaobeijiu',
+    title: '大婚 · 交杯酒',
+ritual: {
+stage: '交杯酒（大婚·七）',
+summary: '洞房之内，交臂互饮。',
+both: [
+  '丫鬟奉两杯美酒。',
+  '各执一杯，手臂交叉。',
+  '交臂互饮。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '丫鬟奉上两杯美酒，置于案上。\n\n不同于正堂合卺的庄重，此乃洞房之内的私密仪式。' },
+      { view: 'qin', bg: 'pair_jiaobeijiu', speaker: '', charImg: '',
+        text: '秦彻与笑笑重新执杯，手臂交叉，举杯相碰。\n\n交臂。互饮。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '秦彻', charImg: 'qin_hunfu',
+        text: '“我要你我杯中，只有甘甜。”' },
+      { view: '', bg: 'pair_jiaobeijiu', speaker: '', charImg: '',
+        text: '酒杯轻碰的声响，在静谧的洞房中格外清晰。\n\n烛火映在杯中酒液上，晃出两道交叠的影子。' },
+      { view: '', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '饮罢，二人放下酒杯。' },
+      { view: '', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '秦彻伸手，轻轻握住笑笑的手。她的指尖微凉，被他拢入掌心，缓缓捂热。' },
+      { view: '', bg: 'scene_hunfang_table', speaker: '', charImg: '',
+        text: '没有赞礼的唱词，没有宾客的喝彩。\n\n只有红烛噼啪，与彼此的呼吸声。' },
+    ],
+    items: [],
+    gallery: ['scene_hunfang_table', 'pair_jiaobeijiu']
+  },
+
+  // ================= 1/9 大婚 · 洞房相拥 =================
+  {
+    date: '2027-01-09',
+    key: 'dahui_xiangyong',
+    title: '大婚 · 洞房相拥',
+    title: '大婚 · 交杯酒',
+ritual: {
+stage: '洞房相拥（大婚·八）',
+summary: '礼成，红烛帐暖。',
+both: [
+  '二人相拥坐于床沿。',
+  '梅菲斯特飞向夜空，薛明薛影守院外。',
+  '大婚礼成。'
+]
+},
+    pages: [
+      { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '烛火渐柔。' },
+      { view: '', bg: 'pair_xiangyong', speaker: '', charImg: '',
+        text: '秦彻揽过笑笑，二人相拥着坐于床沿。' },
+      { view: '', bg: 'pair_xiangyong', speaker: '', charImg: '',
+        text: '她靠在他肩头，青绿绣片与红金婚服交叠，一缕银发与一缕黑发在烛光下缠绕在一起。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '窗外，梅菲斯特低低振翅，盘旋片刻，终是飞向夜空，将这一方天地留给二人。' },
+      { view: '', bg: 'scene_hunchuang', speaker: '', charImg: '',
+        text: '薛明薛影守在院外回廊，屏退所有仆从，无人敢扰。' },
+      { view: 'qin', bg: 'pair_xiangyong', speaker: '秦彻',charImg: '',
+        text: '“我以前从不信命，但若这世上真有我的‘命中注定’，一定是你。”' },
+      { view: 'none', bg: 'pair_xiangyong', speaker: '', charImg: '',
+        text: '笑笑没有说话，只是将脸埋进他肩窝。' },
+      { view: '', bg: 'pair_xiangyong', speaker: '', charImg: '',
+        text: '红烛燃至深夜，帐中暖意融融。窗外月色正好，照着一只并蒂莲纹的香囊，静静搁在妆匣上。大婚礼成。' }
+    ],
+    items: [],
+    gallery: ['scene_hunchuang', 'pair_xiangyong']
+  },
+
+];
+
 
 
 // ===== 统一读写 collectedMessages =====
@@ -10254,7 +11536,7 @@ const TAROT_ALLOW_DENY = {
 
 // ============ IndexedDB 存储层 ============
 const DB_NAME = 'TimeTreeDB';
-const DB_VERSION = 26;
+const DB_VERSION = 27;
 
 function openDB() {
     return new Promise(function(resolve, reject) {
@@ -10276,9 +11558,9 @@ function openDB() {
                 'mailState', 'tideDays', 'cardOverridesCache',
                 'extraMoodCards', 'extraEmotionCards', 'dailyCounts',
                 'story_meta', 'story_categories', 'stories', 'story_settings', 
-     'voiceCards', 'callSettings','roomAssets'
+     'voiceCards', 'callSettings','roomAssets','weddingAssets'
             ];
-     var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets'];
+     var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets','weddingAssets'];
             var MANUAL_ID_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages', 'story_categories', 'stories'];
             stores.forEach(function(s) {
                 if (!d.objectStoreNames.contains(s)) {
@@ -11765,6 +13047,7 @@ var STORAGE_REGISTRY = [
     { id: 'musicLibrary',      label: '💿 黑胶唱片',     type: 'idb', group: '内容' },
     { id: 'musicFiles',        label: '🎵 音乐文件(大)', type: 'idb', group: '内容' },
 { id: 'roomAssets', label: '🏠 秦彻的家·素材与配置', type: 'idb', group: '内容' },
+{ id: 'weddingAssets', label: '🎎 六礼成婚·素材', type: 'idb', group: '核心内容' },
     
     // ===== IndexedDB 状态数据 =====
     { id: 'disabledCards',     label: '🚫 禁用字卡',     type: 'idb', group: '状态' },
@@ -11792,6 +13075,7 @@ var STORAGE_REGISTRY = [
     { id: 'customBubble',          label: '🎨 自定义气泡',   type: 'ls', key: 'customBubble',          group: '设置' },
     { id: 'homeLightText',         label: '🎨 首页文字色',   type: 'ls', key: 'homeLightText',         group: '设置' },
     { id: 'keepAliveEnabled',       label: '🔋 后台保活开关', type: 'ls', key: 'keepAliveEnabled',       group: '设置' },
+{ id: 'weddingState',  label: '🎎 六礼成婚·进度', type: 'ls', key: 'weddingState', group: '设置与状态' },
 
     
     // ★ 核心模版和结构配置 ★
@@ -11907,7 +13191,7 @@ function showStoragePicker(title, desc, entries, confirmText, onConfirm) {
         'messages','boardMessages','callLogs','wordcards','emojis','wishes','anniversaries',
         'tarotHistory','stories','story_categories','echoMessages','mailLetters',
         'collectedMessages','musicLibrary','musicFiles','roomAssets','avatars',
-        'pendingReplies','patOptions','tideDays'
+        'pendingReplies','patOptions','tideDays', 'weddingAssets',
     ];
     function getBackupGroup(entry) {
         return CORE_IDS.indexOf(entry.id) !== -1 ? '核心内容' : '设置与状态';
@@ -20436,6 +21720,7 @@ function renderHeartStation(){
         { name: '倾心之约', icon: '📖', desc: '与他的故事，都在这里', fn: 'openStoryHome()' },
         { name: '秦彻的家', icon: '🏠', desc: '看看他在做什么', fn: 'openHisRoom()' },
         { name: '见字如晤', icon: '💌', desc: '树心邮筒与回音', fn: 'openMailboxPage()' },
+        { name: '六礼成婚', icon: '🎎', desc: '共赴山河万里', fn: 'openWeddingHome()' },
         { name: '观牌叙言', icon: '🔮', desc: '翻一张牌，听他说', fn: 'openTarotPage()' },
         { name: '许愿珍藏', icon: '✨', desc: '把愿望放进去', fn: 'openWishPage()' },
         { name: '黑胶唱片', icon: '💿', desc: '与你分享，我喜欢的音乐', fn: 'openMusicPage()' },
@@ -23087,7 +24372,7 @@ window.db = null;
 
 window.openDB = function() {
     return new Promise(function(resolve, reject) {
-        var req = indexedDB.open('TimeTreeDB', 26);  
+        var req = indexedDB.open('TimeTreeDB', 27);  
         req.onupgradeneeded = function(e) {
             console.log('🔄 数据库升级触发，从', e.oldVersion, '到', e.newVersion);
             var d = e.target.result;
@@ -23104,9 +24389,9 @@ window.openDB = function() {
                 'pendingReplies', 'echoMessages', 'collectedMessages',
                 'mailState', 'tideDays', 'cardOverridesCache',
                 'extraMoodCards', 'extraEmotionCards', 'dailyCounts',
-      'voiceCards', 'callSettings','roomAssets'
+      'voiceCards', 'callSettings','roomAssets','weddingAssets'
             ];
-      var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets'];
+      var KEY_STORES = ['settings', 'bgSettings', 'tarotSettings', 'mailState', 'tideDays', 'cardOverridesCache', 'extraMoodCards', 'extraEmotionCards', 'dailyCounts', 'story_meta', 'story_settings', 'callSettings','roomAssets','weddingAssets'];
             var MANUAL_ID_STORES = ['mailLetters', 'pendingReplies', 'echoMessages', 'collectedMessages', 'story_categories', 'stories'];
             stores.forEach(function(s) {
                 if (!d.objectStoreNames.contains(s)) {
@@ -27013,6 +28298,10 @@ async function doImportSelected(d, isNewFormat, ids) {
 if (typeof window.renderHisRoomStage === 'function') {
     window.renderHisRoomStage();
 }
+if (typeof openWeddingHome === 'function') {
+    var wp = document.getElementById('weddingHomePage');
+    if (wp && wp.classList.contains('active')) openWeddingHome();
+}
     } catch(e) {
         console.warn('导入后刷新失败:', e);
     }
@@ -29314,6 +30603,444 @@ window.renderVoiceTab = renderVoiceTab;
 window.buildVoiceCardHTML = buildVoiceCardHTML;
 window.toggleKeepAlive = toggleKeepAlive;
 window.cycleChatBubbleMode = cycleChatBubbleMode;
+
+/* ================= 古婚仪式 · 逻辑 ================= */
+(function() {
+'use strict';
+
+var WEDDING_STATE_KEY = 'weddingState';
+
+function getWeddingState() {
+    try { return JSON.parse(localStorage.getItem(WEDDING_STATE_KEY) || '{}'); }
+    catch(e) { return {}; }
+}
+function setWeddingState(patch) {
+    var s = getWeddingState();
+    Object.assign(s, patch || {});
+    localStorage.setItem(WEDDING_STATE_KEY, JSON.stringify(s));
+    return s;
+}
+function isWeddingDev() { return localStorage.getItem('weddingDevMode') === '1'; }
+
+// 某个日期是否解锁
+function isDayUnlocked(day) {
+    if (isWeddingDev()) return true;
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var parts = day.date.split('-');
+    var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    d.setHours(0,0,0,0);
+    return today.getTime() >= d.getTime();
+}
+function unlockedDayCount() {
+    return WEDDING_DAYS.filter(isDayUnlocked).length;
+}
+function isWeddingAllDone() {
+    return unlockedDayCount() >= WEDDING_DAYS.length;
+}
+
+// 素材读取
+async function getWeddingAsset(key) {
+    try {
+        var all = await dbGetAll('weddingAssets');
+        var hit = all.find(function(x){ return x.key === key; });
+        return hit ? hit.value : null;
+    } catch(e) { return null; }
+}
+
+function openWeddingHome() {
+    showPage('weddingHomePage');
+    renderWeddingHome();
+}
+
+function getWeddingCountdown() {
+    var wedding = new Date(2027, 0, 9); // 2027-01-09
+    var now = new Date(); now.setHours(0,0,0,0);
+    return Math.ceil((wedding - now) / 86400000);
+}
+function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function parseDateStr(s) {
+    var p = s.split('-');
+    return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+}
+function fmtDateCN(s) {
+    var p = s.split('-');
+    return parseInt(p[1],10) + '月' + parseInt(p[2],10) + '日';
+}
+
+function renderWeddingHome() {
+    var el = document.getElementById('weddingHomeContent');
+    if (!el) return;
+
+    var allDone = isWeddingAllDone();
+    var cd = getWeddingCountdown();
+    var cdNum = cd > 0 ? cd : 0;
+
+    // 封面背景异步取
+    getWeddingAsset('scene_wedding_home').then(function(bg) {
+        var bgEl = document.getElementById('weddingHomeBg');
+        if (bgEl && bg) bgEl.style.backgroundImage = 'url("' + bg + '")';
+    });
+
+    // 章节列表
+    var today = todayStr();
+    var listHtml = '';
+    for (var i = 0; i < WEDDING_DAYS.length; i++) {
+        var day = WEDDING_DAYS[i];
+        var unlocked = isDayUnlocked(day);
+        var isToday = day.date === today;
+        var status = '';
+        if (unlocked) {
+            status = isToday ? '今日 · 已解锁' : '已解锁';
+        } else {
+            var d = parseDateStr(day.date);
+            var now0 = new Date(); now0.setHours(0,0,0,0);
+            var diff = Math.ceil((d - now0) / 86400000);
+            status = diff > 0 ? ('距解锁还有 ' + diff + ' 天') : '未解锁';
+        }
+        listHtml +=
+            '<div class="wh-day ' + (unlocked ? 'unlocked' : 'locked') + (isToday ? ' today' : '') + '" ' +
+            (unlocked ? 'onclick="openWeddingStory(' + i + ')"' : '') + '>' +
+                '<div class="wh-dot">' + (unlocked ? (isToday ? '●' : '○') : '🔒') + '</div>' +
+                '<div class="wh-day-main"><div class="wh-day-title">' + fmtDateCN(day.date) + ' · ' + day.title + '</div></div>' +
+                '<div class="wh-day-status">' + status + '</div>' +
+            '</div>';
+    }
+    listHtml +=
+        '<div class="wh-day ' + (allDone ? 'unlocked' : 'locked') + '" ' +
+        (allDone ? 'onclick="openWeddingReturn()"' : '') + '>' +
+            '<div class="wh-dot">' + (allDone ? '○' : '🔒') + '</div>' +
+            '<div class="wh-day-main"><div class="wh-day-title">番外 · 三朝回门</div></div>' +
+            '<div class="wh-day-status">' + (allDone ? '已解锁' : '主线通关后解锁') + '</div>' +
+        '</div>';
+
+    el.innerHTML =
+        '<div class="wh-wrap">' +
+            '<div class="wh-header">' +
+                '<div class="wh-titles">' +
+                    '<div class="wh-title">六礼成婚</div>' +
+                    '<div class="wh-sub">共赴山河万里</div>' +
+                    '<div class="wh-couple">秦彻 × 笑笑 古婚仪式</div>' +
+                '</div>' +
+                '<div class="wh-countdown">' +
+                    '<div class="wh-cd-label">距大婚还有</div>' +
+                    '<div class="wh-cd-num">' + cdNum + '</div>' +
+                    '<div class="wh-cd-unit">日</div>' +
+                '</div>' +
+            '</div>' +
+            '<div class="wh-cover" id="weddingHomeBg"></div>' +
+'<div class="wh-modules">' +
+'<div class="wh-mod" onclick="openWeddingToday()">仪 · 剧情</div>'+
+    '<div class="wh-mod" onclick="openWeddingProgress()">礼 · 礼程</div>' +
+    '<div class="wh-mod" onclick="openWeddingGallery()">景 · 图鉴</div>' +
+'</div>'
+}
+
+window.openWeddingHome = openWeddingHome;
+
+var weTab = 'today';
+
+window.openWeddingEntry = function() {
+    showPage('weddingEntryPage');
+    weSwitchTab('today');
+};
+
+window.weSwitchTab = function(tab) {
+    if (tab === 'today') {
+        wsDayIndex = todayDayIndex();
+        wsPageIndex = 0; wsChoicePicked = null;
+        setWsTab('today');
+        renderWeddingStory();
+    } else {
+        setWsTab('log');
+        renderWeddingLog();
+    }
+};
+
+function renderWeddingLog() {
+    var el = document.getElementById('weddingStoryContent');
+    if (!el) return;
+    var list = '';
+    for (var i = 0; i < WEDDING_DAYS.length; i++) {
+        var day = WEDDING_DAYS[i];
+        var unlocked = isDayUnlocked(day);
+        list += '<div class="wh-day ' + (unlocked ? 'unlocked' : 'locked') + '" ' +
+            (unlocked ? 'onclick="openWeddingStory(' + i + ')"' : '') + '>' +
+            '<div class="wh-dot">' + (unlocked ? '○' : '🔒') + '</div>' +
+            '<div class="wh-day-main"><div class="wh-day-title">' + fmtDateCN(day.date) + ' · ' + day.title + '</div></div>' +
+            '<div class="wh-day-status">' + (unlocked ? '可回看' : '未解锁') + '</div>' +
+        '</div>';
+    }
+el.innerHTML = '<div class="wh-list" style="height:100%;overflow-y:auto;padding:14px;">' + list + '</div>';
+}
+
+// ===== 阅读页 =====
+function latestUnlockedDayIndex() {
+    var idx = 0;
+    for (var i = 0; i < WEDDING_DAYS.length; i++) {
+        if (isDayUnlocked(WEDDING_DAYS[i])) idx = i;
+    }
+    return idx;
+}
+var wsDayIndex = 0, wsPageIndex = 0, wsChoicePicked = null;
+
+window.openWeddingStory = function(dayIndex) {
+    showPage('weddingStoryPage');
+    wsDayIndex = (typeof dayIndex === 'number') ? dayIndex : 0;   // ★ 改成 0，从第一天开始
+    wsPageIndex = 0;
+    wsChoicePicked = null;
+    renderWeddingStory();
+};
+
+window.openWeddingToday = function() {
+    showPage('weddingStoryPage');
+    wsDayIndex = todayDayIndex();
+    wsPageIndex = 0; wsChoicePicked = null;
+    setWsTab('today');
+    renderWeddingStory();
+};
+
+function todayDayIndex() {
+    var idx = 0;
+    for (var i = 0; i < WEDDING_DAYS.length; i++) {
+        if (isDayUnlocked(WEDDING_DAYS[i])) idx = i;
+    }
+    return idx;
+}
+
+function setWsTab(tab) {
+    var t1 = document.getElementById('wsTabToday');
+    var t2 = document.getElementById('wsTabLog');
+    if (t1) t1.classList.toggle('active', tab === 'today');
+    if (t2) t2.classList.toggle('active', tab === 'log');
+}
+
+window.wsNext = function() {
+    var day = WEDDING_DAYS[wsDayIndex];
+    if (!day) return;
+    var pages = day.pages || [];
+    if (wsPageIndex < pages.length - 1) {
+        wsPageIndex++; wsChoicePicked = null;
+        renderWeddingStory();
+    } else {
+        var next = wsDayIndex + 1;
+        while (next < WEDDING_DAYS.length && !isDayUnlocked(WEDDING_DAYS[next])) next++;
+        if (next < WEDDING_DAYS.length) {
+            wsDayIndex = next; wsPageIndex = 0; wsChoicePicked = null;
+            renderWeddingStory();
+        } else {
+            showToast('已到当前可解锁的最后一日');
+            openWeddingHome();
+        }
+    }
+};
+window.wsBack = function() {
+    if (wsPageIndex > 0) { wsPageIndex--; wsChoicePicked = null; renderWeddingStory(); }
+    else openWeddingHome();
+};
+
+async function renderWeddingStory() {
+    var el = document.getElementById('weddingStoryContent');
+    if (!el) return;
+    var day = WEDDING_DAYS[wsDayIndex];
+    if (!day) return;
+    var pages = day.pages || day.scenes || [];
+    var page = pages[wsPageIndex];
+    if (!page) return;
+
+    var bgSrc = page.bg ? await getWeddingAsset(page.bg) : null;
+    var charSrc = page.charImg ? await getWeddingAsset(page.charImg) : null;
+
+    // 视角继承：没填就往上找最近的 view
+var curView = page.view || '';
+if (curView === 'none') {
+    curView = '';
+} else if (!curView) {
+    for (var vi = wsPageIndex - 1; vi >= 0; vi--) {
+        if (pages[vi] && pages[vi].view) {
+            curView = (pages[vi].view === 'none') ? '' : pages[vi].view;
+            break;
+        }
+    }
+}
+var viewLabel = curView === 'qin' ? '秦彻视角' : (curView === 'xiao' ? '笑笑视角' : '');
+
+    var pct = pages.length ? Math.round((wsPageIndex + 1) / pages.length * 100) : 0;
+    var speaker = page.speaker || '';
+
+    // ===== 选项 =====
+    var choicesHtml = '';
+    if (page.choices && page.choices.length && wsChoicePicked === null) {
+        choicesHtml = '<div class="ws-choices">' +
+            page.choices.map(function(c, i) {
+                return '<div class="ws-choice" onclick="wsPickChoice(' + i + ')">' + c.text + '</div>';
+            }).join('') +
+            '</div>';
+    }
+    var textHtml = page.text || '';
+    if (page.choices && wsChoicePicked !== null && page.choices[wsChoicePicked]) {
+        textHtml += '\n\n' + (page.choices[wsChoicePicked].result || '');
+    }
+    var showContinue = (!page.choices || wsChoicePicked !== null);
+
+    el.innerHTML =
+        '<div class="ws-bg" style="' + (bgSrc ? 'background-image:url(\'' + bgSrc + '\');' : 'background:#1c1210;') + '"></div>' +
+        '<div class="ws-overlay"></div>' +
+        '<div class="ws-topbar">' +
+            '<button class="ws-back" onclick="wsBack()">←</button>' +
+            '<div style="text-align:center;">' +
+                '<div class="ws-title">' + day.title + '</div>' +
+                '<div class="ws-date">' + day.date + '</div>' +
+            '</div>' +
+            '<div style="width:36px;"></div>' +
+        '</div>' +
+        '<div class="ws-progress"><i style="width:' + pct + '%"></i></div>' +
+        (viewLabel ? '<div class="ws-view-label">' + viewLabel + '</div>' : '') +
+        '<div class="ws-char-layer">' + (charSrc ? '<img class="ws-char-img" src="' + charSrc + '">' : '') + '</div>' +
+        '<div class="ws-dialog">' +
+            (speaker ? '<div class="ws-speaker">' + speaker + '</div>' : '') +
+            '<div class="ws-dialog-text">' + textHtml + '</div>' +
+            choicesHtml +
+            (showContinue ? '<div class="ws-continue" onclick="wsNext()">轻触继续 ▾</div>' : '') +
+        '</div>';
+}
+
+window.wsPickChoice = function(idx) {
+    wsChoicePicked = idx;
+    renderWeddingStory();
+};
+
+// ===== 礼：每日礼程 =====
+window.openWeddingProgress = function() {
+    showPage('weddingProgressPage');
+    renderWeddingProgress();
+};
+async function renderWeddingProgress() {
+    var el = document.getElementById('weddingProgressContent');
+    if (!el) return;
+    var html = '';
+    for (var i = 0; i < WEDDING_DAYS.length; i++) {
+        var day = WEDDING_DAYS[i];
+        var unlocked = isDayUnlocked(day);
+        var r = day.ritual || {};
+        html += '<div class="wp-day-card ' + (unlocked ? 'done' : 'locked') + '">' +
+            '<div class="wp-day-title">' + day.date + ' · ' + day.title + '</div>';
+        if (unlocked) {
+            html += '<div class="wp-ritual-stage">' + (r.stage || day.title) + '</div>';
+            if (r.summary) html += '<div class="wp-ritual-summary">' + r.summary + '</div>';
+            if (r.qin) {
+                var qinArr = Array.isArray(r.qin) ? r.qin : [r.qin];
+                html += '<div class="wp-ritual-row"><span class="wp-who">秦彻</span><span>' +
+                    qinArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+            }
+            if (r.xiao) {
+                var xiaoArr = Array.isArray(r.xiao) ? r.xiao : [r.xiao];
+                html += '<div class="wp-ritual-row"><span class="wp-who">笑笑</span><span>' +
+                    xiaoArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+            }
+if (r.both) {
+    var bothArr = Array.isArray(r.both) ? r.both : [r.both];
+    html += '<div class="wp-ritual-row"><span class="wp-who">共行</span><span>' +
+        bothArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+}
+        } else {
+            html += '<div class="wp-day-desc">尚未到日子</div>';
+        }
+        html += '</div>';
+    }
+    el.innerHTML = html;
+}
+
+// ===== 景：图鉴 =====
+window.openWeddingGallery = function() {
+    showPage('weddingGalleryPage');
+    renderWeddingGallery();
+};
+async function renderWeddingGallery() {
+    var el = document.getElementById('weddingGalleryContent');
+    if (!el) return;
+    var slots = WEDDING_ASSET_SLOTS.filter(function(s){ return s.type === 'scene' || s.type === 'pair'; });
+    var html = '<div class="wedding-gallery-grid">';
+    for (var i = 0; i < slots.length; i++) {
+        var slot = slots[i];
+        var img = await getWeddingAsset(slot.id);
+        if (img) {
+            html += '<div class="wg-card"><img src="' + img + '"><div class="wg-name">' + slot.name + '</div></div>';
+        } else {
+            html += '<div class="wg-card locked">未收录</div>';
+        }
+    }
+    html += '</div>';
+    el.innerHTML = html;
+}
+
+// ===== 归：归宁 =====
+window.openWeddingReturn = function() {
+    if (!isWeddingAllDone() && !isWeddingDev()) { showToast('礼成后开启'); return; }
+    showPage('weddingReturnPage');
+    var el = document.getElementById('weddingReturnContent');
+    if (el) {
+        el.innerHTML = '<div class="wedding-home-title">三朝回门</div>' +
+            '<div class="wedding-home-sub">婚后第三日 · 归宁江南</div>' +
+            '<div style="padding:20px;color:#ece0cc;font-size:14px;line-height:2;font-family:\'Songti SC\',serif;white-space:pre-wrap;">婚后第三日。\n\n秦彻携笑笑归宁。\n\n（回门剧情正文待填入）</div>' +
+            '<div style="text-align:center;padding:20px;"><button onclick="openWeddingHome()" style="padding:10px 24px;border-radius:12px;border:1px solid rgba(200,160,120,.4);background:transparent;color:#e0b080;font-size:13px;cursor:pointer;">返回</button></div>';
+    }
+};
+
+// 入口注册到心动小站
+window.openWeddingAdmin = function() {
+    showPage('weddingAdminPage');
+    renderWeddingAdmin();
+};
+async function renderWeddingAdmin() {
+    var el = document.getElementById('weddingAdminContent');
+    if (!el) return;
+    var html = '<div style="font-size:12px;color:var(--theme-muted);margin-bottom:10px;">按槽位上传素材（上传到 weddingAssets 表）</div>';
+    for (var i = 0; i < WEDDING_ASSET_SLOTS.length; i++) {
+        var slot = WEDDING_ASSET_SLOTS[i];
+        var img = await getWeddingAsset(slot.id);
+        html += '<div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--theme-border);border-radius:12px;margin-bottom:8px;">' +
+            '<div style="width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">' +
+                (img ? '<img src="' + img + '" style="width:100%;height:100%;object-fit:contain;">' : '无') +
+            '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+                '<div style="font-size:13px;font-weight:600;color:var(--theme-text);">' + slot.name + '</div>' +
+                '<div style="font-size:10px;color:var(--theme-muted);">' + slot.id + ' · ' + slot.usage + '</div>' +
+            '</div>' +
+            '<button onclick="weddingUploadAsset(\'' + slot.id + '\')" style="padding:6px 12px;border-radius:10px;border:1px solid var(--theme-primary);background:transparent;color:var(--theme-primary);font-size:12px;cursor:pointer;">上传</button>' +
+        '</div>';
+    }
+    el.innerHTML = html;
+}
+window.weddingUploadAsset = function(key) {
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async function() {
+        var f = inp.files[0]; if (!f) return;
+        var reader = new FileReader();
+        reader.onload = async function(e) {
+            var data = e.target.result;
+            await dbPut('weddingAssets', { key: key, value: data, updatedAt: Date.now() });
+            showToast('✅ 已上传');
+            renderWeddingAdmin();
+        };
+        reader.readAsDataURL(f);
+    };
+    inp.click();
+};
+
+// 暴露
+window.openWeddingHome = openWeddingHome;
+window.openWeddingStory = openWeddingStory;
+window.openWeddingProgress = openWeddingProgress;
+window.openWeddingGallery = openWeddingGallery;
+window.openWeddingReturn = openWeddingReturn;
+window.openWeddingAdmin = openWeddingAdmin;
+
+})();
 
 /* ================= 桌面 3.0 收尾 ================= */
 (function() {
