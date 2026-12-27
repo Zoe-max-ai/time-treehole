@@ -2619,17 +2619,18 @@ html body .letter-paper * {
 .ws-chars img { max-height: 62%; max-width: 80%; object-fit: contain; margin-bottom: 210px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.5)); }
 .ws-view-label {
     position: absolute;
-    top: calc(74px + env(safe-area-inset-top,0px));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    top: -12px;          /* 略微压在对话框上边缘，像角标 */
+    left: 14px;
+    display: inline-block;
     font-size: 11px;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     color: #e0b080;
-    padding: 3px 14px;
-    border-radius: 12px;
-    background: rgba(20,10,8,.6);
-    border: 1px solid rgba(200,160,120,.35);
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: rgba(20,10,8,.9);
+    border: 1px solid rgba(200,160,120,.4);
+    margin: 0;
+    z-index: 7;
 }
 .ws-text-panel {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
@@ -2693,7 +2694,21 @@ html body .letter-paper * {
 .ws-progress { position: absolute; top: calc(64px + env(safe-area-inset-top,0px)); left: 16px; right: 16px; z-index: 10;
     height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; }
 .ws-progress > i { display: block; height: 100%; background: linear-gradient(90deg,#c8544a,#e0a060); border-radius: 2px; transition: width .3s; }
-.ws-view-label { position: absolute; top: calc(74px + env(safe-area-inset-top,0px)); left: 50%; transform: translateX(-50%);
+.ws-view-label {
+    position: absolute;
+    top: -12px;          /* 略微压在对话框上边缘，像角标 */
+    left: 14px;
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #e0b080;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: rgba(20,10,8,.9);
+    border: 1px solid rgba(200,160,120,.4);
+    margin: 0;
+    z-index: 7;
+}
     z-index: 10; font-size: 11px; letter-spacing: 4px; color: #e0b080;
     padding: 3px 14px; border-radius: 12px; background: rgba(20,10,8,.6); border: 1px solid rgba(200,160,120,.35); }
 
@@ -2745,8 +2760,11 @@ html body .letter-paper * {
 .wh-cd-unit { font-size: 11px; color: rgba(200,170,120,.75); }
 
 .wh-cover {
-    width: 100%; aspect-ratio: 16/10; border-radius: 12px;
-    background-size: cover; background-position: center;
+    width: 100%;
+    aspect-ratio: 16/10;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
     border: 1px solid rgba(200,160,120,.35);
     background-color: #1a1210;
 }
@@ -2755,7 +2773,7 @@ html body .letter-paper * {
 .wh-mod {
     flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px;
     border: 1px solid rgba(200,160,120,.3); background: rgba(40,26,22,.7);
-    color: #d8b88a; font-size: 12px; cursor: pointer;
+    color: #d8b88a; font-size: 15px; cursor: pointer;
 }
 .wh-mod:active { transform: scale(.97); }
 
@@ -2833,6 +2851,149 @@ html body .letter-paper * {
     padding-right: 8px; height: fit-content;
 }
 .wp-who.both { color: #e0a060; }
+
+.wh-letter {
+    margin-top: 22px;
+    padding: 18px 16px;
+    border: 1px solid rgba(200,160,120,.35);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(120,30,26,.35), rgba(40,16,14,.55));
+    text-align: center;
+}
+.wh-letter-title {
+    font-size: 18px; color: #d8b06a; letter-spacing: 8px;
+    font-family: "Songti SC","STSong",serif;
+    margin-bottom: 12px;
+}
+.wh-letter-body {
+    font-size: 13px; color: #e6d6b8; line-height: 2.1;
+    letter-spacing: 2px; font-family: "Songti SC","STSong",serif;
+}
+.wh-letter-end {
+    display: inline-block; margin-top: 8px;
+    font-size: 12px; color: rgba(224,176,96,.85);
+}
+
+.wp-qin-done {
+    margin: 8px 0 4px 44px;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(200,160,120,.4);
+    background: rgba(140,40,34,.12);
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: rgba(236,224,204,.85);
+    line-height: 1.8;
+}
+.wp-done-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: #e0b060;
+    border: 1px solid rgba(224,176,96,.5);
+    border-radius: 8px;
+    padding: 1px 8px;
+    margin-bottom: 6px;
+}
+.wp-done-list { font-size: 12px; line-height: 1.8; color: rgba(236,224,204,.85); }
+.wp-comment-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(200,160,120,.25);
+}
+.wp-comment-label {
+    font-size: 11px;
+    color: #e0b060;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+.wp-comment-input {
+    width: 100%;
+    min-height: 54px;
+    box-sizing: border-box;
+    background: rgba(30,20,16,.8);
+    border: 1px solid rgba(200,160,120,.3);
+    border-radius: 10px;
+    color: #ece0cc;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 8px 10px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.ws-share {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #e0b060;
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(200,160,120,.4);
+    background: rgba(140,40,34,.35);
+    cursor: pointer;
+}
+.ws-share:active { transform: scale(.97); }
+
+.wp-comment-text {
+    background: rgba(30,20,16,.7);
+    border: 1px solid rgba(200,160,120,.25);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    color: #ece0cc;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* 首页婚书卡片 */
+.wh-letter-card {
+    margin-top: 22px;
+    padding: 26px 16px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(200,160,120,.3);
+    background: linear-gradient(180deg, rgba(30,24,22,.9), rgba(20,14,12,.95));
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.wh-letter-meta { font-size: 10px; letter-spacing: 4px; color: rgba(200,170,120,.6); }
+.wh-letter-big { font-size: 34px; color: #d8a080; letter-spacing: 12px; margin: 14px 0 8px; font-family: "Songti SC","STSong",serif; }
+.wh-letter-names { font-size: 13px; letter-spacing: 3px; color: #e6d6b8; border-top: 1px solid rgba(200,160,120,.2); border-bottom: 1px solid rgba(200,160,120,.2); padding: 10px 0; margin: 0 20px; }
+.wh-letter-seal {
+    width: 58px; height: 58px; border-radius: 50%;
+    margin: 18px auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #f0d8c8;
+    background: radial-gradient(circle at 40% 35%, #9a4a40, #5c2a24);
+    border: 2px solid rgba(230,190,150,.5);
+    box-shadow: 0 0 18px rgba(180,60,50,.4);
+    font-family: "Songti SC","STSong",serif;
+}
+.wh-letter-tip { font-size: 12px; color: rgba(230,200,160,.75); letter-spacing: 2px; }
+.wh-letter-hint { font-size: 10px; color: rgba(200,170,120,.4); letter-spacing: 3px; margin-top: 10px; }
+
+/* 婚书弹窗 */
+.wh-letter-modal {
+    width: 100%; max-width: 380px; max-height: 84vh; overflow-y: auto;
+    background: linear-gradient(180deg, rgba(38,30,28,.97), rgba(22,16,14,.98));
+    border: 1px solid rgba(200,160,120,.35);
+    border-radius: 16px;
+    padding: 26px 22px 18px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.wh-lm-meta { font-size: 10px; letter-spacing: 5px; color: rgba(200,170,120,.6); margin-bottom: 16px; }
+.wh-lm-body {
+    text-align: center;
+    font-size: 14px;
+    line-height: 2.1;
+    color: #ece0cc;
+    letter-spacing: 1px;
+    font-family: "Songti SC","STSong",serif;
+}
+.wh-lm-sign { margin-top: 20px; font-size: 12px; color: #d8a080; letter-spacing: 3px; }
+.wh-lm-close { margin-top: 16px; font-size: 11px; color: rgba(200,170,120,.55); letter-spacing: 3px; cursor: pointer; }
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -3202,7 +3363,7 @@ html body .letter-paper * {
     <div class="navbar">
         <button class="back-btn" onclick="openWeddingHome()">←</button>
         <span class="title">景 · 图鉴</span>
-        <span onclick="openWeddingAdmin()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--theme-primary);letter-spacing:1px;cursor:pointer;">匣</span>
+<span onclick="openWeddingAdmin()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--theme-primary);letter-spacing:1px;cursor:pointer;">匣</span>
     </div>
     <div class="wedding-gallery" id="weddingGalleryContent"></div>
 </div>
@@ -10536,6 +10697,7 @@ ritual: {
   {
     date: '2027-01-08',
     key: 'beihun5',
+  title: '备婚 · 第五日',
 ritual: {
   stage: '备婚（距大婚一日）',
   summary: '吉时将近，诸事俱备。',
@@ -13865,6 +14027,21 @@ b.className = 'bubble ' + (m.sender === 'me' ? 'sent preset-my' : 'received pres
 } else if (m.type === 'deliver_reply') {
     b.innerHTML = '<div style="font-size:11px;color:#b59a9e;margin-bottom:6px;">✉️ 秦彻的回话</div>' +
         '<div style="font-size:14px;line-height:1.6;">' + m.content + '</div>';
+
+} else if (m.type === 'wedding_share') {
+    var wd = {};
+    try { wd = JSON.parse(m.content || '{}'); } catch(e) {}
+    b.innerHTML =
+        '<div style="min-width:180px;">' +
+            '<div style="font-size:11px;color:#a8706a;margin-bottom:4px;">🎎 六礼成婚 · 今日礼程</div>' +
+            '<div style="font-size:14px;font-weight:600;color:#5a3340;">' + (wd.title || '') + '</div>' +
+            '<div style="font-size:12px;color:#8a6f6a;margin-top:4px;">' + (wd.date || '') + '</div>' +
+            (wd.score ? '<div style="margin-top:6px;font-size:13px;color:#c98a2e;">秦彻评分：' + '★'.repeat(wd.score) + '☆'.repeat(5-wd.score) + '</div>' : '') +
+            (wd.line ? '<div style="margin-top:6px;font-size:13px;color:#4a3a35;line-height:1.6;">' + wd.line + '</div>' : '') +
+        '</div>';
+    b.style.padding = '8px';
+
+
 
 } else if (m.type === 'tarot_draw') {
     var inner = '';
@@ -30671,6 +30848,7 @@ function fmtDateCN(s) {
     return parseInt(p[1],10) + '月' + parseInt(p[2],10) + '日';
 }
 
+// ===== 首页 =====
 function renderWeddingHome() {
     var el = document.getElementById('weddingHomeContent');
     if (!el) return;
@@ -30679,43 +30857,10 @@ function renderWeddingHome() {
     var cd = getWeddingCountdown();
     var cdNum = cd > 0 ? cd : 0;
 
-    // 封面背景异步取
     getWeddingAsset('scene_wedding_home').then(function(bg) {
         var bgEl = document.getElementById('weddingHomeBg');
         if (bgEl && bg) bgEl.style.backgroundImage = 'url("' + bg + '")';
     });
-
-    // 章节列表
-    var today = todayStr();
-    var listHtml = '';
-    for (var i = 0; i < WEDDING_DAYS.length; i++) {
-        var day = WEDDING_DAYS[i];
-        var unlocked = isDayUnlocked(day);
-        var isToday = day.date === today;
-        var status = '';
-        if (unlocked) {
-            status = isToday ? '今日 · 已解锁' : '已解锁';
-        } else {
-            var d = parseDateStr(day.date);
-            var now0 = new Date(); now0.setHours(0,0,0,0);
-            var diff = Math.ceil((d - now0) / 86400000);
-            status = diff > 0 ? ('距解锁还有 ' + diff + ' 天') : '未解锁';
-        }
-        listHtml +=
-            '<div class="wh-day ' + (unlocked ? 'unlocked' : 'locked') + (isToday ? ' today' : '') + '" ' +
-            (unlocked ? 'onclick="openWeddingStory(' + i + ')"' : '') + '>' +
-                '<div class="wh-dot">' + (unlocked ? (isToday ? '●' : '○') : '🔒') + '</div>' +
-                '<div class="wh-day-main"><div class="wh-day-title">' + fmtDateCN(day.date) + ' · ' + day.title + '</div></div>' +
-                '<div class="wh-day-status">' + status + '</div>' +
-            '</div>';
-    }
-    listHtml +=
-        '<div class="wh-day ' + (allDone ? 'unlocked' : 'locked') + '" ' +
-        (allDone ? 'onclick="openWeddingReturn()"' : '') + '>' +
-            '<div class="wh-dot">' + (allDone ? '○' : '🔒') + '</div>' +
-            '<div class="wh-day-main"><div class="wh-day-title">番外 · 三朝回门</div></div>' +
-            '<div class="wh-day-status">' + (allDone ? '已解锁' : '主线通关后解锁') + '</div>' +
-        '</div>';
 
     el.innerHTML =
         '<div class="wh-wrap">' +
@@ -30732,12 +30877,47 @@ function renderWeddingHome() {
                 '</div>' +
             '</div>' +
             '<div class="wh-cover" id="weddingHomeBg"></div>' +
-'<div class="wh-modules">' +
-'<div class="wh-mod" onclick="openWeddingToday()">仪 · 剧情</div>'+
-    '<div class="wh-mod" onclick="openWeddingProgress()">礼 · 礼程</div>' +
-    '<div class="wh-mod" onclick="openWeddingGallery()">景 · 图鉴</div>' +
-'</div>'
-}
+            '<div class="wh-modules">' +
+                '<div class="wh-mod" onclick="openWeddingToday()">仪 · 剧情</div>' +
+                '<div class="wh-mod" onclick="openWeddingProgress()">礼 · 礼程</div>' +
+                '<div class="wh-mod" onclick="openWeddingGallery()">景 · 图鉴</div>' +
+            '</div>' +
+            '<div class="wh-letter-card" onclick="openWeddingLetter()">' +
+                '<div class="wh-letter-meta">· 秦 彻 · 与 · 笑 笑 ·</div>' +
+                '<div class="wh-letter-big">婚 书</div>' +
+                '<div class="wh-letter-names">· 秦 彻 · 与 · 笑 笑 ·</div>' +
+                '<div class="wh-letter-seal">囍</div>' +
+                '<div class="wh-letter-tip">点击展开</div>' +
+                '<div class="wh-letter-hint">— 轻 启 玉 印 览 姻 盟 —</div>' +
+            '</div>' +
+            '<div class="wh-foot">礼成今朝 · 共赴余生</div>' +
+        '</div>';
+}   // ← 函数结束
+
+// ===== 婚书弹窗 =====
+window.openWeddingLetter = function() {
+    var overlay = document.createElement('div');
+    overlay.id = 'weddingLetterOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.onclick = function(e){ if(e.target===overlay) overlay.remove(); };
+
+    var box = document.createElement('div');
+    box.className = 'wh-letter-modal';
+    box.onclick = function(e){ e.stopPropagation(); };
+    box.innerHTML =
+        '<div class="wh-lm-meta">· 秦 彻 · 与 · 笑 笑 ·</div>' +
+        '<div class="wh-lm-body">' +
+            '两姓联姻，一堂缔约；<br>良缘永结，匹配同称。' +
+            '<br><br>看此日桃花灼灼，宜室宜家；<br>卜他年瓜瓞绵绵，尔昌尔炽。' +
+            '<br><br>谨以白头之约，书向鸿笺；<br>好将红叶之盟，载明鸳谱。' +
+            '<br><br>白梅为信，泠香为誓。<br>愿以此身，托付于汝；<br>愿以此生，相伴于君。' +
+            '<br><br>此证。' +
+        '</div>' +
+        '<div class="wh-lm-sign">· 秦 彻 · 印 &nbsp;&nbsp; 囍 &nbsp;&nbsp; 笑 笑 · 印 ·</div>' +
+        '<div class="wh-lm-close" onclick="this.closest(\'#weddingLetterOverlay\').remove()">— 点击收起婚书 —</div>';
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+};
 
 window.openWeddingHome = openWeddingHome;
 
@@ -30886,6 +31066,10 @@ var viewLabel = curView === 'qin' ? '秦彻视角' : (curView === 'xiao' ? '笑�
     }
     var showContinue = (!page.choices || wsChoicePicked !== null);
 
+var pages = day.pages || day.scenes || [];
+var isLastPage = (wsPageIndex === pages.length - 1);
+var showShare = isLastPage && (!page.choices || wsChoicePicked !== null);
+
     el.innerHTML =
         '<div class="ws-bg" style="' + (bgSrc ? 'background-image:url(\'' + bgSrc + '\');' : 'background:#1c1210;') + '"></div>' +
         '<div class="ws-overlay"></div>' +
@@ -30898,14 +31082,15 @@ var viewLabel = curView === 'qin' ? '秦彻视角' : (curView === 'xiao' ? '笑�
             '<div style="width:36px;"></div>' +
         '</div>' +
         '<div class="ws-progress"><i style="width:' + pct + '%"></i></div>' +
-        (viewLabel ? '<div class="ws-view-label">' + viewLabel + '</div>' : '') +
-        '<div class="ws-char-layer">' + (charSrc ? '<img class="ws-char-img" src="' + charSrc + '">' : '') + '</div>' +
-        '<div class="ws-dialog">' +
-            (speaker ? '<div class="ws-speaker">' + speaker + '</div>' : '') +
-            '<div class="ws-dialog-text">' + textHtml + '</div>' +
-            choicesHtml +
-            (showContinue ? '<div class="ws-continue" onclick="wsNext()">轻触继续 ▾</div>' : '') +
-        '</div>';
+'<div class="ws-char-layer">' + (charSrc ? '<img class="ws-char-img" src="' + charSrc + '">' : '') + '</div>' +
+'<div class="ws-dialog">' +
+    (viewLabel ? '<div class="ws-view-label">' + viewLabel + '</div>' : '') +
+    (speaker ? '<div class="ws-speaker">' + speaker + '</div>' : '') +
+    '<div class="ws-dialog-text">' + textHtml + '</div>' +
+    choicesHtml +
+    (showContinue ? '<div class="ws-continue" onclick="wsNext()">轻触继续 ▾</div>' : '') +
+    (showShare ? '<div style="text-align:center;margin-top:10px;"><span class="ws-share" onclick="weddingShareToChat(\'' + day.key + '\')">分享给秦彻打分</span></div>' : '') +
+'</div>';
 }
 
 window.wsPickChoice = function(idx) {
@@ -30921,6 +31106,10 @@ window.openWeddingProgress = function() {
 async function renderWeddingProgress() {
     var el = document.getElementById('weddingProgressContent');
     if (!el) return;
+    var state = getWeddingState();
+    var comments = state.comments || {};
+    var donePick = state.donePick || {};
+
     var html = '';
     for (var i = 0; i < WEDDING_DAYS.length; i++) {
         var day = WEDDING_DAYS[i];
@@ -30928,30 +31117,150 @@ async function renderWeddingProgress() {
         var r = day.ritual || {};
         html += '<div class="wp-day-card ' + (unlocked ? 'done' : 'locked') + '">' +
             '<div class="wp-day-title">' + day.date + ' · ' + day.title + '</div>';
+
         if (unlocked) {
             html += '<div class="wp-ritual-stage">' + (r.stage || day.title) + '</div>';
             if (r.summary) html += '<div class="wp-ritual-summary">' + r.summary + '</div>';
+
+            // 秦彻事项
             if (r.qin) {
                 var qinArr = Array.isArray(r.qin) ? r.qin : [r.qin];
                 html += '<div class="wp-ritual-row"><span class="wp-who">秦彻</span><span>' +
                     qinArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+
+                // 秦彻已办：按天 key 固定抽取，避免每次刷新变
+                var pickIdx = donePick[day.key];
+                if (!pickIdx) {
+                    pickIdx = [];
+                    var arrLen = qinArr.length;
+                    var n = Math.min(arrLen, Math.floor(Math.random() * 5) + 1);
+                    var pool = [];
+                    for (var p = 0; p < arrLen; p++) pool.push(p);
+                    for (var k = 0; k < n; k++) {
+                        var ri = Math.floor(Math.random() * pool.length);
+                        pickIdx.push(pool.splice(ri, 1)[0]);
+                    }
+                    pickIdx.sort(function(a,b){return a-b;});
+                    donePick[day.key] = pickIdx;
+                }
+html += '<div class="wp-qin-done">' +
+    '<div class="wp-done-tag">已办</div>' +
+    '<div class="wp-done-list">' +
+        pickIdx.map(function(ix){ return '· ' + qinArr[ix]; }).join('<br>') +
+    '</div>' +
+'</div>';
             }
+
+            // 笑笑事项
             if (r.xiao) {
                 var xiaoArr = Array.isArray(r.xiao) ? r.xiao : [r.xiao];
                 html += '<div class="wp-ritual-row"><span class="wp-who">笑笑</span><span>' +
                     xiaoArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
             }
-if (r.both) {
-    var bothArr = Array.isArray(r.both) ? r.both : [r.both];
-    html += '<div class="wp-ritual-row"><span class="wp-who">共行</span><span>' +
-        bothArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+
+            // 笑笑点评（玩家填写）
+var cmt = comments[day.key] || '';
+if (cmt) {
+    html += '<div class="wp-comment-box">' +
+        '<div class="wp-comment-label">笑笑点评</div>' +
+        '<div class="wp-comment-text">' + cmt.replace(/</g,'&lt;') + '</div>' +
+        '<div style="text-align:right;margin-top:6px;">' +
+            '<button onclick="wpEditComment(\'' + day.key + '\')" style="padding:5px 12px;border-radius:10px;border:1px solid rgba(200,160,120,.4);background:transparent;color:#e0b060;font-size:12px;cursor:pointer;">修改</button>' +
+        '</div>' +
+    '</div>';
+} else {
+    html += '<div class="wp-comment-box">' +
+        '<button onclick="wpEditComment(\'' + day.key + '\')" style="width:100%;padding:8px;border-radius:10px;border:1px dashed rgba(200,160,120,.4);background:transparent;color:#e0b060;font-size:13px;cursor:pointer;">💬 点评一下</button>' +
+    '</div>';
 }
         } else {
             html += '<div class="wp-day-desc">尚未到日子</div>';
         }
         html += '</div>';
     }
+
+    // 保存 donePick（首次随机结果持久化）
+    setWeddingState({ donePick: donePick });
     el.innerHTML = html;
+}
+
+window.wpEditComment = function(key) {
+    var state = getWeddingState();
+    var cur = (state.comments && state.comments[key]) || '';
+    var dialogRef = null;
+    createDialog({
+        title: '笑笑点评',
+        content: '<textarea id="wpCmtInput" placeholder="写一句你的点评…" style="width:100%;min-height:90px;box-sizing:border-box;border:1.5px solid var(--theme-input-border);border-radius:10px;padding:10px;background:var(--theme-input-bg);color:var(--theme-text);font-size:13px;line-height:1.6;outline:none;font-family:inherit;">' + cur.replace(/</g,'&lt;') + '</textarea>',
+        width: '320px',
+        buttons: [
+            { text: '取消' },
+            { text: '保存', primary: true, onClick: function() {
+                var inp = document.getElementById('wpCmtInput');
+                var val = inp ? inp.value : '';
+                var st = getWeddingState();
+                st.comments = st.comments || {};
+                st.comments[key] = val;
+                setWeddingState({ comments: st.comments });
+                showToast('✅ 已保存点评');
+                renderWeddingProgress();
+            }}
+        ],
+        onOpen: function(d) {
+            dialogRef = d;
+            var inp = d.querySelector('#wpCmtInput');
+            if (inp) inp.focus();
+        }
+    });
+};
+window.wpSaveComment = function(key) {
+    var el = document.getElementById('wpCmt_' + key);
+    var val = el ? el.value : '';
+    var state = getWeddingState();
+    state.comments = state.comments || {};
+    state.comments[key] = val;
+    setWeddingState({ comments: state.comments });
+    showToast('✅ 已保存点评');
+};
+
+// ===== 分享到聊天 + 秦彻打分 =====
+var WEDDING_SCORE_LINES = {
+    1: ['……就这？', '礼数不全，回头再补。'],
+    2: ['尚可，还有得学。', '勉强算你上心。'],
+    3: ['嗯，像那么回事。', '不错，继续。'],
+    4: ['做得很好。', '我记住了你认真的模样。'],
+    5: ['无可挑剔，你是最棒的！', '做的真棒，去炫耀吧。']
+};
+
+
+window.weddingShareToChat = function(dayKey) {
+    var day = WEDDING_DAYS.find(function(d){ return d.key === dayKey; });
+    if (!day) return;
+    var payload = { key: day.key, title: day.title, date: day.date };
+    var msg = { sender: 'me', type: 'wedding_share', content: JSON.stringify(payload), timestamp: Date.now() };
+    dbPut('messages', msg).then(function(id){
+        msg.id = id;
+        // 跳聊天页
+        if (typeof openChatPage === 'function') openChatPage();
+        showToast('✅ 已分享给秦彻');
+        setTimeout(function(){ weddingQinScore(day); }, 1500 + Math.random()*2000);
+    });
+};
+
+async function weddingQinScore(day) {
+    var score = Math.floor(Math.random() * 5) + 1;
+    var lines = WEDDING_SCORE_LINES[score];
+    var line = lines[Math.floor(Math.random() * lines.length)];
+    var payload = { key: day.key, title: day.title, date: day.date, score: score, line: line };
+    var m = { sender: 'other', type: 'wedding_share', content: JSON.stringify(payload), timestamp: Date.now() };
+    var id = await dbPut('messages', m);
+    m.id = id;
+    if (document.getElementById('chatPage').classList.contains('active')) {
+        renderMsg(m); scrollBottom();
+    }
+    var state = getWeddingState();
+    state.scores = state.scores || {};
+    state.scores[day.key] = score;
+    setWeddingState({ scores: state.scores });
 }
 
 // ===== 景：图鉴 =====
