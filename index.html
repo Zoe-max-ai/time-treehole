@@ -2994,6 +2994,36 @@ html body .letter-paper * {
 }
 .wh-lm-sign { margin-top: 20px; font-size: 12px; color: #d8a080; letter-spacing: 3px; }
 .wh-lm-close { margin-top: 16px; font-size: 11px; color: rgba(200,170,120,.55); letter-spacing: 3px; cursor: pointer; }
+.wp-qin-todo {
+    margin: 8px 0 4px 44px;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(120,120,120,.35);
+    background: rgba(255,255,255,.03);
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: rgba(236,224,204,.7);
+    line-height: 1.8;
+}
+.wp-todo-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: rgba(200,200,200,.7);
+    border: 1px solid rgba(200,200,200,.3);
+    border-radius: 8px;
+    padding: 1px 8px;
+    margin-bottom: 6px;
+}
+.wp-urge-btn {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(200,160,120,.45);
+    background: rgba(140,40,34,.4);
+    color: #e0b060;
+    font-size: 12px;
+    cursor: pointer;
+}
+.wp-urge-btn:active { transform: scale(.97); }
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -10198,7 +10228,7 @@ ritual: {
   qin: [
     '清点聘礼，备活雁、聘书、信物。',
     '命薛明薛影统筹婚仪：丈量红绸、督办吉服、定宴席。',
-    '亲备白玉佩一对，为定情信物。'
+    '亲备青白玉佩一对，为定情信物。'
   ],
   xiao: [
     '绣娘赶制凤冠霞帔、绣金线鸾凤。',
@@ -10212,7 +10242,7 @@ ritual: {
       { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
         text: '临水秦府，秋意渐深。\n府中上下已忙碌半月有余。' },
      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
-        text: '廊下，秦彻一身素色常服，指尖捻着一枚白玉佩。那是他预备的定情信物。' },
+        text: '廊下，秦彻一身素色常服，指尖捻着一枚玉佩。那是他预备的定情信物。' },
       { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
         text: '他极少这般心神不宁。纵横商海、杀伐果决之人，竟也会为一桩婚事辗转难眠。' },
       { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
@@ -10220,7 +10250,7 @@ ritual: {
       { view: '', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
         text: '梅菲斯特停在他肩头，机械羽翼轻轻收拢，发出细微嗡鸣，似是感知到主人心绪。' },
       { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
-        text: '千里之外，江南笑笑闺阁。\n庭院桂树开得正盛，甜香漫进窗棂。' },
+        text: '百里之外，江南笑笑闺阁。\n庭院桂树开得正盛，甜香漫进窗棂。' },
       { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
         text: '绣娘跪坐在绣架前，一针一线缝制凤冠霞帔。金线勾勒鸾凤，青绿绣片错落其间，日光一照，流光浮动。' },
       { view: 'xiao', bg: 'scene_jiangnan_yard', speaker: '', charImg: 'xiao_changfu',
@@ -10232,7 +10262,7 @@ ritual: {
 { view: '', bg: 'scene_jiangnan_yard', speaker: '笑笑', charImg: 'xiao_changfu',
   text: '笑笑脸红：“是的，就是他。”' },
 { view: '', bg: 'scene_jiangnan_yard', speaker: '', charImg: '',
-  text: '一旁梅菲斯特的影子掠过窗棂——秦彻遣它千里传信，早已抵达江南。' }
+  text: '一旁梅菲斯特的影子掠过窗棂——秦彻遣它百里传信，早已抵达江南。' }
     ],
     items: ['item_yupei'],
     gallery: ['scene_qinfu_hall', 'scene_jiangnan_yard']
@@ -10336,11 +10366,18 @@ ritual: {
   stage: '问名·压炉（第一日）',
   summary: '庚帖压炉，验家宅吉兆。',
   qin: [
-    '守灶前，拨香灰稳火。',
-    '收梅菲斯特千里传回的“安”字。'
+    '净手焚香，将庚帖端置灶君香炉之下，压以铜镇。',
+    '命阖府静默三日：不迁不动、不斥仆役、不闻摔碎之声。',
+    '灶前留人轮值，拨香灰稳火，香火不可断。',
+    '后厨器皿尽换木器，碗碟收起，防失手碎器犯忌。',
+    '锁后园犬马，避吠叫惊扰，免作“口舌之扰”。',
+    '亲书一“安”字，交梅菲斯特百里传信。'
   ],
   xiao: [
-    '绣并蒂莲香囊，静候消息。'
+    '起针绣并蒂莲香囊，取两花相依之意。',
+    '收起家中所用剪刀针线之外的“不吉之物”，镜面覆布。',
+    '谢绝往来拜会，闭门静候。',
+    '每日于闺中焚香一炷，不言婚事，只默坐。'
   ]
 },
     pages: [
@@ -10381,12 +10418,19 @@ ritual: {
   stage: '问名·压炉（第二日）',
   summary: '三日之期，家宅无争。',
   qin: [
-    '后厨碎碗换新，未惊旁人。',
-    '取龙凤烛晒之，备大婚用。'
+    '晨起先验香炉：香灰平整、火色温润，无断香之象。',
+    '后厨失手碎碗，即刻换新、收净碎片，未惊动旁人，亦未声张。',
+    '取库房龙凤花烛一对，置于庭中晒之，令烛芯干燥、燃时不泪。',
+    '命人重扫庭前阶下，洒水压尘，静候吉讯。',
+    '薛明薛影分守前后，禁喧哗、禁争执，阖府压着声说话。',
+    '梅菲斯特往返两三回，只传“无恙”二字，再无他言。'
   ],
   xiao: [
-    '与姐姐话家常。',
-    '问“江南到临水，快马几日”。'
+    '晨起焚香一炷，照旧不言婚事。',
+    '续绣并蒂莲，莲花又开一瓣，针脚比昨日更密。',
+    '姐姐携桂花糕来探，坐着说话，句句不提秦家，句句都是秦家。',
+    '被姐姐打趣“沉得住气”，只低头笑，不辩解。',
+    '姐姐走后，忽问侍女：“江南到临水，快马几日？”'
   ]
 },
 
@@ -10428,14 +10472,22 @@ ritual: {
     title: '庚帖压炉 · 第三日',
 ritual: {
   stage: '问名·压炉（第三日）',
-  summary: '三日期满，术士合婚得吉。',
+  summary: '三日期满，香灰未动，术士断曰大吉。',
   qin: [
-    '受合婚帖，命备纳吉之礼。',
-    '取白玉佩置聘书之上。',
-    '遣媒送聘书与信物。'
+    '寅时启炉，验香灰平整、三昼无断香、无碎器口舌——吉兆成立。',
+    '净手更衣，焚香候术士。',
+    '术士展开合婚帖，朗声断曰：“二位命格相合，天作之合，大吉。”',
+    '满堂仆从道喜，秦彻受贺，命即备纳吉之礼。',
+    '取出玉佩一对，留其半，以另半置聘书之上。',
+    '亲书短柬一封，与聘书信物同遣媒送去。',
+    '命薛明薛影择日送催妆礼，纳吉、纳征并作一处。'
   ],
   xiao: [
-    '收密信，折好压枕下。'
+    '晨起焚香如常，三日的最后一炷。',
+    '绣完并蒂莲最后一瓣，只余系带未收。',
+    '梅菲斯特投书于窗，送来他亲笔短柬。',
+    '读罢折好，压于枕下，与那半枚玉佩同处。',
+    '向母亲直言：“他来了信，说合婚得吉。”'
   ]
 },
     pages: [
@@ -10450,7 +10502,7 @@ ritual: {
       { view: 'qin', bg: 'scene_qinfu_hall', speaker: '秦彻', charImg: 'qin_changfu',
         text: '他不信命数，却因这一纸吉言，唇角微微扬起。“纳吉之礼，即刻准备。”' }, 
      { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: 'qin_changfu',
-        text: '他将那枚早已备好的白玉佩取出，置于聘书之上。' },
+        text: '他将那枚早已备好的玉佩取出，置于聘书之上。' },
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
         text: '午后，媒人遣人送来一封密信。\n笑笑展开信笺，只有一行字——' },
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '秦彻（信）',charImg: 'qin_changfu',
@@ -10472,26 +10524,32 @@ ritual: {
     title: '纳吉 · 订盟',
 ritual: {
   stage: '纳吉（六礼之三）· 纳征',
-  summary: '合婚得吉，送聘书与信物。',
+  summary: '合婚得吉，纳吉纳征并作一处，以余生为聘。',
   qin: [
-    '纳吉与纳征并作一处。',
-    '遣媒送聘书、白玉佩。',
-    '书婚约誓词：“愿以余生为聘，共赴山河万里。”'
+    '吉讯既得，纳吉、纳征二礼并作一处，不另择日。',
+    '亲书聘书，朱笔署己名，末行落誓词。',
+    '备礼单：喜烛、喜饼、茶酒、绸缎、金银首饰，并玉佩之半。',
+    '自留另半玉佩，两半相合，方为一整。',
+    '遣媒人赍聘书礼单，往江南下聘。',
+    '命薛明薛影备催妆礼，为请期铺路。'
   ],
-  xiao: [
-    '受聘书，展读誓词。',
-    '系玉佩于腰间。'
+  'xiao': [
+    '阖门迎聘，由父母受聘书礼单。',
+    '展读聘书，见朱笔誓词，指尖按在末行。',
+    '受玉佩之半，与昨夜枕下那封短柬同置一处。',
+    '以红线穿佩，系于腰间，自此不离身。',
+    '回书一封，交媒人带回，以为定帖。'
   ]
 },
     pages: [
       { view: 'qin', bg: 'scene_qinfu_hall', speaker: '', charImg: '',
-        text: '合婚得吉。秦彻将纳吉与纳征之礼并作一处，遣媒人正式送交聘书与信物。\n白玉佩随聘书送至笑笑手中。' },
+        text: '合婚得吉。秦彻将纳吉与纳征之礼并作一处，遣媒人正式送交聘书与信物。\n玉佩随聘书送至笑笑手中。' },
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
         text: '聘书展开，朱笔写着秦彻的名讳与婚约誓词。' },
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '秦彻', charImg: 'qin_changfu',
         text: '秦彻亲笔聘书末行：“愿以余生为聘，与君恣意无拘，共赴山河万里。”' },
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '', charImg: 'xiao_changfu',
-        text: '笑笑拿起温润剔透的白玉佩，将玉佩系在腰间，对着铜镜照了照。\n镜中人，眉眼含羞。' }
+        text: '笑笑拿起温润剔透的玉佩，将玉佩系在腰间，对着铜镜照了照。\n镜中人，眉眼含羞。' }
     ],
     items: ['item_yupei'],
     gallery: []
@@ -10501,18 +10559,23 @@ ritual: {
   {
     date: '2027-01-03',
     key: 'qingqi',
-    title: '请期 · 择吉',
 ritual: {
   stage: '请期（六礼之四）',
-  summary: '择定大婚正日，两家备婚。',
+  summary: '吉日既定：腊月初二，两家同时进入倒计时。',
   qin: [
-    '术士择正日：腊月初二（1月9日）。',
-    '命府中五日备齐一切。'
+    '术士据合婚帖择正日：腊月初二（公历一月九日），宜嫁娶、忌动土。',
+    '备“请期”礼书，遣媒往女家征询，请其允准吉期。',
+    '女家回书允期，吉日乃定，两家同日得知。',
+    '传令府中上下：五日内备齐一切，逾期不候。',
+    '薛明领喜房、吉服、宴席三事；薛影领仪仗、鼓乐、花轿三事。',
+    '修书知会远近亲友，定席次、发请柬。'
   ],
   xiao: [
-    '绣娘赶制霞帔。',
-    '喜娘定开面吉时。',
-    '嫁妆封箱。'
+    '受请期书，父母允期，回书定约。',
+    '绣娘昼夜赶制霞帔，金线鸾凤，限期完工。',
+    '喜娘择定上头、开面吉时，与迎亲时辰相合。',
+    '嫁妆逐箱清点封箱，贴上喜签，登记入册。',
+    '备全福之人、压箱之物，一件不缺。'
   ]
 },
     pages: [
@@ -10525,7 +10588,7 @@ ritual: {
       { view: 'xiao', bg: 'scene_jiangnan_room', speaker: '',charImg: 'xiao_changfu',
         text: '江南那边，绣娘日夜赶制霞帔，喜娘定下开面吉时，嫁妆一箱箱封好。' },
       { view: 'none', bg: 'scene_jiangnan_room', speaker: '', charImg: '',
-        text: '千里两端，同时进入倒计时。' }
+        text: '百里两端，同时进入倒计时。' }
     ],
     items: [],
     gallery: []
@@ -10537,13 +10600,19 @@ ritual: {
     title: '备婚 · 第一日',
 ritual: {
   stage: '备婚（距大婚五日）',
-  summary: '喜房与嫁妆俱备。',
+  summary: '喜房安顿，霞帔验讫，满室新红。',
   qin: [
-    '验喜房：拔步床、龙凤烛、鸳鸯锦帐。',
-    '命换素来喜爱的软棉枕。'
+    '亲验喜房：拔步床安置妥当，龙凤花烛成对陈列，大红鸳鸯锦帐悬起。',
+    '床榻方位依吉向摆正，镜台、妆奁、炭盆一一就位。',
+    '命换去府中旧枕，改用她素来喜爱的软棉枕。',
+    '撒五谷于床帐四角，驱邪祈福。',
+    '命人试燃龙凤烛，验其燃时不泪、不爆芯。'
   ],
   xiao: [
-    '验霞帔成品，抚金线纹路。'
+    '霞帔完工，铺于长案请验，金线盘绕鸾凤，青绿绣片错落。',
+    '指尖抚过凸起金线纹路，颔首称可。',
+    '试穿霞帔，绣娘就地收边、改长短。',
+    '妆奁重理，头面首饰按迎亲当日的穿戴顺序排好。'
   ]
 },
     pages: [
@@ -10577,14 +10646,17 @@ ritual: {
     title: '备婚 · 第二日',
 ritual: {
   stage: '备婚（距大婚四日）',
-  summary: '试吉服、清嫁妆。',
+  summary: '吉服试讫，嫁妆清点，姐姐私赠压箱。',
   qin: [
-    '试迎亲吉服，整冠带垂缨。',
-    '命取合卺玉杯查验。'
+    '试迎亲吉服，红金织就、金线绣龙，验肩宽袖长。',
+    '整冠带垂缨，镜前自视，验白发束冠是否服帖。',
+    '取合卺玉杯查验，擦拭干净，收于喜房案上锦盒。',
+    '备催妆礼单，喜糕、香烛、脂粉、吉物逐样过目。'
   ],
   xiao: [
-    '清点陪嫁箱笼：衣料、首饰、绣品、书卷。',
-    '姐姐赠私房小包。'
+    '清点陪嫁箱笼：衣料、头面首饰、手作绣品、古籍书卷，逐件登记入册。',
+    '封箱贴喜签，压箱之物一件不缺。',
+    '姐姐私赠粗布小包，内是攒下的私房银。'
   ]
 },
     pages: [
@@ -10618,14 +10690,18 @@ ritual: {
     title: '备婚 · 第三日',
 ritual: {
   stage: '备婚（距大婚三日）',
-  summary: '送催妆礼与喜帖。',
+  summary: '催妆礼备，喜帖送到，上头开脸时辰既定。',
   qin: [
-    '备催妆礼：喜糕、香烛、脂粉、吉物。',
-    '添赤金步摇一支，刻莲纹。',
-    '派人送迎亲喜帖。'
+    '备催妆礼：各色喜糕、香烛、脂粉、吉物，尽数备齐。',
+    '添赤金步摇一支，刻莲纹，与她腰间玉佩相呼应。',
+    '遣人送迎亲喜帖，嘱“好生交到她手上”。',
+    '定迎亲队伍次序：开道锣、回避牌、龙凤旗、掌扇、鼓乐、花轿。'
   ],
   xiao: [
-    '喜娘上门，定上头、开脸时辰。'
+    '喜娘上门，约定上头、开脸的时辰，与迎亲时辰相合。',
+    '闻说开脸要绞去面部绒毛，静听规矩，不语。',
+    '指尖反复摩挲腰间玉佩，听喜娘夸“薄施胭脂便足够好看”。',
+    '回礼一份，交来人带回秦府。'
   ]
 },
     pages: [
@@ -10657,15 +10733,19 @@ ritual: {
     title: '备婚 · 第四日',
 ritual: {
   stage: '备婚（距大婚二日）',
-  summary: '喜物查验，上头开脸。',
+  summary: '上头开脸，香囊收针，明日便是迎亲。',
   qin: [
-    '验玉佩，两玉相合为完整一块。',
-    '命花轿启程一路稳妥。'
+    '喜房诸事打点完毕，四下静下。',
+    '摩挲手中半枚玉佩——下聘时另半已送至她手，两半相合方为一整。',
+    '命花轿启程一路稳妥，沿途不得颠簸落地。',
+    '薛明薛影分守前后，夜中留人值更。'
   ],
   xiao: [
-    '喜娘开脸、梳新妇发髻。',
-    '绣完并蒂莲香囊最后一针。',
-    '将香囊与信收入妆匣。'
+    '喜娘以细棉线开脸，绞去绒毛，少女时光就此落幕。',
+    '全福长辈执木梳上头：一梳梳到尾，二梳举案齐眉，三梳儿孙满地。',
+    '凤冠层层戴起，霞帔重重披上，对镜试妆。',
+    '绣完并蒂莲香囊最后一针，收系带，入妆匣，与那封反复看过的信同置。',
+    '夜深更鼓声声，心口跳得比往常急促，却并无惧意。'
   ]
 },
     pages: [
@@ -10700,13 +10780,17 @@ ritual: {
   title: '备婚 · 第五日',
 ritual: {
   stage: '备婚（距大婚一日）',
-  summary: '吉时将近，诸事俱备。',
+  summary: '吉时将近，嫁衣上身，辞亲待嫁。',
   qin: [
-    '入喜房，置白玉佩于鸳鸯枕下。'
+    '入喜房，将半枚玉佩置于鸳鸯枕下。',
+    '望空着的拔步床，低声道“很快，你就要来了”。',
+    '验红毡自轿前铺至喜堂，一路无尘。',
+    '整肃吉服，静待吉时起程。'
   ],
   xiao: [
-    '换大红嫁衣。',
-    '辞别母亲，回廊旧地。'
+    '换上大红嫁衣，临行前再走一遍自小长大的回廊。',
+    '桂树落尽繁花，只余淡淡余香。',
+    '与母亲不舍告别。'
   ]
 },
     pages: [
@@ -10757,11 +10841,11 @@ both: [
       { view: 'qin', bg: 'scene_qinfu_zuzu', speaker: '', charImg: 'qin_hunfu',
         text: '他抬手，轻轻抚过袖口金线纹路。今日之后，他不再是孤身一人。' },
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
-        text: '同一时刻，千里之外。\n笑笑于闺中香汤沐浴，洗去旧尘。' },
+        text: '同一时刻，百里之外。\n笑笑于闺中香汤沐浴，洗去旧尘。' },
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
         text: '天未亮，喜娘入房，以五色丝线为她“开面”——绞去面部绒毛，标志少女时光就此落幕。' },
       { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
-        text: '全福长辈执木梳，一梳梳到尾，二梳白发齐眉，三梳儿孙满地。\n凤冠层层戴起，霞帔一重重披上。' },
+        text: '全福长辈执木梳，一梳梳到尾，二梳举案齐眉，三梳儿孙满地。\n凤冠层层戴起，霞帔一重重披上。' },
       { view: '', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
         text: '最后，一方大红盖头，轻轻覆落，遮住眉眼。\n她看不见镜中自己，却能听见窗外鼓乐渐起。' },
 
@@ -10772,7 +10856,7 @@ both: [
       { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
         text: '秦彻翻身上马，白马昂首嘶鸣。薛明薛影骑马随行左右，梅菲斯特盘旋于队伍上空，机械羽翼在日光下泛着冷光。' },
       { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
-        text: '他回望一眼身后的府邸——那里有他筹备数月的婚房，红绸拔步床，龙凤花烛，一切就绪。' },
+        text: '他回望一眼身后的府邸——那里有他备仪半月的婚房，红绸拔步床，龙凤花烛，一切就绪。' },
       { view: 'qin', bg: 'pair_yingqin', speaker: '', charImg: '',
         text: '“起轿！”\n队伍浩浩荡荡，向江南而去。' },
 
@@ -10802,8 +10886,10 @@ both: [
         text: '秦彻入内，女方女眷持棒棰作势轻打，戏闹“训婿”。他含笑承受，不躲不闪，薛影连忙递上红包解围。' },
       { view: 'qin', bg: 'scene_jiangnan_chujia_yard', speaker: '', charImg: 'qin_hunfu',
         text: '随后，他立于闺房之外，高声吟诵催妆诗——' },
-      { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '秦彻', charImg: 'qin_hunfu',
-        text: '“昔年将种下天阶，今向妆前索镜台。\n愿得红丝常系足，莫教云雨散阳台。”' },
+{ view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '秦彻', charImg: 'qin_hunfu',
+  text: '“桃之夭夭，灼灼其华。之子于归，宜其室家。”' },
+{ view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '喜娘', charImg: '',
+  text: '“宜其室家，之子于归。良人在门，催妆可启。”' },
       { view: '', bg: 'scene_jiangnan_chujia_yard', speaker: '秦彻', charImg: 'qin_hunfu',
         text: '房内喜娘代答吉语，一唱一和。\n反复三巡，催妆诗成，闺门方启。' },
 
@@ -10811,7 +10897,7 @@ both: [
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
         text: '门开。\n喜娘搀扶着盖红盖头的笑笑，缓步而出。\n她身姿纤细，霞帔垂落，金绣在日光下微微闪烁。' },
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
-        text: '笑笑由喜娘搀扶，稳稳送上花轿。不带走娘家一抔土，只带一身红妆，赴千里之外的姻缘。' },
+        text: '笑笑由喜娘搀扶，稳稳送上花轿。不带走娘家一抔土，只带一身红妆，赴百里之外的姻缘。' },
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: '',
         text: '父母与姐姐站在阶前，眼眶微红。' },
       { view: 'xiao', bg: 'scene_jiangnan_chujia_room', speaker: '', charImg: 'xiao_hunfu',
@@ -11008,13 +11094,16 @@ both: [
     key: 'dahui_tiaogaitou',
     title: '大婚 · 挑盖头',
 ritual: {
-stage: '挑盖头（大婚·六）',
-summary: '以秤杆挑盖头，寓意称心如意。',
-both: [
-  '喜娘退出门外，合门。',
-  '新郎取秤杆，挑盖头一角。',
-  '红巾落帐顶，二人四目相对。'
-]
+  stage: '挑盖头（大婚·六）',
+  summary: '秤杆挑巾，称心如意；满室红烛，只为这一眼。',
+  both: [
+    '喜娘退至门外，轻轻合门，室内只余二人与一对龙凤花烛。',
+    '秤杆取来——秤星应十二时辰、二十四节气，寓意称心如意。',
+    '男左女右并坐床沿，静待吉时。',
+    '以秤杆挑起盖头一角，红巾缓缓滑落，搭于帐顶。',
+    '烛光骤然落满她的面容，二人四目相对。',
+    '满室红烛，为这一眼黯然失色。'
+  ]
 },
     pages: [
       { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
@@ -11044,13 +11133,16 @@ both: [
     key: 'dahui_jiaobeijiu',
     title: '大婚 · 交杯酒',
 ritual: {
-stage: '交杯酒（大婚·七）',
-summary: '洞房之内，交臂互饮。',
-both: [
-  '丫鬟奉两杯美酒。',
-  '各执一杯，手臂交叉。',
-  '交臂互饮。'
-]
+  stage: '交杯酒（大婚·七）',
+  summary: '交臂互饮，没有赞礼唱词，只有红烛与彼此呼吸。',
+  both: [
+    '丫鬟奉酒入内，放下便退，合上门。',
+    '各执一杯，手臂交叉——他握杯的手稳，她握杯的手轻。',
+    '杯沿轻碰，声响在静室里格外清晰，烛火映在酒中晃出两道交叠的影。',
+    '交臂互饮，他说：我要你我杯中，只有甘甜。',
+    '饮尽，放下杯，他握住她的手拢入掌心。',
+    '没有赞礼唱词，没有宾客喝彩，只有红烛噼啪与彼此的呼吸。'
+  ]
 },
     pages: [
       { view: 'none', bg: 'scene_hunfang_table', speaker: '', charImg: '',
@@ -11077,15 +11169,18 @@ both: [
     date: '2027-01-09',
     key: 'dahui_xiangyong',
     title: '大婚 · 洞房相拥',
-    title: '大婚 · 交杯酒',
 ritual: {
-stage: '洞房相拥（大婚·八）',
-summary: '礼成，红烛帐暖。',
-both: [
-  '二人相拥坐于床沿。',
-  '梅菲斯特飞向夜空，薛明薛影守院外。',
-  '大婚礼成。'
-]
+  stage: '洞房相拥（大婚·八）',
+  summary: '礼成。红烛帐暖，万籁俱寂，此后岁岁有你。',
+  both: [
+    '烛火渐柔，宾客散尽，回廊尽头只余隐约鼓乐。',
+    '二人相拥坐于床沿，她靠在他肩头。',
+    '青绿绣片与红金婚服交叠，一缕银发与一缕黑发在烛光下缠绕。',
+    '梅菲斯特盘旋片刻，振翅飞向夜空，将这一方天地留与二人。',
+    '薛明薛影守在院外回廊，屏退所有仆从，无人敢扰。',
+    '妆匣上静静搁着那只并蒂莲香囊，枕下压着半枚玉佩。',
+    '红烛燃至深夜，窗外月色正好——大婚礼成。'
+  ]
 },
     pages: [
       { view: 'none', bg: 'scene_hunchuang', speaker: '', charImg: '',
@@ -31118,47 +31213,75 @@ async function renderWeddingProgress() {
         html += '<div class="wp-day-card ' + (unlocked ? 'done' : 'locked') + '">' +
             '<div class="wp-day-title">' + day.date + ' · ' + day.title + '</div>';
 
-        if (unlocked) {
-            html += '<div class="wp-ritual-stage">' + (r.stage || day.title) + '</div>';
-            if (r.summary) html += '<div class="wp-ritual-summary">' + r.summary + '</div>';
+if (unlocked) {
+    html += '<div class="wp-ritual-stage">' + (r.stage || day.title) + '</div>';
+    if (r.summary) html += '<div class="wp-ritual-summary">' + r.summary + '</div>';
 
-            // 秦彻事项
-            if (r.qin) {
-                var qinArr = Array.isArray(r.qin) ? r.qin : [r.qin];
-                html += '<div class="wp-ritual-row"><span class="wp-who">秦彻</span><span>' +
-                    qinArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+    // 秦彻
+    if (r.qin) {
+        var qinArr = Array.isArray(r.qin) ? r.qin : [r.qin];
+        html += '<div class="wp-ritual-row"><span class="wp-who">秦彻</span><span>' +
+            qinArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+    }
 
-                // 秦彻已办：按天 key 固定抽取，避免每次刷新变
-                var pickIdx = donePick[day.key];
-                if (!pickIdx) {
-                    pickIdx = [];
-                    var arrLen = qinArr.length;
-                    var n = Math.min(arrLen, Math.floor(Math.random() * 5) + 1);
-                    var pool = [];
-                    for (var p = 0; p < arrLen; p++) pool.push(p);
-                    for (var k = 0; k < n; k++) {
-                        var ri = Math.floor(Math.random() * pool.length);
-                        pickIdx.push(pool.splice(ri, 1)[0]);
-                    }
-                    pickIdx.sort(function(a,b){return a-b;});
-                    donePick[day.key] = pickIdx;
-                }
-html += '<div class="wp-qin-done">' +
-    '<div class="wp-done-tag">已办</div>' +
-    '<div class="wp-done-list">' +
-        pickIdx.map(function(ix){ return '· ' + qinArr[ix]; }).join('<br>') +
-    '</div>' +
-'</div>';
+    // 笑笑
+    if (r.xiao) {
+        var xiaoArr = Array.isArray(r.xiao) ? r.xiao : [r.xiao];
+        html += '<div class="wp-ritual-row"><span class="wp-who">笑笑</span><span>' +
+            xiaoArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+    }
+
+    // 共行
+    if (r.both) {
+        var bothArr = Array.isArray(r.both) ? r.both : [r.both];
+        html += '<div class="wp-ritual-row"><span class="wp-who">共行</span><span>' +
+            bothArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+    }
+
+    // 秦彻已办 / 未办 + 催办
+    var allQin = [];
+    if (r.qin) allQin = allQin.concat(Array.isArray(r.qin) ? r.qin : [r.qin]);
+    if (r.both) allQin = allQin.concat(Array.isArray(r.both) ? r.both : [r.both]);
+
+    if (allQin.length) {
+        var state2 = getWeddingState();
+        state2.qinDone = state2.qinDone || {};
+
+        // 首次解锁：随机先办 1~N 件，但不全办完
+        if (!state2.qinDone[day.key]) {
+            var initCount;
+            if (allQin.length === 1) {
+                initCount = 0; // 只有 1 件时先不办，留给催办
+            } else {
+                initCount = Math.max(1, Math.min(allQin.length - 1, Math.floor(Math.random() * allQin.length) + 1));
             }
-
-            // 笑笑事项
-            if (r.xiao) {
-                var xiaoArr = Array.isArray(r.xiao) ? r.xiao : [r.xiao];
-                html += '<div class="wp-ritual-row"><span class="wp-who">笑笑</span><span>' +
-                    xiaoArr.map(function(t){ return '· ' + t; }).join('<br>') + '</span></div>';
+            var pool = allQin.slice();
+            var initDone = [];
+            for (var k = 0; k < initCount; k++) {
+                var ri = Math.floor(Math.random() * pool.length);
+                initDone.push(pool.splice(ri, 1)[0]);
             }
+            state2.qinDone[day.key] = initDone;
+            setWeddingState({ qinDone: state2.qinDone });
+        }
 
-            // 笑笑点评（玩家填写）
+        var done = state2.qinDone[day.key] || [];
+        var undone = allQin.filter(function(t){ return done.indexOf(t) === -1; });
+
+        if (done.length) {
+            html += '<div class="wp-qin-done"><div class="wp-done-tag">已办</div><div class="wp-done-list">' +
+                done.map(function(t){ return '· ' + t; }).join('<br>') + '</div></div>';
+        }
+        if (undone.length) {
+            html += '<div class="wp-qin-todo"><div class="wp-todo-tag">未办</div><div class="wp-done-list">' +
+                undone.map(function(t){ return '· ' + t; }).join('<br>') + '</div>' +
+                '<button class="wp-urge-btn" onclick="wpUrgeQin(\'' + day.key + '\')">催他办事</button></div>';
+        } else {
+            html += '<div class="wp-qin-done" style="border-left-color:rgba(224,176,96,.6);"><div class="wp-done-tag">办妥</div><div class="wp-done-list">今日事项已全部办完。</div></div>';
+        }
+    }
+
+    // 笑笑点评
 var cmt = comments[day.key] || '';
 if (cmt) {
     html += '<div class="wp-comment-box">' +
@@ -31220,6 +31343,36 @@ window.wpSaveComment = function(key) {
     state.comments[key] = val;
     setWeddingState({ comments: state.comments });
     showToast('✅ 已保存点评');
+};
+
+window.wpUrgeQin = function(dayKey) {
+    var day = WEDDING_DAYS.find(function(d){ return d.key === dayKey; });
+    if (!day) return;
+    var r = day.ritual || {};
+    var allQin = [];
+    if (r.qin) allQin = allQin.concat(Array.isArray(r.qin) ? r.qin : [r.qin]);
+    if (r.both) allQin = allQin.concat(Array.isArray(r.both) ? r.both : [r.both]);
+    if (!allQin.length) return;
+
+    var state = getWeddingState();
+    state.qinDone = state.qinDone || {};
+    var done = state.qinDone[dayKey] || [];
+    var undone = allQin.filter(function(t){ return done.indexOf(t) === -1; });
+    if (!undone.length) { showToast('都已办妥了'); return; }
+
+    var maxN = Math.min(3, undone.length);
+    var n = Math.max(1, Math.floor(Math.random() * maxN) + 1);
+    var pool = undone.slice();
+    var newly = [];
+    for (var k = 0; k < n; k++) {
+        var ri = Math.floor(Math.random() * pool.length);
+        newly.push(pool.splice(ri, 1)[0]);
+    }
+    state.qinDone[dayKey] = done.concat(newly);
+    setWeddingState({ qinDone: state.qinDone });
+
+    showToast('秦彻又办妥：' + newly.join('、'));
+    renderWeddingProgress();
 };
 
 // ===== 分享到聊天 + 秦彻打分 =====
