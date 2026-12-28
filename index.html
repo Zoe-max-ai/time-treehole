@@ -2723,9 +2723,9 @@ html body .letter-paper * {
 .ws-char-img {
     position: absolute;
     left: 50%;
-    bottom: 10px;
+    bottom: -30px;          /* ★ 再往下沉 */
     transform: translateX(-50%);
-    height: 90vh;         
+    height: 90vh;           /* ★ 收小 */
     width: auto;
     max-width: none;
     object-fit: contain;
@@ -3024,6 +3024,107 @@ html body .letter-paper * {
     cursor: pointer;
 }
 .wp-urge-btn:active { transform: scale(.97); }
+
+.wh-log-list { padding: 14px; }
+.wh-log-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 6px; border-bottom: 1px solid rgba(200,160,120,.12);
+}
+.wh-log-item.locked { opacity: .55; }
+.wh-log-dot { width: 20px; text-align: center; color: #c9a468; }
+.wh-log-main { flex: 1; min-width: 0; }
+.wh-log-title { font-size: 15px; color: #e6d6b8; letter-spacing: 1px; }
+.wh-log-sub { font-size: 11px; color: rgba(200,170,120,.6); margin-top: 3px; }
+.wh-log-right { text-align: right; flex-shrink: 0; }
+.wh-log-status { font-size: 11px; margin-bottom: 4px; }
+.wh-log-status.done { color: #e0b060; }
+.wh-log-status.todo { color: rgba(236,224,204,.7); }
+.wh-log-status.locked { color: rgba(200,200,200,.5); }
+.wh-log-btn {
+    padding: 5px 14px; border-radius: 10px; font-size: 12px; cursor: pointer;
+    border: 1px solid rgba(200,160,120,.45); background: transparent; color: #e0b060;
+}
+.wh-log-btn.todo { background: rgba(140,40,34,.7); border-color: transparent; color: #fff; }
+
+.wp-summary {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 14px; margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(200,160,120,.3);
+    background: rgba(40,26,22,.6);
+}
+.wp-ring {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: conic-gradient(#e0b060 calc(var(--p) * 1%), rgba(255,255,255,.1) 0);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.wp-ring-inner {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #1c1412;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 600; color: #e0b060;
+}
+.wp-sum-title { font-size: 15px; color: #e6d6b8; letter-spacing: 2px; }
+.wp-sum-line { font-size: 12px; color: rgba(200,170,120,.65); margin-top: 4px; }
+
+.wp-day-title {
+    font-size: 16px; font-weight: 600; color: #e6d6b8; letter-spacing: 1px;
+}
+.wp-day-sub {
+    font-size: 12px; color: rgba(200,170,120,.65); margin-top: 4px; margin-bottom: 8px;
+}
+
+.wp-summary {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 16px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(200,160,120,.3);
+    background: linear-gradient(180deg, rgba(46,28,24,.75), rgba(26,16,14,.85));
+    position: relative;
+    overflow: hidden;
+}
+.wp-summary::after {
+    content: ''; position: absolute; left: 10px; right: 10px; top: 6px; bottom: 6px;
+    border: 1px dashed rgba(200,160,120,.15); border-radius: 8px; pointer-events: none;
+}
+
+/* 印章 */
+.wp-seal {
+    width: 64px; flex-shrink: 0; text-align: center;
+}
+.wp-seal-inner {
+    width: 52px; height: 52px; margin: 0 auto;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-family: "Songti SC","STSong",serif;
+    color: #f0d8c8;
+    background: radial-gradient(circle at 40% 35%, #9a4a40, #5c2a24);
+    border: 2px solid rgba(230,190,150,.55);
+    box-shadow: 0 0 14px rgba(180,60,50,.35);
+}
+.wp-sum-head { display: flex; align-items: baseline; gap: 10px; }
+.wp-sum-title { font-size: 15px; color: #e6d6b8; letter-spacing: 3px; font-family: "Songti SC","STSong",serif; }
+.wp-sum-pct { font-size: 13px; color: #e0b060; letter-spacing: 1px; }
+
+/* 右侧 */
+.wp-sum-info { flex: 1; min-width: 0; }
+.wp-sum-title {
+    font-size: 15px; color: #e6d6b8; letter-spacing: 3px;
+    font-family: "Songti SC","STSong",serif;
+}
+.wp-progress-line {
+    height: 4px; border-radius: 2px; margin: 8px 0 6px;
+    background: rgba(255,255,255,.08); overflow: hidden;
+}
+.wp-progress-line > i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, #c8544a, #e0a060);
+    border-radius: 2px;
+    transition: width .3s;
+}
+.wp-sum-line { font-size: 12px; color: rgba(200,170,120,.65); margin-top: 3px; letter-spacing: .5px; }
 
     </style>
 <!-- ===== 农历库 ===== -->
@@ -10559,6 +10660,7 @@ ritual: {
   {
     date: '2027-01-03',
     key: 'qingqi',
+    title: '请期 · 择吉',
 ritual: {
   stage: '请期（六礼之四）',
   summary: '吉日既定：腊月初二，两家同时进入倒计时。',
@@ -22815,6 +22917,16 @@ if (customEnabled) {
     h += '  </div>';
     h += '</div>';
 
+    // ===== 开屏动画 =====
+    h += '<div class="settings-section">';
+    h += '  <h4>✨ 开屏动画</h4>';
+    h += '  <div class="settings-row" style="border-bottom:none;padding:0;">';
+    h += '    <span style="color:var(--theme-text);font-size:13px;">启动时播放开屏动画</span>';
+    h += '    <div class="toggle-switch ' + (localStorage.getItem('splashAnim') === '0' ? '' : 'on') + '" onclick="toggleSplashAnim(this)"></div>';
+    h += '  </div>';
+    h += '</div>';
+
+
 
     // ===== 数据备份 =====
     h += '<div style="height:12px;"></div>';
@@ -29847,15 +29959,18 @@ async function init() {
 // ===== 开屏动画 =====
 var splashScreen = document.getElementById('splashScreen');
 if (splashScreen) {
-    splashScreen.addEventListener('click', function() {
-        splashScreen.classList.add('hide');
-        setTimeout(function() { splashScreen.remove(); }, 600);
-    });
-
-    setTimeout(function() {
-        splashScreen.classList.add('hide');
-        setTimeout(function() { splashScreen.remove(); }, 600);
-    }, 2400);
+    if (localStorage.getItem('splashAnim') === '0') {
+        splashScreen.remove();
+    } else {
+        splashScreen.addEventListener('click', function() {
+            splashScreen.classList.add('hide');
+            setTimeout(function() { splashScreen.remove(); }, 600);
+        });
+        setTimeout(function() {
+            splashScreen.classList.add('hide');
+            setTimeout(function() { splashScreen.remove(); }, 600);
+        }, 2400);
+    }
 }
 
 // 在 init 最开头就读取 chatGroups
@@ -30876,6 +30991,13 @@ window.buildVoiceCardHTML = buildVoiceCardHTML;
 window.toggleKeepAlive = toggleKeepAlive;
 window.cycleChatBubbleMode = cycleChatBubbleMode;
 
+window.toggleSplashAnim = function(el) {
+    el.classList.toggle('on');
+    var on = el.classList.contains('on');
+    localStorage.setItem('splashAnim', on ? '1' : '0');
+    showToast(on ? '开屏动画已开启' : '开屏动画已关闭');
+};
+
 /* ================= 古婚仪式 · 逻辑 ================= */
 (function() {
 'use strict';
@@ -30905,10 +31027,20 @@ function isDayUnlocked(day) {
     return today.getTime() >= d.getTime();
 }
 function unlockedDayCount() {
-    return WEDDING_DAYS.filter(isDayUnlocked).length;
+    var dates = {};
+    WEDDING_DAYS.forEach(function(day) {
+        if (isDayUnlocked(day)) dates[day.date] = true;
+    });
+    return Object.keys(dates).length;
 }
 function isWeddingAllDone() {
     return unlockedDayCount() >= WEDDING_DAYS.length;
+}
+
+function totalWeddingDays() {
+    var dates = {};
+    WEDDING_DAYS.forEach(function(d){ dates[d.date] = true; });
+    return Object.keys(dates).length;
 }
 
 // 素材读取
@@ -31038,18 +31170,40 @@ window.weSwitchTab = function(tab) {
 function renderWeddingLog() {
     var el = document.getElementById('weddingStoryContent');
     if (!el) return;
+    var st = getWeddingState();
+    var readDays = st.readDays || {};
+
     var list = '';
     for (var i = 0; i < WEDDING_DAYS.length; i++) {
         var day = WEDDING_DAYS[i];
         var unlocked = isDayUnlocked(day);
-        list += '<div class="wh-day ' + (unlocked ? 'unlocked' : 'locked') + '" ' +
-            (unlocked ? 'onclick="openWeddingStory(' + i + ')"' : '') + '>' +
-            '<div class="wh-dot">' + (unlocked ? '○' : '🔒') + '</div>' +
-            '<div class="wh-day-main"><div class="wh-day-title">' + fmtDateCN(day.date) + ' · ' + day.title + '</div></div>' +
-            '<div class="wh-day-status">' + (unlocked ? '可回看' : '未解锁') + '</div>' +
+        var read = !!readDays[day.key];
+        var status, btn;
+
+        if (!unlocked) {
+            status = '未解锁';
+            btn = '';
+        } else if (read) {
+            status = '已完成';
+            btn = '<button class="wh-log-btn done" onclick="openWeddingStory(' + i + ')">回溯</button>';
+        } else {
+            status = '未完成';
+            btn = '<button class="wh-log-btn todo" onclick="openWeddingStory(' + i + ')">继礼</button>';
+        }
+
+        list += '<div class="wh-log-item ' + (unlocked ? 'unlocked' : 'locked') + '">' +
+            '<div class="wh-log-dot">' + (read ? '●' : (unlocked ? '○' : '🔒')) + '</div>' +
+            '<div class="wh-log-main">' +
+                '<div class="wh-log-title">' + day.title + '</div>' +
+                '<div class="wh-log-sub">' + fmtDateCN(day.date) + ' · ' + (day.ritual && day.ritual.stage ? day.ritual.stage : '') + '</div>' +
+            '</div>' +
+            '<div class="wh-log-right">' +
+                '<div class="wh-log-status ' + (read ? 'done' : (unlocked ? 'todo' : 'locked')) + '">' + status + '</div>' +
+                btn +
+            '</div>' +
         '</div>';
     }
-el.innerHTML = '<div class="wh-list" style="height:100%;overflow-y:auto;padding:14px;">' + list + '</div>';
+    el.innerHTML = '<div class="wh-log-list">' + list + '</div>';
 }
 
 // ===== 阅读页 =====
@@ -31101,6 +31255,12 @@ window.wsNext = function() {
         wsPageIndex++; wsChoicePicked = null;
         renderWeddingStory();
     } else {
+        // 当天读完 → 标记已读
+        var st = getWeddingState();
+        st.readDays = st.readDays || {};
+        st.readDays[day.key] = true;
+        setWeddingState({ readDays: st.readDays });
+
         var next = wsDayIndex + 1;
         while (next < WEDDING_DAYS.length && !isDayUnlocked(WEDDING_DAYS[next])) next++;
         if (next < WEDDING_DAYS.length) {
@@ -31198,6 +31358,8 @@ window.openWeddingProgress = function() {
     showPage('weddingProgressPage');
     renderWeddingProgress();
 };
+
+
 async function renderWeddingProgress() {
     var el = document.getElementById('weddingProgressContent');
     if (!el) return;
@@ -31205,16 +31367,41 @@ async function renderWeddingProgress() {
     var comments = state.comments || {};
     var donePick = state.donePick || {};
 
+    // ===== 总进度环 =====
+    var readDays = state.readDays || {};
+    var doneDays = 0;
+    for (var j = 0; j < WEDDING_DAYS.length; j++) {
+        if (readDays[WEDDING_DAYS[j].key]) doneDays++;
+    }
+var unlockedCnt = unlockedDayCount();
+var totalDays = totalWeddingDays();
+var pct = totalDays ? Math.round(doneDays / totalDays * 100) : 0;
+
+var head = '<div class="wp-summary">' +
+    '<div class="wp-seal">' +
+        '<div class="wp-seal-inner">囍</div>' +
+    '</div>' +
+    '<div class="wp-sum-info">' +
+        '<div class="wp-sum-head">' +
+            '<span class="wp-sum-title">礼程进行中</span>' +
+            '<span class="wp-sum-pct">' + pct + '%</span>' +
+        '</div>' +
+        '<div class="wp-progress-line"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="wp-sum-line">已解锁 ' + unlockedCnt + ' 日 · 完成 ' + doneDays + ' 礼</div>' +
+        '<div class="wp-sum-line">吉日 2027-01-09</div>' +
+    '</div>' +
+'</div>';
+
+
     var html = '';
     for (var i = 0; i < WEDDING_DAYS.length; i++) {
         var day = WEDDING_DAYS[i];
         var unlocked = isDayUnlocked(day);
         var r = day.ritual || {};
-        html += '<div class="wp-day-card ' + (unlocked ? 'done' : 'locked') + '">' +
-            '<div class="wp-day-title">' + day.date + ' · ' + day.title + '</div>';
-
+html += '<div class="wp-day-card ' + (unlocked ? 'done' : 'locked') + '">';
 if (unlocked) {
-    html += '<div class="wp-ritual-stage">' + (r.stage || day.title) + '</div>';
+    html += '<div class="wp-day-title">' + day.title + '</div>';
+    html += '<div class="wp-day-sub">' + fmtDateCN(day.date) + ' · ' + (r.stage || '') + '</div>';
     if (r.summary) html += '<div class="wp-ritual-summary">' + r.summary + '</div>';
 
     // 秦彻
@@ -31296,15 +31483,16 @@ if (cmt) {
         '<button onclick="wpEditComment(\'' + day.key + '\')" style="width:100%;padding:8px;border-radius:10px;border:1px dashed rgba(200,160,120,.4);background:transparent;color:#e0b060;font-size:13px;cursor:pointer;">💬 点评一下</button>' +
     '</div>';
 }
-        } else {
-            html += '<div class="wp-day-desc">尚未到日子</div>';
+} else {
+    html += '<div class="wp-day-title">' + day.title + '</div>';
+    html += '<div class="wp-day-sub">' + fmtDateCN(day.date) + ' · 尚未到日子</div>';
         }
         html += '</div>';
     }
 
     // 保存 donePick（首次随机结果持久化）
     setWeddingState({ donePick: donePick });
-    el.innerHTML = html;
+        el.innerHTML = head + html;
 }
 
 window.wpEditComment = function(key) {
